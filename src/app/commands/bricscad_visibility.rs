@@ -2,7 +2,7 @@
 //! visibility states of a BricsCAD parametric block, in model space of the
 //! block's own drawing (see `scene::bricscad_parameters::author`).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::command::CadCommand;
 use crate::modules::draw::modify::visibilitystates::{VisibilityStatesCommand, SEP};
 use crate::scene::bricscad_parameters::{self as bricscad, Action};
@@ -14,7 +14,7 @@ use std::rc::Rc;
 /// Marks the step that runs after the objects are picked.
 const PICKED: &str = "PICKED";
 
-impl OpenCADStudio {
+impl Tascad {
     /// Model space, the block of a BricsCAD block drawing. A block definition
     /// is left alone: the anonymous copies its references show would keep the
     /// states it had.

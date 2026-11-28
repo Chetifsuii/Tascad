@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn on_tick(&mut self, t: Instant) -> Task<Message> {
         let i = self.active_tab;
         self.tabs[i].scene.update(t - self.start);

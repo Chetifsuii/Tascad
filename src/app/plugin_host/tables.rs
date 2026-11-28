@@ -369,7 +369,7 @@ impl<'a> HostSession<'a> {
                 })
                 .ok_or_else(|| format!("layout {name:?} does not exist"))
         };
-        let names_taken = |app: &crate::app::OpenCADStudio, tab: usize, name: &str| {
+        let names_taken = |app: &crate::app::Tascad, tab: usize, name: &str| {
             app.tabs[tab]
                 .scene
                 .layout_names()

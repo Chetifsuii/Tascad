@@ -4,7 +4,7 @@
 //! contents, linked data and editing the first picked cell. Each edit is one
 //! undo step.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use document::entities::table::{CellRange, CellStateFlags, TableCell, TableRow};
 use document::entities::Table;
 use iced::Task;
@@ -83,7 +83,7 @@ fn clear_cells(t: &mut Table, (r0, c0, r1, c1): (usize, usize, usize, usize)) {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn dispatch_table_cells(
         &mut self,
         cmd: &str,
@@ -262,7 +262,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The cells a cell property edit goes into: every owner cell of the
     /// picked range, else the panel's current cell.
     pub(in crate::app) fn picked_cell_positions(&self, i: usize) -> Vec<(usize, usize)> {
@@ -580,7 +580,7 @@ const FORMATS: [(&str, &str); 9] = [
     ("Whole Number", "WHOLE"),
 ];
 
-impl OpenCADStudio {
+impl Tascad {
     /// One edit of the picked cells' table as one undo step; the picked
     /// range stays picked.
     fn edit_picked_table(&mut self, i: usize, label: &str, edit: impl FnOnce(&mut Table) -> bool) {
@@ -1557,7 +1557,7 @@ pub(crate) fn format_badges(
         .collect()
 }
 
-impl OpenCADStudio {
+impl Tascad {
     fn open_cell_block(&mut self, i: usize) {
         use crate::ui::window::table_cell_dialog::CellBlockState;
         let Some(cells) = self.tabs[i].scene.table_cells else {
@@ -1902,8 +1902,8 @@ mod table_cell_ribbon_tests {
     use document::entities::Table;
     use document::types::Vector3;
 
-    fn app_with_cells_picked() -> (OpenCADStudio, usize, document::Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_cells_picked() -> (Tascad, usize, document::Handle) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let handle = app.tabs[i]
@@ -1973,7 +1973,7 @@ mod tests {
 
     #[test]
     fn delete_with_cells_picked_empties_them_and_keeps_the_table() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let mut t = Table::new(Vector3::ZERO, 3, 3);
         for r in 0..3 {

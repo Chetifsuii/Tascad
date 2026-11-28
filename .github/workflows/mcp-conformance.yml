@@ -53,7 +53,7 @@ jobs:
 
       - name: Inspector config
         run: |
-          printf '{"mcpServers":{"ocs":{"command":"%s/target/release/OpenCADStudio","args":["--mcp"]}}}' \
+          printf '{"mcpServers":{"ocs":{"command":"%s/target/release/Tascad","args":["--mcp"]}}}' \
             "${{ github.workspace }}" > "${{ runner.temp }}/mcp-inspector.json"
 
       - name: initialize (pure serverInfo, experimental build)
@@ -61,9 +61,9 @@ jobs:
           npx -y @modelcontextprotocol/inspector --cli \
             --config "${{ runner.temp }}/mcp-inspector.json" --server ocs \
             --method initialize --format json 2>/dev/null | jq -e '
-            .result.serverInfo.name == "OpenCADStudio"
+            .result.serverInfo.name == "Tascad"
             and ((.result.serverInfo | keys_unsorted | sort) == ["name","title","version"])
-            and (.result.capabilities.experimental["opencadstudio.build"].build_rev | type == "string")'
+            and (.result.capabilities.experimental["tascad.build"].build_rev | type == "string")'
 
       - name: tools/list (core tools present, every tool titled)
         run: |

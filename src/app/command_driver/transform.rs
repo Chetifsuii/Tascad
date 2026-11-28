@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn handle_transform_selected(
         &mut self,
         mut handles: Vec<Handle>,
@@ -522,13 +522,13 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod stretch_window_feedback_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use document::{EntityType, Handle};
     use glam::DVec3;
 
     /// A 20x10 viewport centred on (10, 5).
-    fn app_with_viewport() -> (OpenCADStudio, usize, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_viewport() -> (Tascad, usize, Handle) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut viewport = document::entities::Viewport::default();
@@ -588,7 +588,7 @@ mod stretch_window_feedback_tests {
 
 #[cfg(test)]
 mod selectable_custom_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use document::entities::{Line, LwPolyline, LwVertex};
     use document::types::Vector3;
     use document::xdata::{ExtendedDataRecord, XDataValue};
@@ -605,7 +605,7 @@ mod selectable_custom_tests {
 
     #[test]
     fn copy_and_explode_skip_selectable_custom_entities() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut custom = EntityType::Line(Line::from_points(

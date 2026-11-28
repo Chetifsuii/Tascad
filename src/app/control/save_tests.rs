@@ -1,4 +1,4 @@
-use super::{tests::request, OpenCADStudio};
+use super::{tests::request, Tascad};
 use crate::app::{ModalKind, SaveContinuation, SavePurpose};
 use crate::io::edit_lock::FileFingerprint;
 use serde_json::json;
@@ -31,9 +31,9 @@ impl Drop for Scratch {
     }
 }
 
-fn open_drawing(path: &Path, windowed: bool) -> OpenCADStudio {
+fn open_drawing(path: &Path, windowed: bool) -> Tascad {
     {
-        let mut seed = OpenCADStudio::new_for_test();
+        let mut seed = Tascad::new_for_test();
         assert_eq!(request(&mut seed, json!({"op":"new"}))["ok"], true);
         assert_eq!(
             request(&mut seed, json!({"op":"run","cmd":"LINE 0,0 10,0"}))["ok"],
@@ -45,8 +45,8 @@ fn open_drawing(path: &Path, windowed: bool) -> OpenCADStudio {
     reopen_drawing(path, windowed)
 }
 
-fn reopen_drawing(path: &Path, windowed: bool) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn reopen_drawing(path: &Path, windowed: bool) -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.backup_on_save = false;
     let opened = request(&mut app, json!({"op":"open","path":path}));
     assert_eq!(opened["ok"], true, "{opened}");
@@ -68,7 +68,7 @@ fn reopen_drawing(path: &Path, windowed: bool) -> OpenCADStudio {
     app
 }
 
-fn edit(app: &mut OpenCADStudio) {
+fn edit(app: &mut Tascad) {
     let edited = request(app, json!({"op":"run","cmd":"LINE 0,5 10,5"}));
     assert_eq!(edited["ok"], true, "{edited}");
     assert!(app.tabs[app.active_tab].dirty);
@@ -115,7 +115,7 @@ fn control_save_current_path_respects_another_editors_lock() {
         let path = scratch.0.join("locked.dxf");
         let owner = open_drawing(&path, false);
         let original = std::fs::read(&path).unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let opened = request(&mut app, json!({"op":"open","path":path}));
         // Upstream reports the lock diagnostic as a failed control reply,
         // while still opening the drawing with its edit-conflict guard.
@@ -403,7 +403,7 @@ fn control_save_missing_current_file_through_directory_alias_keeps_fingerprint()
 }
 
 #[cfg(unix)]
-fn add_relative_xref(app: &mut OpenCADStudio, saved: &str) {
+fn add_relative_xref(app: &mut Tascad, saved: &str) {
     let doc = &mut app.tabs[app.active_tab].scene.document;
     let mut record = document::tables::BlockRecord::new("SAVE_ALIAS_REF");
     record.flags.is_xref = true;
@@ -415,7 +415,7 @@ fn add_relative_xref(app: &mut OpenCADStudio, saved: &str) {
 }
 
 #[cfg(unix)]
-fn assert_relative_xref(app: &OpenCADStudio, saved: &str, expected: &Path) {
+fn assert_relative_xref(app: &Tascad, saved: &str, expected: &Path) {
     let tab = &app.tabs[app.active_tab];
     let record = tab
         .scene

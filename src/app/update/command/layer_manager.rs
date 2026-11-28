@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn on_layer_toggle_vp_freeze(
         &mut self,
         layer_idx: usize,

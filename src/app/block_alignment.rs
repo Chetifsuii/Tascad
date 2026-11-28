@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use crate::command::{CadCommand, CmdResult};
 use crate::scene::{
     block_alignment::{Alignment, Targets},
@@ -8,7 +8,7 @@ use document::Handle;
 use glam::DVec3;
 use iced::Task;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn alignment_grip_markers(&self, insert: Handle, offset: [f64; 3]) -> Vec<GripDef> {
         self.tabs[self.active_tab]
             .scene

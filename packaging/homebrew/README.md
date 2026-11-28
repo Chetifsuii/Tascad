@@ -1,6 +1,6 @@
 # Homebrew cask
 
-[`open-cad-studio.rb`](open-cad-studio.rb) is a [Homebrew Cask](https://docs.brew.sh/Cask-Cookbook)
+[`tascad.rb`](tascad.rb) is a [Homebrew Cask](https://docs.brew.sh/Cask-Cookbook)
 for installing the macOS (Apple Silicon) build.
 
 ## Install through a local tap
@@ -12,9 +12,9 @@ the cask in a local one:
 ```bash
 brew tap-new --no-git local/tap
 mkdir -p "$(brew --repository local/tap)/Casks"
-curl -fsSL -o "$(brew --repository local/tap)/Casks/open-cad-studio.rb" \
-  https://raw.githubusercontent.com/HakanSeven12/OpenCADStudio/main/packaging/homebrew/open-cad-studio.rb
-brew install --cask local/tap/open-cad-studio
+curl -fsSL -o "$(brew --repository local/tap)/Casks/tascad.rb" \
+  https://raw.githubusercontent.com/TASCAD_GITHUB_USER/Tascad/main/packaging/homebrew/tascad.rb
+brew install --cask local/tap/tascad
 ```
 
 The app is ad-hoc signed but **not** Apple-notarised (notarisation needs a paid
@@ -24,10 +24,10 @@ System Settings > Privacy & Security > Open Anyway.
 ## Publishing as a proper tap
 
 Create a separate GitHub repo named `homebrew-tap` under the same account, put a
-copy of `open-cad-studio.rb` in its `Casks/` directory, then users can run:
+copy of `tascad.rb` in its `Casks/` directory, then users can run:
 
 ```bash
-brew install --cask hakanseven12/tap/open-cad-studio
+brew install --cask hakanseven12/tap/tascad
 ```
 
 `brew upgrade` then keeps the app current automatically.
@@ -40,5 +40,5 @@ for Intel. Paste the version and the two digests (`sha256 arm:` / `intel:`) into
 cask. To compute the digests manually:
 
 ```bash
-shasum -a 256 OpenCADStudio-vX.Y.Z-macos-arm64.dmg OpenCADStudio-vX.Y.Z-macos-x86_64.dmg
+shasum -a 256 Tascad-vX.Y.Z-macos-arm64.dmg Tascad-vX.Y.Z-macos-x86_64.dmg
 ```

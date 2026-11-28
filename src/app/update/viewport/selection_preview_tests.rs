@@ -1,10 +1,10 @@
 use super::*;
 
 use super::*;
-use crate::app::{HoverDwell, OpenCADStudio, HOVER_DWELL_MS};
+use crate::app::{HoverDwell, Tascad, HOVER_DWELL_MS};
 
-fn mtext_size_fixture(rotation: f64) -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn mtext_size_fixture(rotation: f64) -> (Tascad, Handle) {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = false;
@@ -30,7 +30,7 @@ fn mtext_size_fixture(rotation: f64) -> (OpenCADStudio, Handle) {
     (app, handle)
 }
 
-fn mtext_size_value(app: &OpenCADStudio, handle: Handle) -> &document::entities::MText {
+fn mtext_size_value(app: &Tascad, handle: Handle) -> &document::entities::MText {
     let Some(document::EntityType::MText(text)) =
         app.tabs[app.active_tab].scene.document.get_entity(handle)
     else {
@@ -39,7 +39,7 @@ fn mtext_size_value(app: &OpenCADStudio, handle: Handle) -> &document::entities:
     text
 }
 
-fn drag_mtext_size(app: &mut OpenCADStudio, id: usize, points: &[glam::DVec3]) {
+fn drag_mtext_size(app: &mut Tascad, id: usize, points: &[glam::DVec3]) {
     let i = app.active_tab;
     let bounds = iced::Rectangle::with_size(iced::Size::new(800.0, 600.0));
     let grip = app.tabs[i]
@@ -183,7 +183,7 @@ fn lower_endpoint_drag_previews_connected_tangent_profile_and_keeps_top_fixed() 
         EntityType,
     };
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = false;
@@ -266,7 +266,7 @@ fn lower_endpoint_drag_previews_connected_tangent_profile_and_keeps_top_fixed() 
         [outer, inner, upper, lower, top, right]
     };
     let inner = handles[1];
-    let geometry = |app: &OpenCADStudio| {
+    let geometry = |app: &Tascad| {
         handles.map(|handle| {
             app.tabs[i]
                 .scene
@@ -294,7 +294,7 @@ fn lower_endpoint_drag_previews_connected_tangent_profile_and_keeps_top_fixed() 
         false,
         glam::DVec3::new(lower_endpoint.x, lower_endpoint.y, 0.0),
     ));
-    let check_profile = |app: &OpenCADStudio| {
+    let check_profile = |app: &Tascad| {
         let entities = geometry(app);
         let EntityType::Line(line) = &entities[1] else {
             panic!("line")
@@ -385,7 +385,7 @@ fn grip_moves_keep_perpendicular_constraints_live_and_undoable() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef};
     use document::{entities::Line, types::Vector3, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = false;
@@ -412,7 +412,7 @@ fn grip_moves_keep_perpendicular_constraints_live_and_undoable() {
         driving_param: None,
         label: "Perpendicular constraint",
     });
-    let geometry = |app: &OpenCADStudio| {
+    let geometry = |app: &Tascad| {
         [a, b].map(
             |handle| match app.tabs[i].scene.document.get_entity(handle).unwrap() {
                 EntityType::Line(line) => [line.start, line.end],
@@ -465,7 +465,7 @@ fn constrained_rectangle_grips_distinguish_perpendicular_corner_and_free_ends() 
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
     use document::{entities::LwPolyline, types::Vector2, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = false;
@@ -525,7 +525,7 @@ fn constrained_rectangle_grips_distinguish_perpendicular_corner_and_free_ends() 
     } else {
         handle
     };
-    let vertices = |app: &OpenCADStudio| {
+    let vertices = |app: &Tascad| {
         let EntityType::LwPolyline(polyline) =
             app.tabs[i].scene.document.get_entity(handle).unwrap()
         else {
@@ -626,7 +626,7 @@ fn axis_constrained_line_grip_changes_length_and_translates_normal_to_axis() {
     use document::{entities::Line, types::Vector3, EntityType};
 
     for vertical in [false, true] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.snapper.snap_enabled = false;
@@ -689,12 +689,12 @@ fn axis_constrained_line_grip_changes_length_and_translates_normal_to_axis() {
 #[test]
 fn a_point_step_takes_the_point_where_the_button_went_down() {
     use document::EntityType;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
     let bounds = iced::Rectangle::with_size(iced::Size::new(800.0, 600.0));
-    let cursor = |app: &OpenCADStudio, x: f64, y: f64| {
+    let cursor = |app: &Tascad, x: f64, y: f64| {
         let at = app.tabs[i]
             .scene
             .camera
@@ -741,7 +741,7 @@ fn a_point_step_takes_the_point_where_the_button_went_down() {
 #[test]
 fn xline_direction_grip_drag_changes_direction() {
     use document::{types::Vector3, EntityType};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -796,7 +796,7 @@ fn constraint_glyph_tooltip_appears_after_hover_dwell() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
     use document::{entities::Line, types::Vector3, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -854,7 +854,7 @@ fn hyperlink_click_respects_existing_pointer_owners() {
     use glam::DVec3;
 
     for mode in ["link", "plain", "pan", "orbit", "zoom", "grip", "command"] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.show_ucs_icon = false;
@@ -906,7 +906,7 @@ fn hyperlink_click_respects_existing_pointer_owners() {
 /// Drive one settled rollover pick over a line and report what the scene
 /// ended up highlighting.
 fn rollover_hits(preview: u8) -> bool {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.model_space.selection_preview = preview;
@@ -965,7 +965,7 @@ fn the_rollover_leaves_out_locked_layers_when_picklocked_is_off() {
         (true, false, true, false),
         (false, false, true, true),
     ] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.model_space.selection_preview = 3;
@@ -1015,7 +1015,7 @@ fn the_rollover_leaves_out_locked_layers_when_picklocked_is_off() {
 /// back to the same point.
 #[test]
 fn quad_hover_poll_skips_the_settled_pick_while_resting() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -1088,7 +1088,7 @@ fn line_snap_to_3d_endpoint_keeps_elevation() {
     use crate::snap::SnapType;
     use document::{entities::Line, types::Vector3, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = true;
@@ -1143,7 +1143,7 @@ fn line_snaps_to_box_corner() {
     use crate::snap::SnapType;
     use document::{entities::Solid3D, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     // 2D osnap fully off: only the 3D system may fire.
@@ -1237,7 +1237,7 @@ fn box_corner_answers_2d_endpoint_with_3d_master_off() {
     use crate::snap::SnapType;
     use document::{entities::Solid3D, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = true;
@@ -1305,7 +1305,7 @@ fn line_snaps_to_box_face_center() {
     use crate::snap::SnapType;
     use document::{entities::Solid3D, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = false;
@@ -1371,7 +1371,7 @@ fn line_snaps_to_box_face_nearest() {
     use crate::snap::SnapType;
     use document::{entities::Solid3D, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = false;
@@ -1438,7 +1438,7 @@ fn line_snaps_to_box_face_nearest() {
 fn face_perpendicular_needs_base_and_interior_foot() {
     use document::{entities::Solid3D, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -1515,7 +1515,7 @@ fn line_snaps_to_box_edge_midpoint() {
     use crate::snap::SnapType;
     use document::{entities::Solid3D, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.snapper.snap_enabled = false;

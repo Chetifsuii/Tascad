@@ -1,6 +1,6 @@
 //! Import named text and dimension styles into the open style manager.
 
-use crate::app::{Message, ModalKind, OpenCADStudio, StyleKind};
+use crate::app::{Message, ModalKind, Tascad, StyleKind};
 use document::{Document, Handle};
 use iced::Task;
 use std::collections::VecDeque;
@@ -181,7 +181,7 @@ fn import_one(
     true
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn style_import_pick(&mut self, kind: StyleKind) -> Task<Message> {
         if !matches!(kind, StyleKind::Text | StyleKind::Dim) {
             return Task::none();

@@ -1,4 +1,4 @@
-//! OpenCADStudio COMMANDS benchmark suite (`harness = false`).
+//! Tascad COMMANDS benchmark suite (`harness = false`).
 //! Currently: EXPLODE (geometry pipeline + scene apply).
 
 #[path = "support/harness.rs"]
@@ -16,9 +16,9 @@ use document::types::{Vector2, Vector3};
 use document::{Document, EntityType, Handle};
 
 use harness::BenchmarkRunner;
-use OpenCADStudio::modules::draw::modify::explode::{apply_explode_replacements, explode_batch};
-use OpenCADStudio::modules::draw::modify::flatten;
-use OpenCADStudio::scene::Scene;
+use Tascad::modules::draw::modify::explode::{apply_explode_replacements, explode_batch};
+use Tascad::modules::draw::modify::flatten;
+use Tascad::scene::Scene;
 
 const BLOCK_NAME: &str = "BENCH_BLOCK";
 const VERTS_PER_POLYLINE: usize = 50;
@@ -412,9 +412,9 @@ fn bench_flatten_scene_apply(runner: &mut BenchmarkRunner) {
 }
 
 fn main() {
-    println!("\nInitializing OpenCADStudio Command Benchmarks...");
+    println!("\nInitializing Tascad Command Benchmarks...");
     let mut runner = BenchmarkRunner::new(
-        format!("{:^120}", "OPENCADSTUDIO COMMAND BENCHMARK REPORT"),
+        format!("{:^120}", "TASCAD COMMAND BENCHMARK REPORT"),
         "cad_command_metrics.json",
     );
     if runner.quick_mode {

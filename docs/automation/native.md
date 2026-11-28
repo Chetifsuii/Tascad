@@ -1,9 +1,9 @@
 # Driving the native builds
 
 Every native build has three entry points besides the editor window: the MCP
-server described in the [README](README.md) (`OpenCADStudio --mcp`), a headless
-JSON-line channel for scripts and CI (`OpenCADStudio --serve`), and a one-shot
-converter (`OpenCADStudio --export IN OUT`). The browser entry is described in
+server described in the [README](README.md) (`Tascad --mcp`), a headless
+JSON-line channel for scripts and CI (`Tascad --serve`), and a one-shot
+converter (`Tascad --export IN OUT`). The browser entry is described in
 [web.md](web.md).
 
 ## Choosing a channel
@@ -127,7 +127,7 @@ README describes.
 
 ## `--export`
 
-`OpenCADStudio --export IN OUT` loads `IN` and writes `OUT` without a window or
+`Tascad --export IN OUT` loads `IN` and writes `OUT` without a window or
 a session. The output format follows the extension: `.dxf` writes DXF, any other
 extension writes DWG at the document's own version. Add `--target-version R14`
 (or `2000`, `2004`, `2007`, `2010`, `2013`, `2018`) to choose explicitly. The

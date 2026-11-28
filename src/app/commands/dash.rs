@@ -1023,7 +1023,7 @@ fn parse_xy(text: &str) -> Option<[f64; 2]> {
     Some([x.trim().parse().ok()?, y.trim().parse().ok()?])
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// `-LAYER`, `-PURGE`, `-STYLE`, `-DIMSTYLE`, `-LAYOUT`, `-PLOT`: bare,
     /// they start the prompt sequence; with the answers they finish it.
     pub(super) fn dispatch_dash(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
@@ -2503,12 +2503,12 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
 
     /// Script lines in the reference prompt order run unchanged.
     #[test]
     fn reference_script_lines_run() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         for line in [
             "-LAYER M SCANTEST C 1 SCANTEST",

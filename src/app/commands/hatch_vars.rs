@@ -3,13 +3,13 @@
 //! the name; `SETVAR HPNAME name` sets it. `.` is the pattern file's first
 //! pattern; a name the pattern file does not have is refused.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::modules::draw::draw::hatch::{hpname, hpname_value, set_hpname};
 use iced::Task;
 
 const NAME: &str = "HPNAME";
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_hatch_var(&mut self, cmd: &str) -> Option<Task<Message>> {
         let rest = cmd.strip_prefix("SETVAR ").map(str::trim).unwrap_or(cmd);
         let (name, value) = rest.split_once(char::is_whitespace).unwrap_or((rest, ""));

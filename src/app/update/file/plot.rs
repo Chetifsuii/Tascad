@@ -874,7 +874,7 @@ pub(crate) fn plot_entity_layers(
 }
 
 
-impl OpenCADStudio {
+impl Tascad {
     /// The plot scale as `paper : drawing` in the dialog's page-setup unit,
     /// with the standard code it names when it names one. The dialog's
     /// factor is per the drawing's scale-family unit (inches for an imperial

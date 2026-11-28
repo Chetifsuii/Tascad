@@ -2,7 +2,7 @@
 //! CENTERCROSSSIZE, CENTERCROSSGAP and CENTERMARKEXE: the settings of new
 //! centre marks and centre lines, with the reference's prompts and checks.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use iced::Task;
 
 const NAMES: [&str; 8] = [
@@ -35,7 +35,7 @@ fn measure(value: &str) -> Option<Option<f64>> {
     (length.is_finite() && length > 0.0).then_some(None)
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The value a CENTER* prompt shows between angle brackets.
     fn center_variable_display(&self, name: &str, i: usize) -> String {
         let settings = self.tabs[i].scene.centerline_settings();

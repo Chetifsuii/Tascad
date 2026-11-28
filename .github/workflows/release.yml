@@ -98,11 +98,11 @@ jobs:
           mkdir -p AppDir/usr/share/applications
           mkdir -p AppDir/usr/share/icons/hicolor/256x256/apps
           mkdir -p AppDir/usr/share/metainfo
-          cp target/release/OpenCADStudio AppDir/usr/bin/OpenCADStudio
-          cp packaging/OpenCADStudio.desktop AppDir/usr/share/applications/io.github.HakanSeven12.OpenCadStudio.desktop
-          cp packaging/io.github.HakanSeven12.OpenCadStudio.metainfo.xml AppDir/usr/share/metainfo/
+          cp target/release/Tascad AppDir/usr/bin/Tascad
+          cp packaging/Tascad.desktop AppDir/usr/share/applications/io.github.TASCAD_GITHUB_USER.Tascad.desktop
+          cp packaging/io.github.TASCAD_GITHUB_USER.Tascad.metainfo.xml AppDir/usr/share/metainfo/
           rsvg-convert -w 256 -h 256 assets/logo.svg \
-            -o AppDir/usr/share/icons/hicolor/256x256/apps/io.github.HakanSeven12.OpenCadStudio.png
+            -o AppDir/usr/share/icons/hicolor/256x256/apps/io.github.TASCAD_GITHUB_USER.Tascad.png
 
       - name: Pack shared Linux payload
         if: matrix.arch == 'x86_64'
@@ -132,15 +132,15 @@ jobs:
       - name: Build AppImage
         env:
           APPIMAGE_EXTRACT_AND_RUN: 1
-          ASSET: OpenCADStudio-${{ env.RELEASE_TAG || 'dev' }}-linux-${{ matrix.arch }}.AppImage
-          UPDATE_INFO: gh-releases-zsync|${{ github.repository_owner }}|${{ github.event.repository.name }}|latest|OpenCADStudio-*-linux-${{ matrix.arch }}.AppImage.zsync
+          ASSET: Tascad-${{ env.RELEASE_TAG || 'dev' }}-linux-${{ matrix.arch }}.AppImage
+          UPDATE_INFO: gh-releases-zsync|${{ github.repository_owner }}|${{ github.event.repository.name }}|latest|Tascad-*-linux-${{ matrix.arch }}.AppImage.zsync
         run: |
           export OUTPUT="$ASSET" LDAI_OUTPUT="$ASSET"
           export UPDATE_INFORMATION="$UPDATE_INFO" LDAI_UPDATE_INFORMATION="$UPDATE_INFO"
           ./linuxdeploy-${{ matrix.arch }}.AppImage \
             --appdir AppDir \
-            --desktop-file AppDir/usr/share/applications/io.github.HakanSeven12.OpenCadStudio.desktop \
-            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/io.github.HakanSeven12.OpenCadStudio.png \
+            --desktop-file AppDir/usr/share/applications/io.github.TASCAD_GITHUB_USER.Tascad.desktop \
+            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/io.github.TASCAD_GITHUB_USER.Tascad.png \
             --output appimage
           test -f "$ASSET"
           test -f "$ASSET.zsync" || echo "::warning::no $ASSET.zsync produced"
@@ -150,7 +150,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ASSET=OpenCADStudio-${{ env.RELEASE_TAG }}-linux-${{ matrix.arch }}.AppImage
+          ASSET=Tascad-${{ env.RELEASE_TAG }}-linux-${{ matrix.arch }}.AppImage
           FILES=("$ASSET")
           [ -f "$ASSET.zsync" ] && FILES+=("$ASSET.zsync")
           gh release upload ${{ env.RELEASE_TAG }} "${FILES[@]}" --clobber --repo ${{ github.repository }}
@@ -206,7 +206,7 @@ jobs:
           SNAP: ${{ steps.snapcraft.outputs.snap }}
           VERSION: ${{ steps.package.outputs.version }}
         run: |
-          PACKAGE="OpenCADStudio-v${VERSION}-linux-x86_64.snap"
+          PACKAGE="Tascad-v${VERSION}-linux-x86_64.snap"
           mv "$SNAP" "$PACKAGE"
           echo "snap=$PACKAGE" >> "$GITHUB_OUTPUT"
 
@@ -221,7 +221,7 @@ jobs:
         if: env.RELEASE_TAG == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: OpenCADStudio-v${{ steps.package.outputs.version }}-linux-x86_64-snap
+          name: Tascad-v${{ steps.package.outputs.version }}-linux-x86_64-snap
           path: ${{ steps.snap_package.outputs.snap }}
           if-no-files-found: error
 
@@ -303,7 +303,7 @@ jobs:
           cargo build --locked --release --target ${{ matrix.target }} -p dwg-thumbnailer-win
           # Later steps read the build from the host layout.
           mkdir -p target/release
-          cp target/${{ matrix.target }}/release/OpenCADStudio.exe target/release/
+          cp target/${{ matrix.target }}/release/Tascad.exe target/release/
           cp target/${{ matrix.target }}/release/dwg_thumbnailer_win.dll target/release/
 
       # Forks do not inherit repository secrets, so every signing step is
@@ -319,7 +319,7 @@ jobs:
           endpoint: ${{ secrets.AZURE_ENDPOINT }}
           signing-account-name: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           certificate-profile-name: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
-          files: ${{ github.workspace }}\target\release\OpenCADStudio.exe
+          files: ${{ github.workspace }}\target\release\Tascad.exe
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
@@ -346,7 +346,7 @@ jobs:
           if (-not $signtool) { throw "signtool.exe not found in the Windows SDK" }
           & $signtool sign /fd SHA256 /tr https://timestamp.digicert.com /td SHA256 `
             /f (Join-Path $env:RUNNER_TEMP "signing.pfx") /p $env:WINDOWS_PFX_PASSWORD `
-            (Resolve-Path target\release\OpenCADStudio.exe).Path
+            (Resolve-Path target\release\Tascad.exe).Path
           if ($LASTEXITCODE -ne 0) { throw "signtool failed for the executable" }
 
       - name: Note unsigned executable
@@ -365,7 +365,7 @@ jobs:
           $version = "${{ steps.version.outputs.msi }}"
           $candle = Join-Path $env:WIX "bin\candle.exe"
           $light  = Join-Path $env:WIX "bin\light.exe"
-          $exePath  = (Resolve-Path target\release\OpenCADStudio.exe).Path
+          $exePath  = (Resolve-Path target\release\Tascad.exe).Path
           $iconPath = (Resolve-Path packaging\windows\AppIcon.ico).Path
           # GPL-3 license RTF shown on the installer's EULA page.
           $licensePath = (Resolve-Path packaging\windows\License.rtf).Path
@@ -377,7 +377,7 @@ jobs:
           # candle writes one .wixobj per source into this directory (the
           # trailing slash tells it -out is a folder, not a single file).
           $objDir   = Join-Path $PWD "packaging\windows\"
-          $msiPath  = Join-Path $PWD "OpenCADStudio.msi"
+          $msiPath  = Join-Path $PWD "Tascad.msi"
           & $candle -arch ${{ matrix.wix_arch }} `
             "-dVersion=$version" `
             "-dSource=$exePath" `
@@ -404,7 +404,7 @@ jobs:
           endpoint: ${{ secrets.AZURE_ENDPOINT }}
           signing-account-name: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           certificate-profile-name: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
-          files: ${{ github.workspace }}\OpenCADStudio.msi
+          files: ${{ github.workspace }}\Tascad.msi
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
@@ -421,7 +421,7 @@ jobs:
           if (-not $signtool) { throw "signtool.exe not found in the Windows SDK" }
           & $signtool sign /fd SHA256 /tr https://timestamp.digicert.com /td SHA256 `
             /f (Join-Path $env:RUNNER_TEMP "signing.pfx") /p $env:WINDOWS_PFX_PASSWORD `
-            (Resolve-Path OpenCADStudio.msi).Path
+            (Resolve-Path Tascad.msi).Path
           if ($LASTEXITCODE -ne 0) { throw "signtool failed for the MSI" }
 
       - name: Note unsigned MSI
@@ -437,10 +437,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "${{ env.RELEASE_TAG }}"
-          $exe = "OpenCADStudio-$tag-windows-${{ matrix.arch }}-portable.exe"
-          $msi = "OpenCADStudio-$tag-windows-${{ matrix.arch }}-installer.msi"
-          Move-Item target\release\OpenCADStudio.exe $exe
-          Move-Item OpenCADStudio.msi $msi
+          $exe = "Tascad-$tag-windows-${{ matrix.arch }}-portable.exe"
+          $msi = "Tascad-$tag-windows-${{ matrix.arch }}-installer.msi"
+          Move-Item target\release\Tascad.exe $exe
+          Move-Item Tascad.msi $msi
           gh release upload $tag `
             $exe $msi `
             --clobber --repo ${{ github.repository }}
@@ -498,17 +498,17 @@ jobs:
 
       - name: Build .icns from SVG
         run: |
-          mkdir -p OpenCADStudio.iconset
+          mkdir -p Tascad.iconset
           # Render all the sizes Apple expects in an .icns.
           for SIZE in 16 32 64 128 256 512 1024; do
-            rsvg-convert -w $SIZE -h $SIZE assets/logo.svg -o OpenCADStudio.iconset/icon_${SIZE}x${SIZE}.png
+            rsvg-convert -w $SIZE -h $SIZE assets/logo.svg -o Tascad.iconset/icon_${SIZE}x${SIZE}.png
           done
           # @2x retina variants (half-size base name)
           for BASE in 16 32 128 256 512; do
             DOUBLE=$((BASE * 2))
-            cp OpenCADStudio.iconset/icon_${DOUBLE}x${DOUBLE}.png OpenCADStudio.iconset/icon_${BASE}x${BASE}@2x.png
+            cp Tascad.iconset/icon_${DOUBLE}x${DOUBLE}.png Tascad.iconset/icon_${BASE}x${BASE}@2x.png
           done
-          iconutil -c icns OpenCADStudio.iconset -o AppIcon.icns
+          iconutil -c icns Tascad.iconset -o AppIcon.icns
 
       - name: Build DWG/DXF document .icns from the same SVG sources
         run: |
@@ -550,13 +550,13 @@ jobs:
 
       - name: Assemble .app bundle
         run: |
-          APP=OpenCADStudio.app
+          APP=Tascad.app
           rm -rf "$APP"
           mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/PlugIns"
           # Finder opens the launcher, which relays files to the sibling GUI.
-          cp target/${{ matrix.target }}/release/ocs_launcher "$APP/Contents/MacOS/OpenCADStudio"
-          cp target/${{ matrix.target }}/release/OpenCADStudio "$APP/Contents/MacOS/OpenCADStudio-App"
-          chmod +x "$APP/Contents/MacOS/OpenCADStudio" "$APP/Contents/MacOS/OpenCADStudio-App"
+          cp target/${{ matrix.target }}/release/ocs_launcher "$APP/Contents/MacOS/Tascad"
+          cp target/${{ matrix.target }}/release/Tascad "$APP/Contents/MacOS/Tascad-App"
+          chmod +x "$APP/Contents/MacOS/Tascad" "$APP/Contents/MacOS/Tascad-App"
           cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
           cp DWG.icns DXF.icns "$APP/Contents/Resources/"
           # First-party Python scripting plugin. It remains out of process and
@@ -582,15 +582,15 @@ jobs:
 
       - name: Ad-hoc code-sign the bundle
         run: |
-          codesign --force --sign - --timestamp=none OpenCADStudio.app/Contents/MacOS/OpenCADStudio-App
+          codesign --force --sign - --timestamp=none Tascad.app/Contents/MacOS/Tascad-App
           codesign --force --sign - --timestamp=none \
             --entitlements crates/dwg-thumbnailer/macos/entitlements.plist \
-            OpenCADStudio.app/Contents/PlugIns/DWGThumbnail.appex
-          codesign --force --sign - --timestamp=none OpenCADStudio.app
-          codesign --verify --deep --strict --verbose=2 OpenCADStudio.app
+            Tascad.app/Contents/PlugIns/DWGThumbnail.appex
+          codesign --force --sign - --timestamp=none Tascad.app
+          codesign --verify --deep --strict --verbose=2 Tascad.app
           # --xml keeps newer codesign builds from prefixing text headers,
           # which made the entitlements parse fail with InvalidFileException.
-          codesign -d --entitlements - --xml OpenCADStudio.app/Contents/PlugIns/DWGThumbnail.appex \
+          codesign -d --entitlements - --xml Tascad.app/Contents/PlugIns/DWGThumbnail.appex \
             | python3 -c 'import io, plistlib, sys; ent = plistlib.load(io.BytesIO(sys.stdin.buffer.read())); print("entitlements:", ent); assert ent.get("com.apple.security.app-sandbox") is True'
 
       # The check script comes from the workflow's own commit, so rebuilding
@@ -613,7 +613,7 @@ jobs:
           # Rosetta translates the Intel build on its first start, which
           # takes far longer than a native start.
           OCS_HANDSHAKE_TIMEOUT: ${{ matrix.arch == 'x86_64' && '180' || '10' }}
-        run: python3 ci-scripts/docs/automation/mcp_handshake.py OpenCADStudio.app/Contents/MacOS/OpenCADStudio
+        run: python3 ci-scripts/docs/automation/mcp_handshake.py Tascad.app/Contents/MacOS/Tascad
 
       # Stage the app beside an /Applications symlink so the mounted image
       # offers drag-to-install (#769), matching packaging/build_macos_signed.sh.
@@ -621,40 +621,40 @@ jobs:
         run: |
           rm -rf dmg-staging
           mkdir dmg-staging
-          cp -R OpenCADStudio.app dmg-staging/
+          cp -R Tascad.app dmg-staging/
           ln -s /Applications dmg-staging/Applications
           set +e
           for attempt in 1 2 3 4 5; do
-            hdiutil detach "/Volumes/Open CAD Studio" >/dev/null 2>&1 || true
-            rm -f OpenCADStudio.dmg
+            hdiutil detach "/Volumes/Tascad" >/dev/null 2>&1 || true
+            rm -f Tascad.dmg
             hdiutil create \
-              -volname "Open CAD Studio" \
+              -volname "Tascad" \
               -srcfolder dmg-staging \
               -ov -format UDZO \
-              OpenCADStudio.dmg && break
+              Tascad.dmg && break
             echo "hdiutil create failed (attempt $attempt) — retrying in 5s"
             sleep 5
           done
           set -e
-          test -f OpenCADStudio.dmg
+          test -f Tascad.dmg
           rm -rf dmg-staging
 
       - name: Verify .dmg layout
         run: |
           MNT=$(mktemp -d)
-          hdiutil attach -readonly -nobrowse -mountpoint "$MNT" OpenCADStudio.dmg
+          hdiutil attach -readonly -nobrowse -mountpoint "$MNT" Tascad.dmg
           ls -la "$MNT"
-          test -d "$MNT/OpenCADStudio.app"
+          test -d "$MNT/Tascad.app"
           test "$(readlink "$MNT/Applications")" = /Applications
-          codesign --verify --deep --strict "$MNT/OpenCADStudio.app"
+          codesign --verify --deep --strict "$MNT/Tascad.app"
           hdiutil detach "$MNT"
 
       - name: Upload .dmg as workflow artifact
         if: env.RELEASE_TAG == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: OpenCADStudio-macos-${{ matrix.arch }}-dmg
-          path: OpenCADStudio.dmg
+          name: Tascad-macos-${{ matrix.arch }}-dmg
+          path: Tascad.dmg
           if-no-files-found: error
 
       - name: Upload .dmg to release
@@ -662,8 +662,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ASSET=OpenCADStudio-${{ env.RELEASE_TAG }}-macos-${{ matrix.arch }}.dmg
-          mv OpenCADStudio.dmg "$ASSET"
+          ASSET=Tascad-${{ env.RELEASE_TAG }}-macos-${{ matrix.arch }}.dmg
+          mv Tascad.dmg "$ASSET"
           gh release upload ${{ env.RELEASE_TAG }} "$ASSET" --clobber --repo ${{ github.repository }}
 
       - name: Emit Homebrew cask sha256
@@ -671,10 +671,10 @@ jobs:
         run: |
           VERSION="${{ env.RELEASE_TAG }}"
           VERSION="${VERSION#v}"
-          SHA=$(shasum -a 256 OpenCADStudio-${{ env.RELEASE_TAG }}-macos-${{ matrix.arch }}.dmg | awk '{print $1}')
+          SHA=$(shasum -a 256 Tascad-${{ env.RELEASE_TAG }}-macos-${{ matrix.arch }}.dmg | awk '{print $1}')
           {
             echo "## Homebrew cask bump (${{ matrix.arch }})"
-            echo "Update \`packaging/homebrew/open-cad-studio.rb\`:"
+            echo "Update \`packaging/homebrew/tascad.rb\`:"
             echo '```ruby'
             echo "  version \"$VERSION\""
             echo "  sha256 \"$SHA\""

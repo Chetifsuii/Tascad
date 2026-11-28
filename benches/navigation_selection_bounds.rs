@@ -1,4 +1,4 @@
-//! OpenCADStudio navigation selection-bounds benchmark.
+//! Tascad navigation selection-bounds benchmark.
 //!
 //! Orbiting with a selection pivots about the selection's centre. The bounds
 //! were found by building the wires of the whole active space — every entity,
@@ -22,7 +22,7 @@ use std::time::Instant;
 
 use document::entities::{EntityType, Line};
 use document::types::Vector3;
-use OpenCADStudio::scene::Scene;
+use Tascad::scene::Scene;
 
 const LINES: usize = 100_000;
 const SELECTED: [usize; 4] = [10, 20, 30, 40];

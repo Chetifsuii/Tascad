@@ -27,6 +27,28 @@ fn rgb(hex: u32) -> Color {
     )
 }
 
+/// Display name of the bright Tascad theme (the default).
+pub const TASCAD_LIGHT: &str = "Tascad Light";
+
+/// Model-space canvas for [`TASCAD_LIGHT`]: a soft off-white.
+pub const TASCAD_LIGHT_CANVAS: [u8; 3] = [0xF7, 0xF9, 0xFC];
+
+/// Bright chrome, dark slate text, violet-blue accent.
+#[must_use]
+pub fn tascad_light() -> Theme {
+    Theme::custom(
+        TASCAD_LIGHT,
+        Seed {
+            background: rgb(0xFF_FFFF),
+            text: rgb(0x1F_2937),
+            primary: rgb(0x5B_6CFF),
+            success: rgb(0x16_A34A),
+            warning: rgb(0xD9_7706),
+            danger: rgb(0xDC_2626),
+        },
+    )
+}
+
 /// Blue-grey chrome, light grey text, blue accent.
 #[must_use]
 pub fn studio_dark() -> Theme {
@@ -46,7 +68,7 @@ pub fn studio_dark() -> Theme {
 /// The Studio themes, in the order the theme picker should show them.
 #[must_use]
 pub fn studio_themes() -> Vec<Theme> {
-    vec![studio_dark()]
+    vec![tascad_light(), studio_dark()]
 }
 
 /// The canvas colour a Studio theme asks for, or `None` for any other theme.
@@ -55,6 +77,7 @@ pub fn studio_themes() -> Vec<Theme> {
 pub fn studio_canvas(theme: &Theme) -> Option<[u8; 3]> {
     match theme.to_string().as_str() {
         STUDIO_DARK => Some(STUDIO_DARK_CANVAS),
+        TASCAD_LIGHT => Some(TASCAD_LIGHT_CANVAS),
         _ => None,
     }
 }

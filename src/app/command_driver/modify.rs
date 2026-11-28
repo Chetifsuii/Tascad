@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn handle_lengthen_entity(
         &mut self,
         handle: Handle,

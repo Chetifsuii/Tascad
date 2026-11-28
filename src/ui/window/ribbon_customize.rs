@@ -489,8 +489,8 @@ mod file_tests {
     /// works replaces them.
     #[test]
     fn an_import_replaces_the_panels_and_a_bad_one_changes_nothing() {
-        use crate::app::{Message, OpenCADStudio};
-        let mut app = OpenCADStudio::new_for_test();
+        use crate::app::{Message, Tascad};
+        let mut app = Tascad::new_for_test();
         let _ = app.update(Message::RibbonCustomizeOpen);
         let _ = app.update(Message::RibbonCustomize(Msg::NewPanel));
         let before = app.ribbon.custom_panels().to_vec();
@@ -517,9 +517,9 @@ mod file_tests {
 /// can have (finding 173: "Apply & Exit" wrapped onto two lines).
 #[cfg(test)]
 mod footer_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
 
-    fn text_bounds(app: &OpenCADStudio, size: iced::Size, label: &str) -> iced::Rectangle {
+    fn text_bounds(app: &Tascad, size: iced::Size, label: &str) -> iced::Rectangle {
         let mut ui = iced_test::Simulator::with_size(
             iced::Settings::default(),
             size,
@@ -532,7 +532,7 @@ mod footer_tests {
     }
 
     /// Every label has the height of `one_line` and sits on its row.
-    fn assert_one_row(app: &OpenCADStudio, size: iced::Size, one_line: &str, labels: &[&str]) {
+    fn assert_one_row(app: &Tascad, size: iced::Size, one_line: &str, labels: &[&str]) {
         let single = text_bounds(app, size, one_line);
         for label in labels {
             let at = text_bounds(app, size, label);
@@ -558,7 +558,7 @@ mod footer_tests {
 
     #[test]
     fn the_shortcuts_footer_is_one_row_at_the_default_and_the_smallest_size() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.update(Message::ShortcutsPanelOpen);
         for size in SIZES {
             assert_one_row(
@@ -572,7 +572,7 @@ mod footer_tests {
 
     #[test]
     fn the_customize_footer_is_one_row_at_the_default_and_the_smallest_size() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.update(Message::RibbonCustomizeOpen);
         for size in SIZES {
             assert_one_row(&app, size, "Close", &["Keyboard Shortcuts…", "Export…", "Import…"]);

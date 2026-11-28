@@ -11,8 +11,8 @@ use glam::DVec3;
 /// A drawing whose current style "Notes" has a fixed height of 2.5, width
 /// 0.8 and a 15° oblique angle, and "Tall" a fixed height of 3.5; the
 /// editor open on `raw` at `height`.
-fn editing(raw: &str, height: f64) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn editing(raw: &str, height: f64) -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -33,15 +33,15 @@ fn editing(raw: &str, height: f64) -> OpenCADStudio {
     app
 }
 
-fn ed(app: &OpenCADStudio) -> &MTextEditorState {
+fn ed(app: &Tascad) -> &MTextEditorState {
     app.mtext_editor.as_ref().unwrap()
 }
 
-fn raw(app: &OpenCADStudio) -> String {
+fn raw(app: &Tascad) -> String {
     ed(app).content.text()
 }
 
-fn origins(app: &OpenCADStudio) -> [Option<ValueOrigin>; 4] {
+fn origins(app: &Tascad) -> [Option<ValueOrigin>; 4] {
     let ed = ed(app);
     [
         Some(ed.value_origin("font")),

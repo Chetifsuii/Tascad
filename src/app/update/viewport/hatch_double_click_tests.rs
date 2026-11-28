@@ -1,13 +1,13 @@
 use super::*;
 
 mod hatch_double_click_tests {
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use document::entities::{BoundaryEdge, BoundaryPath, Hatch, PolylineEdge};
 use document::types::Vector2;
 
 /// A solid hatch over (0,0)–(10,10), and the window point at its centre.
-fn app_with_hatch() -> (OpenCADStudio, document::Handle, iced::Point, iced::Point) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_hatch() -> (Tascad, document::Handle, iced::Point, iced::Point) {
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut hatch = Hatch::new();
@@ -49,7 +49,7 @@ fn app_with_hatch() -> (OpenCADStudio, document::Handle, iced::Point, iced::Poin
     (app, handle, cursor, cursor_local)
 }
 
-fn click(app: &mut OpenCADStudio, cursor: iced::Point) {
+fn click(app: &mut Tascad, cursor: iced::Point) {
     let _ = app.update(Message::ViewportMove(cursor));
     let _ = app.update(Message::ViewportLeftPressAt(cursor));
     let _ = app.update(Message::ViewportLeftRelease);
@@ -107,7 +107,7 @@ fn hatchedit_picks_a_hatch_by_its_fill() {
     let (mut app, _handle, cursor, _) = app_with_hatch();
     let i = app.active_tab;
     let _ = app.dispatch_command("HATCHEDIT");
-    let picking = |app: &OpenCADStudio| {
+    let picking = |app: &Tascad| {
         app.tabs[i]
             .active_cmd
             .as_ref()

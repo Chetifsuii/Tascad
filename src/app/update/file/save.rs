@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl Tascad {
     /// Write `source` to `path` (WBLOCK and -WBLOCK): an existing block, the
     /// whole drawing, or objects, which then are kept, converted to a block
     /// named after the file, or deleted.
@@ -485,7 +485,7 @@ impl OpenCADStudio {
             .as_deref()
             .and_then(|p| p.file_stem())
             .map_or_else(
-                || "OpenCADStudio".to_string(),
+                || "Tascad".to_string(),
                 |s| s.to_string_lossy().into_owned(),
             );
         let worker_path = path.clone();
@@ -1578,7 +1578,7 @@ impl OpenCADStudio {
                     .map(|name| name.to_string_lossy().into_owned())
                     .unwrap_or_else(|| outcome.path.display().to_string());
                 self.command_line.push_error_once(
-                    crate::tf!("Save stopped: \"{file_name}\" changed outside Open CAD Studio.")
+                    crate::tf!("Save stopped: \"{file_name}\" changed outside Tascad.")
                         .as_ref(),
                 );
                 self.pending_external_change = Some(crate::app::PendingExternalChange {

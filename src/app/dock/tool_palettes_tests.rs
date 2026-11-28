@@ -14,7 +14,7 @@ use document::entities::{Insert, Line};
 use document::types::{Color, Vector3};
 use document::EntityType;
 
-fn define_block(app: &mut crate::app::OpenCADStudio, name: &str) {
+fn define_block(app: &mut crate::app::Tascad, name: &str) {
     let i = app.active_tab;
     let line = Line::from_points(Vector3::ZERO, Vector3::new(10.0, 0.0, 0.0));
     app.tabs[i]
@@ -22,7 +22,7 @@ fn define_block(app: &mut crate::app::OpenCADStudio, name: &str) {
         .define_block_raw(name, Vector3::ZERO, vec![EntityType::Line(line)]);
 }
 
-fn fixture_dynamic_block(app: &mut crate::app::OpenCADStudio) -> String {
+fn fixture_dynamic_block(app: &mut crate::app::Tascad) -> String {
     let name = "DYN_VALVE";
     define_block(app, name);
     let i = app.active_tab;

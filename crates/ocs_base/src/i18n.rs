@@ -655,7 +655,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).unwrap();
             let message = loader.get_attr("block-flip-frame-feedback", "unavailable");
             assert!(!message.is_empty(), "{language:?}");
@@ -674,7 +674,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).unwrap();
             let created = loader.get_attr("block-action-targets", "create-prompt");
             assert!(
@@ -722,7 +722,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).unwrap();
             let footer = format_attribute_with(
                 &loader,
@@ -749,7 +749,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).unwrap();
             for authored in [
                 "Revert",
@@ -777,7 +777,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).unwrap();
             for source in [
                 "Move",
@@ -813,7 +813,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).expect("Fluent resources must parse");
             let translated = loader.get_attr("block-construction", attribute);
             for token in tokens {
@@ -845,7 +845,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).expect("Fluent resources must parse");
             for (source, attribute) in prompts {
                 assert_eq!(catalog_ids(source), Some(("block-action-bars", attribute)));
@@ -905,7 +905,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).expect("Fluent resources must parse");
             for (source, ids) in messages {
                 assert_eq!(catalog_ids(source), Some(ids), "{source}");
@@ -949,7 +949,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).expect("Fluent resources must parse");
             let actual: BTreeSet<_> =
                 loader.with_message_iter(&language.requested()[0], |messages| {
@@ -1012,7 +1012,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).expect("Fluent resources must parse");
             let args = [("closed", "[2,6]"), ("open", "(2,6]")]
                 .into_iter()
@@ -1041,7 +1041,7 @@ mod tests {
     /// (#2413).
     #[test]
     fn the_text_style_labels_are_hungarian() {
-        let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+        let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
         load_language(&loader, Language::HuHu).expect("Fluent resources must parse");
         assert_eq!(
             loader.get_attr("table-cmd", "styles-in-use"),
@@ -1099,13 +1099,13 @@ mod tests {
             "float-title-bottom",
             "floating-suffix",
         ];
-        let english = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+        let english = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
         load_language(&english, Language::EnUs).expect("Fluent resources must parse");
         for language in Language::ALL
             .into_iter()
             .filter(|language| !matches!(language, Language::System | Language::EnUs))
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).expect("Fluent resources must parse");
             for key in KEYS {
                 let text = loader.get_attr("ribbon-menu", key);
@@ -1128,7 +1128,7 @@ mod tests {
             .into_iter()
             .filter(|language| *language != Language::System)
         {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).expect("Fluent resources must parse");
             let attributes: BTreeSet<String> =
                 loader.with_message_iter(&language.requested()[0], |messages| {
@@ -1154,7 +1154,7 @@ mod tests {
 
     #[test]
     fn every_catalog_covers_and_formats_the_source_catalog() {
-        let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+        let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
         load_language(&loader, Language::EnUs).expect("English Fluent resources must parse");
         let keys = |loader: &FluentLanguageLoader, language: Language| {
             loader.with_message_iter(&language.requested()[0], |messages| {
@@ -1179,7 +1179,7 @@ mod tests {
         let source = keys(&loader, Language::EnUs);
         assert!(!source.is_empty());
 
-        let english = Localizations::get("en-US/opencadstudio.ftl").unwrap();
+        let english = Localizations::get("en-US/tascad.ftl").unwrap();
         let english = std::str::from_utf8(&english.data).unwrap();
         let variables: Vec<_> = english
             .split('$')
@@ -1220,13 +1220,13 @@ mod tests {
         };
         for language in Language::ALL.into_iter().filter(|l| *l != Language::System) {
             let resource =
-                Localizations::get(&format!("{}/opencadstudio.ftl", language.requested()[0]))
+                Localizations::get(&format!("{}/tascad.ftl", language.requested()[0]))
                     .unwrap();
             let text = std::str::from_utf8(&resource.data).unwrap();
             if let Err((_, errors)) = fluent_syntax::parser::parse(text) {
                 panic!("Invalid Fluent syntax in {language:?}: {errors:?}");
             }
-            let localized = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let localized = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&localized, language).expect("Fluent resources must parse");
             let actual = keys(&localized, language);
             let extra: Vec<_> = actual.difference(&source).collect();
@@ -1257,7 +1257,7 @@ mod tests {
 
     #[test]
     fn greek_language_setting_round_trips() {
-        let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+        let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
         load_language(&loader, Language::ElGr).expect("Greek Fluent resources must parse");
         assert_eq!(loader.get_attr("language", "greek"), "Ελληνικά");
         assert_eq!(serde_json::to_string(&Language::ElGr).unwrap(), "\"el-GR\"");
@@ -1267,7 +1267,7 @@ mod tests {
     fn cached_labels_match_the_loader_in_every_locale() {
         let sources = ["Import Styles", "Existing", "Ok", "Paused"];
         for (index, language) in Language::ALL.into_iter().enumerate() {
-            let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+            let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
             load_language(&loader, language).expect("every embedded locale must load");
             let generation = index as u64;
             let cache = RefCell::new((generation, rustc_hash::FxHashMap::default()));
@@ -1305,9 +1305,9 @@ mod tests {
 
     #[test]
     fn a_new_language_generation_rerenders_cached_labels() {
-        let english = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+        let english = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
         load_language(&english, Language::EnUs).expect("English Fluent resources must parse");
-        let chinese = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+        let chinese = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
         load_language(&chinese, Language::ZhCn).expect("Chinese Fluent resources must parse");
         let cache = RefCell::new((0, rustc_hash::FxHashMap::default()));
         let source = "Draw";
@@ -1325,7 +1325,7 @@ mod tests {
 
     #[test]
     fn switching_language_bumps_the_generation() {
-        let loader = FluentLanguageLoader::new("opencadstudio", "en-US".parse().unwrap());
+        let loader = FluentLanguageLoader::new("tascad", "en-US".parse().unwrap());
         let before = LANGUAGE_GENERATION.load(Ordering::Acquire);
         switch_language(&loader, Language::DeDe).expect("German Fluent resources must parse");
         assert!(LANGUAGE_GENERATION.load(Ordering::Acquire) > before);

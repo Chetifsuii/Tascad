@@ -36,13 +36,13 @@ plugin in `plugins/opencad.python/` next to the executable.
 
 ```bash
 bash plugins/opencad-python/tools/stage-bundled.sh work/plugin --debug
-cargo build --bin OpenCADStudio
+cargo build --bin Tascad
 OCS_TEST_PYTHON_PLUGIN=work/plugin/libopencad_python.so \
-OCS_PLUGIN_RUNNER_EXE=target/debug/OpenCADStudio \
+OCS_PLUGIN_RUNNER_EXE=target/debug/Tascad \
 cargo test --lib -- --test-threads=1 python
 ```
 
-(`opencad_python.dll` and `OpenCADStudio.exe` on Windows.) Expect 60 passed. **Without the two
+(`opencad_python.dll` and `Tascad.exe` on Windows.) Expect 60 passed. **Without the two
 environment variables these tests are skipped and still report success**; `python-host-check.yml` fails
 instead of skipping.
 
@@ -88,7 +88,7 @@ several kinds and features are interleaved, so read by area rather than commit b
 
    | File | Change |
    |---|---|
-   | `src/plugin/external.rs`, `src/ui/window/plugin_manager.rs` | Bundled-plugin discovery (`bundled_plugins_dir`, `OCS_BUNDLED_PLUGINS_DIR`, a "Bundled with Open CAD Studio" label). A per-user plugin with the same id still overrides the bundled one. |
+   | `src/plugin/external.rs`, `src/ui/window/plugin_manager.rs` | Bundled-plugin discovery (`bundled_plugins_dir`, `OCS_BUNDLED_PLUGINS_DIR`, a "Bundled with Tascad" label). A per-user plugin with the same id still overrides the bundled one. |
    | `src/plugin/v4_support.rs`, `src/app/update/mod.rs`, `src/app/automation.rs` | New `DrawingChanged` and `CommandStateChanged` notifications; a drawing-changed notification after automation ops. |
    | `src/entities/{mline,table,helix,dimension}.rs` | `normalize_scripted_*`: derived state a script must not set (MLine geometry, Table merges, Helix spline, Dimension measurement). Called only from the plugin host. |
    | `src/scene/selection.rs`, `src/scene/entity.rs`, `src/app/layers.rs` | `replace_selection_exact`, preserving storage data on entity replacement, `set_current_layer_name`. |
@@ -126,8 +126,8 @@ several kinds and features are interleaved, so read by area rather than commit b
 ## What is deliberately not done
 
 - **Twelve of the 43 kinds are not `Complete`** (see the ledger). Seven are blocked by DXF bugs in
-  opencadcodec, whose fixes are submitted as [opencadcodec#48](https://github.com/HakanSeven12/opencadcodec/pull/48) and
-  [#51](https://github.com/HakanSeven12/opencadcodec/pull/51). **This change still pins the unfixed opencadcodec revision**,
+  opencadcodec, whose fixes are submitted as [opencadcodec#48](https://github.com/TASCAD_GITHUB_USER/opencadcodec/pull/48) and
+  [#51](https://github.com/TASCAD_GITHUB_USER/opencadcodec/pull/51). **This change still pins the unfixed opencadcodec revision**,
   so its canary tests assert the old behaviour; once those merge, the pin moves, the canaries flip and those kinds
   can be marked complete. The other five are held by the DWG format, a kind change on DXF save, an image-reactor
   structure that cannot be verified, an update-only decision, and a missing creation path.

@@ -6,8 +6,8 @@ use crate::ui::window::drafting_settings::{DraftingSettingsState, DraftingSettin
 
 /// A new drawing with the given LUNITS (2 decimal, 4 architectural) and
 /// LUPREC.
-fn app_with_units(lunits: i16, luprec: i16) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_units(lunits: i16, luprec: i16) -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.document.header;
@@ -16,7 +16,7 @@ fn app_with_units(lunits: i16, luprec: i16) -> OpenCADStudio {
     app
 }
 
-fn open_dialog(app: &mut OpenCADStudio) -> DraftingSettingsState {
+fn open_dialog(app: &mut Tascad) -> DraftingSettingsState {
     let _ = app.update(Message::OpenDraftingSettings(
         DraftingSettingsTab::SnapAndGrid,
     ));
@@ -26,12 +26,12 @@ fn open_dialog(app: &mut OpenCADStudio) -> DraftingSettingsState {
 }
 
 /// A line typed at the command line and ended with Enter.
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut Tascad, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandSubmit);
 }
 
-fn set_spacings(app: &mut OpenCADStudio, snap: f32, grid: (f32, f32)) {
+fn set_spacings(app: &mut Tascad, snap: f32, grid: (f32, f32)) {
     app.snapper.snap_spacing_x = snap;
     app.snapper.snap_spacing_y = snap;
     app.grid_spacing_x = grid.0;

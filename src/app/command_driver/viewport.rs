@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn handle_mview_create(
         &mut self,
         viewport: document::entities::Viewport,

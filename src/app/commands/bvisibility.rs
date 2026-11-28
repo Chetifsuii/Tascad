@@ -1,12 +1,12 @@
 //! BVSTATE, BVHIDE and BVSHOW: the visibility states of the block open in
 //! the Block Editor (see `scene::block_visibility`).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::scene::block_visibility as visibility;
 use document::{Document, EntityType, Handle};
 use iced::Task;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn handle_place_block_orientation_parameter(
         &mut self,
         result: crate::command::CmdResult,

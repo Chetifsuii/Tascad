@@ -19,7 +19,7 @@ mod field_tests;
 #[cfg(test)]
 mod open_tests;
 
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use crate::scene::model::object::PropSection;
 use crate::ui::node_graph::{Drag, GraphMsg, NodeRow, NodeSection, ObjectKind, RowWidget};
 use document::Handle;
@@ -174,7 +174,7 @@ pub(in crate::app) fn parse_graph(
 ) -> Result<crate::ui::node_graph::LoadedGraph, String> {
     crate::ui::node_graph::Graph::from_file(bytes).map(crate::ui::node_graph::LoadedGraph::new)
 }
-impl OpenCADStudio {
+impl Tascad {
     /// The Properties panel's single-object page for `handle`.
     fn graph_panel_sections(&self, i: usize, handle: Handle) -> Vec<PropSection> {
         let tab = &self.tabs[i];
@@ -1086,7 +1086,7 @@ impl OpenCADStudio {
 
 /// The drawing as the graph sees it.
 struct AppHost<'a> {
-    app: &'a mut OpenCADStudio,
+    app: &'a mut Tascad,
     i: usize,
     tasks: Vec<Task<Message>>,
 }

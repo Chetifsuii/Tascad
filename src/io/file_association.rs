@@ -1,4 +1,4 @@
-//! "Make Open CAD Studio the default for .dwg / .dxf" — the platform-specific
+//! "Make Tascad the default for .dwg / .dxf" — the platform-specific
 //! plumbing behind the one-time first-launch prompt (see `app::update`'s
 //! `AssocPrompt*` handlers).
 //!
@@ -10,7 +10,7 @@
 //!     per-app default-programs dialog via
 //!     `IApplicationAssociationRegistrationUI::LaunchAdvancedAssociationUI`,
 //!     passing the RegisteredApplications name the MSI registered
-//!     ("Open CAD Studio"). The user confirms there.
+//!     ("Tascad"). The user confirms there.
 //!   * Linux — `xdg-mime default` writes the association into the user's
 //!     `mimeapps.list`; no separate consent step. The .desktop file already
 //!     declares the matching `MimeType=` entries.
@@ -27,7 +27,7 @@
 /// `CFBundleIdentifier` in packaging/Info.plist and the installed `*.desktop`
 /// basename.
 #[cfg(any(target_os = "macos", target_os = "linux"))]
-pub(crate) const APP_ID: &str = "io.github.HakanSeven12.OpenCadStudio";
+pub(crate) const APP_ID: &str = "io.github.TASCAD_GITHUB_USER.Tascad";
 
 /// Silently register this app as *a* handler (not necessarily the default) for
 /// .dwg / .dxf, so it appears in the OS "Open with" list. Unlike
@@ -186,7 +186,7 @@ mod windows_impl {
     }
 
     // Must match the RegisteredApplications value name in packaging/windows/main.wxs.
-    const APP_REGISTRY_NAME: &str = "Open CAD Studio";
+    const APP_REGISTRY_NAME: &str = "Tascad";
 
     pub(super) fn set_default() -> Result<String, String> {
         unsafe {
@@ -248,7 +248,7 @@ mod windows_impl {
             .spawn()
             .ok()?;
         Some(
-            "Opened Settings → Default apps — choose Open CAD Studio for .dwg / .dxf there."
+            "Opened Settings → Default apps — choose Tascad for .dwg / .dxf there."
                 .to_string(),
         )
     }
@@ -263,11 +263,11 @@ mod windows_impl {
     /// (they point at now-deleted ProgIDs, which Windows simply ignores).
     pub(super) fn unregister_handler() -> Result<(), String> {
         for key in [
-            r"Software\Classes\Applications\OpenCADStudio.exe",
-            r"Software\Classes\OpenCADStudio.DWG",
-            r"Software\Classes\OpenCADStudio.DXF",
-            r"Software\Classes\OpenCADStudio.BAK",
-            r"Software\Open CAD Studio",
+            r"Software\Classes\Applications\Tascad.exe",
+            r"Software\Classes\Tascad.DWG",
+            r"Software\Classes\Tascad.DXF",
+            r"Software\Classes\Tascad.BAK",
+            r"Software\Tascad",
         ] {
             let w = wide(key);
             unsafe {
@@ -349,7 +349,7 @@ mod windows_impl {
         }
         let dll = dll.to_string_lossy();
         let clsid_base = format!(r"Software\Classes\CLSID\{THUMB_CLSID}");
-        set_string(&clsid_base, None, "OpenCADStudio DWG Thumbnail Provider")?;
+        set_string(&clsid_base, None, "Tascad DWG Thumbnail Provider")?;
         set_string(&format!(r"{clsid_base}\InprocServer32"), None, &dll)?;
         set_string(
             &format!(r"{clsid_base}\InprocServer32"),
@@ -384,22 +384,22 @@ mod windows_impl {
 
     /// Register the running .exe (per-user, HKCU) so the portable build matches
     /// what the MSI provides machine-wide:
-    ///   * an `Applications\OpenCADStudio.exe` entry → listed under "Open with";
+    ///   * an `Applications\Tascad.exe` entry → listed under "Open with";
     ///   * ProgIDs + a Capabilities / RegisteredApplications block → the app is
     ///     a default-app candidate, so the in-app "set as default" prompt's OS
-    ///     dialog (LaunchAdvancedAssociationUI "Open CAD Studio") finds it.
+    ///     dialog (LaunchAdvancedAssociationUI "Tascad") finds it.
     pub(super) fn register_handler() -> Result<(), String> {
         let exe = std::env::current_exe().map_err(|e| e.to_string())?;
         let exe = exe.to_string_lossy().to_string();
 
         // ── "Open with" exe listing ─────────────────────────────────────────
-        const APP_BASE: &str = r"Software\Classes\Applications\OpenCADStudio.exe";
+        const APP_BASE: &str = r"Software\Classes\Applications\Tascad.exe";
         set_string(
             &format!(r"{APP_BASE}\shell\open\command"),
             None,
             &format!("\"{exe}\" \"%1\""),
         )?;
-        set_string(APP_BASE, Some("FriendlyAppName"), "Open CAD Studio")?;
+        set_string(APP_BASE, Some("FriendlyAppName"), "Tascad")?;
         // DefaultIcon is what Windows uses to show the app icon in the
         // "Open with" context-menu list and the "Choose another app" picker.
         set_string(
@@ -417,29 +417,29 @@ mod windows_impl {
         // ── ProgIDs (per-user mirror of the MSI's) ──────────────────────────
         // The Capabilities entries below point at these, and they must resolve
         // to a real open command for "set as default" to apply them.
-        register_progid(&exe, "OpenCADStudio.DWG", "DWG Drawing")?;
-        register_progid(&exe, "OpenCADStudio.DXF", "DXF Drawing")?;
-        register_progid(&exe, "OpenCADStudio.BAK", "CAD Backup")?;
+        register_progid(&exe, "Tascad.DWG", "DWG Drawing")?;
+        register_progid(&exe, "Tascad.DXF", "DXF Drawing")?;
+        register_progid(&exe, "Tascad.BAK", "CAD Backup")?;
         // Backups keep the system's generic icon so they stand apart from the
         // drawings next to them (#2875).
-        let bak_icon = wide(r"Software\Classes\OpenCADStudio.BAK\DefaultIcon");
+        let bak_icon = wide(r"Software\Classes\Tascad.BAK\DefaultIcon");
         unsafe {
             RegDeleteTreeW(HKEY_CURRENT_USER, bak_icon.as_ptr());
         }
         // Also offer the ProgIDs in each extension's Open-with list.
         set_string(
             r"Software\Classes\.dwg\OpenWithProgids",
-            Some("OpenCADStudio.DWG"),
+            Some("Tascad.DWG"),
             "",
         )?;
         set_string(
             r"Software\Classes\.dxf\OpenWithProgids",
-            Some("OpenCADStudio.DXF"),
+            Some("Tascad.DXF"),
             "",
         )?;
         set_string(
             r"Software\Classes\.bak\OpenWithProgids",
-            Some("OpenCADStudio.BAK"),
+            Some("Tascad.BAK"),
             "",
         )?;
 
@@ -447,9 +447,9 @@ mod windows_impl {
         // Mirrors the MSI's DefaultPrograms component, but per-user, so the
         // portable build is a Default-Apps candidate too. The value name in
         // RegisteredApplications must equal the name passed to
-        // LaunchAdvancedAssociationUI ("Open CAD Studio").
-        const CAP: &str = r"Software\Open CAD Studio\Capabilities";
-        set_string(CAP, Some("ApplicationName"), "Open CAD Studio")?;
+        // LaunchAdvancedAssociationUI ("Tascad").
+        const CAP: &str = r"Software\Tascad\Capabilities";
+        set_string(CAP, Some("ApplicationName"), "Tascad")?;
         set_string(
             CAP,
             Some("ApplicationDescription"),
@@ -458,22 +458,22 @@ mod windows_impl {
         set_string(
             &format!(r"{CAP}\FileAssociations"),
             Some(".dwg"),
-            "OpenCADStudio.DWG",
+            "Tascad.DWG",
         )?;
         set_string(
             &format!(r"{CAP}\FileAssociations"),
             Some(".dxf"),
-            "OpenCADStudio.DXF",
+            "Tascad.DXF",
         )?;
         set_string(
             &format!(r"{CAP}\FileAssociations"),
             Some(".bak"),
-            "OpenCADStudio.BAK",
+            "Tascad.BAK",
         )?;
         set_string(
             r"Software\RegisteredApplications",
-            Some("Open CAD Studio"),
-            r"Software\Open CAD Studio\Capabilities",
+            Some("Tascad"),
+            r"Software\Tascad\Capabilities",
         )?;
         Ok(())
     }
@@ -518,10 +518,10 @@ mod linux_impl {
     /// translated Comment/Keywords that scripts/export-locales.py maintains,
     /// and a StartupWMClass equal to APP_ID, which is the X11 WM_CLASS iced
     /// gives the window (see `boot` in app/mod.rs).
-    const PACKAGED_DESKTOP_ENTRY: &str = include_str!("../../packaging/OpenCADStudio.desktop");
+    const PACKAGED_DESKTOP_ENTRY: &str = include_str!("../../packaging/Tascad.desktop");
 
     /// The packaged .desktop entry with `Exec=` pointed at `exec`. The
-    /// packaged `Exec=OpenCADStudio` relies on PATH, which a portable binary
+    /// packaged `Exec=Tascad` relies on PATH, which a portable binary
     /// or an AppImage is not on.
     fn desktop_entry(exec: &str) -> String {
         let mut entry = String::with_capacity(PACKAGED_DESKTOP_ENTRY.len() + exec.len());
@@ -778,7 +778,7 @@ mod linux_impl {
             .status()
             .map_err(|e| format!("could not run xdg-mime: {e}"))?;
         if status.success() {
-            Ok("Open CAD Studio is now the default for .dwg and .dxf files.".to_string())
+            Ok("Tascad is now the default for .dwg and .dxf files.".to_string())
         } else {
             Err(format!("xdg-mime exited with {status}"))
         }
@@ -791,11 +791,11 @@ mod linux_impl {
 
         #[test]
         fn written_desktop_entry_is_the_packaged_one_with_an_absolute_exec() {
-            let entry = desktop_entry("/home/user/Apps/OpenCADStudio.AppImage");
+            let entry = desktop_entry("/home/user/Apps/Tascad.AppImage");
             let lines: Vec<&str> = entry.lines().collect();
 
             let exec: Vec<&&str> = lines.iter().filter(|l| l.starts_with("Exec=")).collect();
-            assert_eq!(exec, [&"Exec=/home/user/Apps/OpenCADStudio.AppImage %F"]);
+            assert_eq!(exec, [&"Exec=/home/user/Apps/Tascad.AppImage %F"]);
 
             // On X11 the taskbar ties the window to this entry through
             // StartupWMClass, which must equal the WM_CLASS iced sets: APP_ID.
@@ -891,7 +891,7 @@ mod macos_impl {
         }
         unsafe { CFRelease(bundle as *const c_void) };
         match last_err {
-            None => Ok("Open CAD Studio is now the default for .dwg and .dxf files.".to_string()),
+            None => Ok("Tascad is now the default for .dwg and .dxf files.".to_string()),
             Some(e) => Err(e),
         }
     }

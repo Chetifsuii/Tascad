@@ -3,7 +3,7 @@ use crate::scene::model::object::{BlockParameterKey, PropValue};
 use crate::scene::{block_actions as actions, block_lookup as lookup};
 use crate::ui::window::block_lookup::Action as A;
 
-fn choice(app: &OpenCADStudio) -> (BlockParameterKey, usize) {
+fn choice(app: &Tascad) -> (BlockParameterKey, usize) {
     app.tabs[app.active_tab]
         .properties
         .sections

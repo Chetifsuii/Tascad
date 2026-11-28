@@ -13,7 +13,7 @@ use ocs_geom::space::{NurbsCurve3, Plane, PlanarCurve};
 use ocs_solid::surfacing::{self, Span};
 use solidcore_record::brep as r;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::modules::surface::command::SurfaceRequest;
 
 /// SURFACEMODELINGMODE: 0 makes procedural surfaces, 1 NURBS surfaces.
@@ -140,7 +140,7 @@ fn entity_record_curves(entity: &EntityType) -> Option<Vec<Span>> {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The B-rep of a surface, solid or region.
     pub(super) fn surfacing_body(&mut self, i: usize, handle: Handle) -> Option<Brep> {
         self.tabs[i].scene.restore_solid_models(&[handle]);
@@ -580,7 +580,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// SURFACEMODELINGMODE asked for or set.
     fn set_modeling_mode_variable(&mut self, value: Option<&str>) -> Task<Message> {
         let ask = |app: &mut Self| {

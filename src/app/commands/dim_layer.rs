@@ -1,12 +1,12 @@
 //! DIMLAYER: the layer new dimensions go on. Kept in the drawing's variable
 //! dictionary; "." (or empty) means the current layer.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use iced::Task;
 
 const NAME: &str = "DIMLAYER";
 
-impl OpenCADStudio {
+impl Tascad {
     /// DIMLAYER of drawing `i`, `None` for the current layer.
     pub(crate) fn dim_layer(&self, i: usize) -> Option<String> {
         crate::io::drawing_variable(&self.tabs[i].scene.document, NAME)

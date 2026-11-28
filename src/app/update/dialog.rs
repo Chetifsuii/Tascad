@@ -4,7 +4,7 @@
 use super::util::*;
 use super::{format_size, VIEWCUBE_HIT_SIZE};
 use crate::app::helpers::{parse_coord, ucs_rotate_vec, ucs_to_wcs, ucs_z_axis, CoordKind};
-use crate::app::{Message, OpenCADStudio, POLY_START_DELAY_MS};
+use crate::app::{Message, Tascad, POLY_START_DELAY_MS};
 use crate::modules::ModuleEvent;
 use crate::scene::model::object::GripApply;
 use crate::scene::pick::grip::{find_hit_grip, find_hit_grip_paper, find_hit_grip_rte, GripEdit};
@@ -18,7 +18,7 @@ use document::{EntityType as AcadEntityType, Handle};
 use iced::time::Instant;
 use iced::{mouse, Point, Task};
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn open_save_dialog_window(&mut self, tab_idx: usize) -> Task<Message> {
         if self.refuse_block_test_save(tab_idx) {
             return Task::none();
@@ -1308,19 +1308,19 @@ impl OpenCADStudio {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use document::entities::Line;
     use document::types::Vector3;
     use document::EntityType;
 
-    fn fresh() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
     /// A foreign document: the fresh scene's document plus one model-space LINE.
-    fn foreign_doc(app: &OpenCADStudio) -> document::Document {
+    fn foreign_doc(app: &Tascad) -> document::Document {
         let mut doc = app.tabs[app.active_tab].scene.document.clone();
         let model_br = doc
             .objects
@@ -1443,7 +1443,7 @@ mod tests {
     /// definition itself INSERTs a `Door` block — so the imported `Door` is a
     /// *nested dependency*, not a top-level entity. The `Door` in this file is
     /// unrelated to any `Door` in the destination drawing.
-    fn nested_foreign_doc(app: &OpenCADStudio) -> document::Document {
+    fn nested_foreign_doc(app: &Tascad) -> document::Document {
         use document::entities::Insert;
         use document::tables::BlockRecord;
         use document::Handle;
@@ -1503,7 +1503,7 @@ mod tests {
     /// A foreign document whose model space INSERTs a `Fixture` block whose
     /// definition INSERTs `Door (2)`, whose definition in turn INSERTs `Door`.
     /// The file therefore carries *both* `Door` and `Door (2)` as nested deps.
-    fn doubly_nested_foreign_doc(app: &OpenCADStudio) -> document::Document {
+    fn doubly_nested_foreign_doc(app: &Tascad) -> document::Document {
         use document::entities::Insert;
         use document::tables::BlockRecord;
         use document::Handle;
@@ -1804,7 +1804,7 @@ mod tests {
         dir
     }
 
-    fn palette_output(app: &OpenCADStudio, start: usize) -> String {
+    fn palette_output(app: &Tascad, start: usize) -> String {
         app.command_line.history[start..]
             .iter()
             .map(|e| e.text.as_str())
@@ -1985,7 +1985,7 @@ mod tests {
         app.tabs[i].current_path = Some(std::env::temp_dir().join("ocs_repro_host.dwg"));
         app.show_external_references = true;
         app.refresh_xref_manager();
-        let row = |app: &OpenCADStudio, name: &str| {
+        let row = |app: &Tascad, name: &str| {
             let e = app
                 .xref_manager
                 .entries
@@ -1994,7 +1994,7 @@ mod tests {
                 .unwrap_or_else(|| panic!("{name} listed"));
             XrefRowId::of(e.key, &e.saved_path)
         };
-        let has = |app: &OpenCADStudio, name: &str| {
+        let has = |app: &Tascad, name: &str| {
             app.tabs[i].scene.document.block_records.get(name).is_some()
         };
         assert!(app.xref_manager.detach_gate().is_some(), "nothing selected");
@@ -2842,10 +2842,10 @@ mod tests {
             default: "26.11.2026".to_string(),
             format: "DD.MM.YYYY".to_string(),
         }));
-        let date = |app: &mut OpenCADStudio, msg| {
+        let date = |app: &mut Tascad, msg| {
             let _ = app.update(Message::PluginDialogDate("issued".to_string(), msg));
         };
-        let open = |app: &OpenCADStudio| {
+        let open = |app: &Tascad| {
             app.plugin_dialog_state
                 .as_ref()
                 .unwrap()

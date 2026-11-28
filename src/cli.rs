@@ -17,10 +17,10 @@ use std::path::PathBuf;
 
 use clap::Parser;
 
-/// Open CAD Studio command-line options.
+/// Tascad command-line options.
 #[derive(Parser, Debug, Default)]
 #[command(
-    name = "OpenCADStudio",
+    name = "Tascad",
     version = env!("OCS_FULL_VERSION"),
     long_version = concat!(
         env!("OCS_FULL_VERSION"),
@@ -29,7 +29,7 @@ use clap::Parser;
         "\nprofile: ", env!("OCS_BUILD_PROFILE"),
         "\nfeatures: ", env!("OCS_BUILD_FEATURES"),
     ),
-    about = crate::t!("Open CAD Studio — 2D/3D CAD editor").into_owned(),
+    about = crate::t!("Tascad — 2D/3D CAD editor").into_owned(),
     long_about = None,
 )]
 pub struct Cli {
@@ -86,9 +86,9 @@ pub struct Cli {
     #[arg(help = crate::t!("Connect AI clients to the running editor over MCP stdio.").into_owned(), long_help = None)]
     pub mcp: bool,
 
-    /// Export and synchronize AI agent MCP tool schemas to ~/.gemini/antigravity/mcp/opencadstudio/ and exit.
+    /// Export and synchronize AI agent MCP tool schemas to ~/.gemini/antigravity/mcp/tascad/ and exit.
     #[arg(long = "sync-mcp-schemas")]
-    #[arg(help = crate::t!("Export and synchronize AI agent MCP tool schemas to ~/.gemini/antigravity/mcp/opencadstudio/ and exit.").into_owned(), long_help = None)]
+    #[arg(help = crate::t!("Export and synchronize AI agent MCP tool schemas to ~/.gemini/antigravity/mcp/tascad/ and exit.").into_owned(), long_help = None)]
     pub sync_mcp_schemas: bool,
 
     /// TCP port for --serve (defaults to stdin/stdout).

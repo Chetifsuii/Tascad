@@ -25,8 +25,8 @@ struct Drawing {
     insert: u64,
 }
 
-fn drawing() -> (OpenCADStudio, Drawing) {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing() -> (Tascad, Drawing) {
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"-LAYER NEW Walls"}"#);
     let tab = app.active_tab;
@@ -79,7 +79,7 @@ fn drawing() -> (OpenCADStudio, Drawing) {
 /// objects during the save; they depend on how far the handle seed has
 /// advanced (handles are not reused after an undo), so they are renamed in
 /// the order they appear. Every handle the document holds is kept as it is.
-fn snapshot(app: &OpenCADStudio) -> String {
+fn snapshot(app: &Tascad) -> String {
     let doc = &app.tabs[app.active_tab].scene.document;
     let seed = doc.next_handle();
     let bytes = crate::io::save_to_bytes(doc, "dxf", document::DxfVersion::AC1032).expect("save");
@@ -194,7 +194,7 @@ enum Step {
     /// A message, as a palette, a dialog or an editor sends it.
     Send(Box<Message>),
     /// Work with the pointer in the viewport (a grip drag, for example).
-    Pointer(Box<dyn Fn(&mut OpenCADStudio)>),
+    Pointer(Box<dyn Fn(&mut Tascad)>),
     /// One input to the command in progress, as a pick in the viewport or a
     /// word on the command line gives it. `StepInput` has no `Clone`, so the
     /// step makes it when it runs.
@@ -414,7 +414,7 @@ fn pick_cases(d: &Drawing) -> Vec<Case> {
 
 /// A drag of each grip of each object of the drawing: the grip is taken, the
 /// pointer moves two times, and the button is released.
-fn grip_cases(app: &OpenCADStudio, d: &Drawing) -> Vec<Case> {
+fn grip_cases(app: &Tascad, d: &Drawing) -> Vec<Case> {
     let objects = [
         ("line", d.line),
         ("upright line", d.upright),
@@ -434,7 +434,7 @@ fn grip_cases(app: &OpenCADStudio, d: &Drawing) -> Vec<Case> {
             let (id, is_midpoint, world) = (grip.id, grip.is_midpoint, grip.world);
             cases.push(Case {
                 name: format!("Grip {id} of the {name}"),
-                steps: vec![Step::Pointer(Box::new(move |app: &mut OpenCADStudio| {
+                steps: vec![Step::Pointer(Box::new(move |app: &mut Tascad| {
                     let tab = app.active_tab;
                     app.snapper.snap_enabled = false;
                     app.snapper.grid_snap_on = false;
@@ -463,7 +463,7 @@ fn check(command: &str) -> Vec<String> {
 }
 
 /// Does the steps in order; the reason, if one of them cannot be done.
-fn run_steps(app: &mut OpenCADStudio, name: &str, steps: &[Step]) -> Result<(), String> {
+fn run_steps(app: &mut Tascad, name: &str, steps: &[Step]) -> Result<(), String> {
     for step in steps {
         match step {
             Step::Run(command) => {

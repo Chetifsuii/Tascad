@@ -1,6 +1,6 @@
 //! PASTESPEC: the formats it offers for what the clipboard holds, and what
 //! each one places.
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use crate::io::ole_embed::EmbeddedImage;
 use crate::sys::clipboard_link::SourceLink;
 use document::entities::{Line, Ole2Frame, OlePresentation, RasterImage, Table};
@@ -12,7 +12,7 @@ use document::EntityType;
 const RANGE: &str = "Item\tQty\r\nBolt M8\t4\r\nNut M8\t4\r\n";
 
 /// PASTESPEC in a new drawing, once the system clipboard's text is read.
-fn started(text: &str) -> OpenCADStudio {
+fn started(text: &str) -> Tascad {
     started_with(false, Some(text), None)
 }
 
@@ -22,8 +22,8 @@ fn started_with(
     objects: bool,
     text: Option<&str>,
     picture: Option<EmbeddedImage>,
-) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+) -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     if objects {
         let i = app.active_tab;
@@ -58,7 +58,7 @@ fn picture() -> EmbeddedImage {
 }
 
 /// The pictures held inside the drawing.
-fn embedded(app: &OpenCADStudio) -> Vec<Ole2Frame> {
+fn embedded(app: &Tascad) -> Vec<Ole2Frame> {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -71,7 +71,7 @@ fn embedded(app: &OpenCADStudio) -> Vec<Ole2Frame> {
 }
 
 /// The pictures the drawing points at in files.
-fn linked(app: &OpenCADStudio) -> Vec<RasterImage> {
+fn linked(app: &Tascad) -> Vec<RasterImage> {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -92,7 +92,7 @@ fn drawing_folder(name: &str) -> std::path::PathBuf {
 }
 
 /// The keywords of the formats the running command offers.
-fn keywords(app: &OpenCADStudio) -> Vec<String> {
+fn keywords(app: &Tascad) -> Vec<String> {
     app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
@@ -107,14 +107,14 @@ fn keywords(app: &OpenCADStudio) -> Vec<String> {
 }
 
 /// Type `words` at the running command, one answer each, then Enter.
-fn answer(app: &mut OpenCADStudio, words: &[&str]) {
+fn answer(app: &mut Tascad, words: &[&str]) {
     let mut tokens = vec!["PASTESPEC".to_string()];
     tokens.extend(words.iter().map(|word| word.to_string()));
     let _ = app.finish_active_command(&tokens, true);
 }
 
 /// The tables placed in the drawing.
-fn tables(app: &OpenCADStudio) -> Vec<Table> {
+fn tables(app: &Tascad) -> Vec<Table> {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -128,7 +128,7 @@ fn tables(app: &OpenCADStudio) -> Vec<Table> {
 
 /// The texts placed in the drawing. Model space only: a table keeps the
 /// text of its cells in a block of its own.
-fn texts(app: &OpenCADStudio) -> Vec<String> {
+fn texts(app: &Tascad) -> Vec<String> {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -417,7 +417,7 @@ fn enter_takes_the_first_format_of_a_picture() {
 
 #[test]
 fn with_nothing_to_paste_the_command_says_so_and_ends() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let errors = app.command_line.error_revision;
     let _ = app.dispatch_command("PASTESPEC");
@@ -431,7 +431,7 @@ fn with_nothing_to_paste_the_command_says_so_and_ends() {
 }
 
 /// The prompts PASTESPEC has left in the command history.
-fn prompts_shown(app: &OpenCADStudio) -> Vec<String> {
+fn prompts_shown(app: &Tascad) -> Vec<String> {
     app.command_line
         .history
         .iter()
@@ -445,7 +445,7 @@ fn prompts_shown(app: &OpenCADStudio) -> Vec<String> {
 
 #[test]
 fn the_prompt_is_shown_once_when_the_clipboard_has_been_read() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     // As the command line runs it: after every message the prompt of the
     // running step is kept in the command history.
@@ -462,7 +462,7 @@ fn the_prompt_is_shown_once_when_the_clipboard_has_been_read() {
 
 #[test]
 fn copied_objects_can_be_asked_for_while_the_clipboard_is_read() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let line = app.tabs[i]
@@ -505,8 +505,8 @@ fn copied_from_a_file(name: &str, contents: &str, cells: &str) -> (std::path::Pa
 
 /// PASTESPEC in a new drawing, once the system clipboard is read: the text
 /// of a copied range and the link to where it was copied from.
-fn started_with_a_link(text: &str, link: SourceLink) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn started_with_a_link(text: &str, link: SourceLink) -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.dispatch_command("PASTESPEC");
     let _ = app.update(Message::PasteSpecial(

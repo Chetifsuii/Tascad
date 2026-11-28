@@ -46,7 +46,7 @@ impl MTextEditorState {
     }
 }
 
-impl crate::app::OpenCADStudio {
+impl crate::app::Tascad {
     /// The rotation field: kept as typed; refused where rotation is not
     /// supported, leaving the field and the text as they were.
     pub(in crate::app) fn mtext_rotation(&mut self, value: String) {

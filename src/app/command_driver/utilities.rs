@@ -30,7 +30,7 @@ fn dynamic_ucs_applies(command: &str) -> bool {
         )
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn reject_locked_edit(&mut self, i: usize, handle: Handle) -> bool {
         if self.tabs[i].scene.native_edit_disabled(handle) {
             self.command_line.push_info(

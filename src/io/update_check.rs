@@ -2,10 +2,10 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 const RELEASES_API: &str =
-    "https://api.github.com/repos/HakanSeven12/OpenCADStudio/releases/latest";
+    "https://api.github.com/repos/TASCAD_GITHUB_USER/Tascad/releases/latest";
 /// Where the update notice sends the user: the site's download page, whose
 /// links always name the latest release's files.
-pub const DOWNLOAD_PAGE: &str = "https://www.opencadstudio.com/download/";
+pub const DOWNLOAD_PAGE: &str = "https://www.tascad.com/download/";
 
 /// Give release assets time to propagate before offering an update.
 #[cfg(not(target_arch = "wasm32"))]
@@ -44,7 +44,7 @@ fn fetch_latest_if_outdated() -> Option<UpdateInfo> {
         .get(RELEASES_API)
         .header(
             "User-Agent",
-            concat!("OpenCADStudio/", env!("OCS_APP_VERSION")),
+            concat!("Tascad/", env!("OCS_APP_VERSION")),
         )
         .header("Accept", "application/vnd.github+json")
         .call()

@@ -10,4 +10,4 @@ related: INSERTOBJ, OLEFRAME, OLEHIDE
 Any number of 0 or more. A negative value is refused.
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet.
+- Stored with the drawing; it does not change anything in Tascad yet.

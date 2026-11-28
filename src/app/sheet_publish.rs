@@ -9,7 +9,7 @@
 //! unsaved once its sheets are plotted. The PDF is written as the drawings
 //! go, so memory holds one drawing at a time.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::io::dsd::{Sheet, SheetList, Target};
 use iced::Task;
 use std::path::{Path, PathBuf};
@@ -69,7 +69,7 @@ impl SheetPublish {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// `PUBLISH <list.dsd>`: publish the sheet list at `path`.
     pub(in crate::app) fn start_sheet_publish(&mut self, path: &Path) -> Task<Message> {
         // A job a cancelled script left behind ends here, and takes its
@@ -431,7 +431,7 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use std::path::{Path, PathBuf};
 
     /// A drawing with a line in model space, saved as DXF at `path`.
@@ -536,7 +536,7 @@ mod tests {
             .concat(),
         )
         .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let status = app.run_batch(&format!("-PUBLISH \"{}\"\n", list.display()), &[]);
         assert_eq!(status, 1, "two sheets fail");
         let output: Vec<String> = app
@@ -587,7 +587,7 @@ mod tests {
             .concat(),
         )
         .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.script_queue
             .push_back(format!("OPEN \"{}\"", a.display()));
         let task = app.update(crate::app::Message::ScriptPump);
@@ -700,7 +700,7 @@ mod tests {
             .concat(),
         )
         .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(
             app.run_batch(&format!("PUBLISH \"{}\"\n", list.display()), &[]),
             0

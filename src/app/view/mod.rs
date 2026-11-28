@@ -1,7 +1,7 @@
 use super::history::history_dropdown_labels;
 use super::tab_document::DocumentTab;
 use super::tab_document::DynComponent;
-use super::{ArrowKey, Message, OpenCADStudio};
+use super::{ArrowKey, Message, Tascad};
 use crate::scene::pick::grip::{grips_to_screen, grips_to_screen_paper, grips_to_screen_rte};
 use crate::scene::view::viewport_pane::ViewportPane;
 use crate::scene::{VIEWCUBE_PAD, VIEWCUBE_REGION_PX};
@@ -83,7 +83,7 @@ fn test_block_widgets_height(widgets: &super::visibility::TestBlockWidgets) -> f
 }
 
 /// Vertical space the overlaid command line takes at the viewport bottom.
-fn command_line_inset(app: &OpenCADStudio) -> f32 {
+fn command_line_inset(app: &Tascad) -> f32 {
     if app.command_line.history_open {
         app.command_line.history_height.clamp(
             crate::ui::command_line::HISTORY_HEIGHT_MIN,
@@ -832,7 +832,7 @@ fn failed_window_view(window_id: window::Id) -> Element<'static, Message> {
         .into()
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The view of a window, under a panic guard (`scene/view/draw_guard.rs`).
     /// After a panic the window shows [`failed_window_view`] until the user
     /// asks to try again.
@@ -4149,7 +4149,7 @@ bg={bg_ms:.1}ms n={view_count}"
             }
             None => modal_underlay,
         };
-        // Shared CAD colour picker. Indexed ACI colours use OpenCADStudio's own
+        // Shared CAD colour picker. Indexed ACI colours use Tascad's own
         // dialog; True Color keeps the existing iced_aw gradient picker.
         // Which part of the widget tree the frame went into. Reported as a
         // breakdown rather than one number, because a first switch to a paper
@@ -4277,7 +4277,7 @@ bg={bg_ms:.1}ms n={view_count}"
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The open drawings for the Quick Access Switch Windows menu, as
     /// (tab index, name, is the current one); empty while that menu is
     /// closed.
@@ -4707,7 +4707,7 @@ fn doc_tab_context_menu(
     crate::ui::kit::menu::view(items)
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The open drawings, as the Window menu lists them: tab index and name.
     fn open_drawings(&self) -> Vec<(usize, String)> {
         self.tabs
@@ -4782,7 +4782,7 @@ fn doc_tab_menu_items(
 /// The layouts of drawing `idx` shown under its hovered tab: Model and its
 /// paper layouts, a check on the current one; a pick switches drawing and
 /// layout.
-impl OpenCADStudio {
+impl Tascad {
     /// The open ☰ menu of the drawing-tab bar: under the bar (and its line),
     /// its right edge on the ☰ button's, kept inside the window. A press
     /// anywhere else closes it and still reaches what is under it.
@@ -5219,7 +5219,7 @@ fn start_page_content<'a>(
     active: super::StartSection,
     templates: Option<&'a [std::path::PathBuf]>,
 ) -> Element<'a, Message> {
-    let headline = text("Open CAD Studio")
+    let headline = text("Tascad")
         .size(crate::ui::style::start_metrics::HEADLINE)
         .style(start_primary_style);
 
@@ -5352,7 +5352,7 @@ fn start_page_content<'a>(
     {
         // Filled with the active theme's primary colour.
         secondary_items.push(
-            button(text(crate::t!("OCS Web")).size(crate::ui::style::start_metrics::ACTION_TEXT))
+            button(text(crate::t!("Tascad Web")).size(crate::ui::style::start_metrics::ACTION_TEXT))
                 .on_press(Message::RibbonToolClick {
                     tool_id: "WEBVERSION".to_string(),
                     event: crate::modules::ModuleEvent::Command("WEBVERSION".to_string()),
@@ -5366,7 +5366,7 @@ fn start_page_content<'a>(
     secondary_items.push(
         button(text(crate::t!("OCS Desktop")).size(crate::ui::style::start_metrics::ACTION_TEXT))
             .on_press(Message::OpenUrl(
-                "https://github.com/HakanSeven12/OpenCADStudio/releases/latest".to_string(),
+                "https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest".to_string(),
             ))
             .padding(crate::ui::style::start_metrics::ACTION_PAD)
             .style(|theme: &Theme, status| start_action_shape(button::primary(theme, status)))
@@ -5384,13 +5384,13 @@ fn start_page_content<'a>(
             )))
             .width(crate::ui::style::start_metrics::ACTION_ICON)
             .height(crate::ui::style::start_metrics::ACTION_ICON),
-            text("r/OpenCADStudio").size(crate::ui::style::start_metrics::ACTION_TEXT),
+            text("r/Tascad").size(crate::ui::style::start_metrics::ACTION_TEXT),
         ]
         .spacing(7)
         .align_y(iced::Center),
     )
     .on_press(Message::OpenUrl(
-        "https://www.reddit.com/r/OpenCADStudio/".to_string(),
+        "https://www.reddit.com/r/Tascad/".to_string(),
     ))
     .padding(crate::ui::style::start_metrics::ACTION_PAD)
     .style(|theme: &Theme, status| {
@@ -5815,7 +5815,7 @@ fn start_page_content<'a>(
         )
         .interaction(iced::mouse::Interaction::Pointer)
         .on_press(Message::OpenUrl(
-            "https://patreon.com/HakanSeven12".to_string(),
+            "https://patreon.com/TASCAD_GITHUB_USER".to_string(),
         ));
         container(column![
             iced::widget::scrollable(list).height(Fill),
@@ -6491,7 +6491,7 @@ mod tests {
         use iced_test::runtime::user_interface::{Cache, UserInterface};
         use iced_test::Selector;
 
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app.visibility_popup = Some(crate::app::visibility::VisibilityPopup {
             insert_handle: document::Handle::new(1),
@@ -6643,7 +6643,7 @@ fn refedit_working_set_count(
         .count()
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Whether the dynamic-input fields, the MText preview or an inline text
     /// edit take the keystrokes: the command-line field is read-only then.
     pub(in crate::app) fn dyn_capturing(&self) -> bool {
@@ -6672,7 +6672,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// VPHIGHLIGHT: the Model viewport to outline and the outline's alpha.
     /// The one under the pointer (only with several viewports; none while
     /// the pointer is away), or the active one while the pointer is on the

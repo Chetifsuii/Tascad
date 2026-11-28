@@ -10,7 +10,7 @@ mod dispatched_command_task_tests {
     /// by a message that Task carries.
     #[test]
     fn dispatch_and_relaunch_keep_the_task_the_command_returns() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -38,7 +38,7 @@ mod dispatched_command_task_tests {
 
     #[test]
     fn dispatch_move_with_handle_enter_and_points() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -84,7 +84,7 @@ mod dispatched_command_task_tests {
 
     #[test]
     fn preselection_move_with_base_and_dest_points() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 

@@ -4,18 +4,18 @@
 
 #![cfg(test)]
 
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use serde_json::{json, Value};
 
 /// Envelope mutation against the active document: fills `{doc}` with the
 /// document_id read from state, like every external client must.
-fn mutate(app: &mut OpenCADStudio, request: &str) -> Value {
+fn mutate(app: &mut Tascad, request: &str) -> Value {
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
     let doc = state["document_id"].as_u64().unwrap();
     app.automation_op(&request.replacen("{doc}", &doc.to_string(), 1))
 }
 
-fn count_type(app: &mut OpenCADStudio, kind: &str) -> u64 {
+fn count_type(app: &mut Tascad, kind: &str) -> u64 {
     let q = app.automation_op(&format!(
         r#"{{"op":"query","type":"{kind}","detail":"summary"}}"#
     ));
@@ -24,7 +24,7 @@ fn count_type(app: &mut OpenCADStudio, kind: &str) -> u64 {
 
 #[test]
 fn query_where_filters_on_entity_properties() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 0,0 1"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 20,0 5"}"#);
@@ -50,7 +50,7 @@ fn query_where_filters_on_entity_properties() {
 
 #[test]
 fn close_op_guards_dirty_documents_and_discards() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
     let doc = state["document_id"].as_u64().unwrap();
@@ -83,7 +83,7 @@ fn close_op_guards_dirty_documents_and_discards() {
 
 #[test]
 fn sysvar_round_trips_and_refuses_unknowns() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
     let doc = state["document_id"].as_u64().unwrap();
@@ -135,7 +135,7 @@ fn sysvar_round_trips_and_refuses_unknowns() {
 fn sysvar_reads_the_active_spaces_constraint_status() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
@@ -201,7 +201,7 @@ fn sysvar_reads_the_active_spaces_constraint_status() {
 fn sysvar_reads_a_block_definitions_constraint_status_while_editing_it() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
@@ -263,7 +263,7 @@ fn sysvar_reads_a_block_definitions_constraint_status_while_editing_it() {
 
 #[test]
 fn sysvar_batches_validate_atomically_and_undo_as_one_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
     let doc = state["document_id"].as_u64().unwrap();
@@ -315,7 +315,7 @@ fn sysvar_batches_validate_atomically_and_undo_as_one_step() {
 
 #[test]
 fn layout_create_and_page_setup_configure_sheets() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
     let doc = state["document_id"].as_u64().unwrap();
@@ -441,7 +441,7 @@ fn layout_create_and_page_setup_configure_sheets() {
 
 #[test]
 fn layout_lifecycle_is_case_insensitive_undoable_and_passive() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let created = mutate(
@@ -594,7 +594,7 @@ fn layout_lifecycle_is_case_insensitive_undoable_and_passive() {
 
 #[test]
 fn renamed_layout_and_page_setup_survive_a_save_open_round_trip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     assert_eq!(
         mutate(
@@ -663,7 +663,7 @@ fn renamed_layout_and_page_setup_survive_a_save_open_round_trip() {
 
 #[test]
 fn new_from_template_and_dwt_save_round_trip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 2"}"#);
     let dwt = std::env::temp_dir().join(format!("ocs_tpl_{}.dwt", std::process::id()));
@@ -704,7 +704,7 @@ fn new_from_template_and_dwt_save_round_trip() {
 fn wblock_with_template_base_keeps_template_tables() {
     // The template drawing carries layer TPL; the exported entity set lands
     // in a copy of that template so TPL survives (Catalog §2.1).
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     mutate(
         &mut app,
@@ -758,7 +758,7 @@ fn wblock_with_template_base_keeps_template_tables() {
 
 #[test]
 fn entities_copy_to_another_open_document() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 2"}"#);
     let handle = app.automation_op(r#"{"op":"query","type":"Circle","detail":"summary"}"#)
@@ -795,7 +795,7 @@ fn entities_copy_to_another_open_document() {
 /// target takes the whole pasted set back and leaves the source drawing alone.
 #[test]
 fn a_copy_to_another_document_undoes_in_the_target_only() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 2"}"#);
     let handle = app.automation_op(r#"{"op":"query","type":"Circle","detail":"summary"}"#)
@@ -829,7 +829,7 @@ fn a_copy_to_another_document_undoes_in_the_target_only() {
 
 #[test]
 fn a_copied_block_reference_arrives_with_its_definition() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 0,6"}"#);
@@ -913,7 +913,7 @@ fn a_copied_block_reference_arrives_with_its_definition() {
 /// definitions, so the pasted block does not render with an empty member.
 #[test]
 fn a_copied_nested_reference_brings_both_definitions() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     let line = app.automation_op(r#"{"op":"query","type":"Line","detail":"summary"}"#)["entities"]
@@ -1050,7 +1050,7 @@ fn a_copied_attribute_reference_points_at_the_targets_definition() {
     use document::entities::{AttributeDefinition, AttributeEntity, EntityType, Insert, Line};
     use document::types::Vector3;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let mut definition = AttributeDefinition::new("TAG1".into(), "Tag one".into(), "first".into());
     definition.insertion_point = Vector3::new(2.0, 1.0, 0.0);
@@ -1149,7 +1149,7 @@ fn a_copied_dynamic_reference_stays_dynamic_in_the_target() {
     use document::entities::{EntityType, Insert, Line};
     use document::types::Vector3;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.define_block_raw(
@@ -1259,7 +1259,7 @@ fn a_copied_definition_points_its_nested_attribute_at_its_definition() {
     use document::entities::{AttributeDefinition, AttributeEntity, EntityType, Insert, Line};
     use document::types::Vector3;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.tabs[0].scene.define_block_raw(
         "CHILD",
@@ -1374,7 +1374,7 @@ fn a_copied_definition_points_its_nested_attribute_at_its_definition() {
 #[test]
 fn a_copied_image_arrives_registered_in_the_target() {
     use document::objects::{ImageDefinition, ObjectType};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let definition = app.tabs[0].scene.document.allocate_handle();
     let mut image_definition = ImageDefinition::with_dimensions("fx.bmp", 8, 8);
@@ -1443,7 +1443,7 @@ fn a_copied_image_arrives_registered_in_the_target() {
 
 #[test]
 fn group_create_and_selection_sets() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 1,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 2"}"#);
@@ -1492,7 +1492,7 @@ fn group_create_and_selection_sets() {
 
 #[test]
 fn plot_per_page_writes_one_pdf_per_layout() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 100,80"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
@@ -1519,7 +1519,7 @@ fn plot_per_page_writes_one_pdf_per_layout() {
 
 #[test]
 fn entities_create_supports_control_and_fit_point_splines() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let control = mutate(
         &mut app,
@@ -1553,7 +1553,7 @@ fn entities_create_supports_control_and_fit_point_splines() {
 
 #[test]
 fn hatch_boundary_is_flattened_in_query() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let r = mutate(
         &mut app,
@@ -1570,7 +1570,7 @@ fn hatch_boundary_is_flattened_in_query() {
 
 #[test]
 fn diagnostic_layer_survives_plain_io_round_trip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let r = mutate(
         &mut app,
@@ -1598,7 +1598,7 @@ fn diagnostic_layer_survives_plain_io_round_trip() {
 
 #[test]
 fn block_delete_and_define_replace_manage_definitions() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 1,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 2"}"#);
@@ -1683,7 +1683,7 @@ fn block_delete_and_define_replace_manage_definitions() {
 
 #[test]
 fn wblock_normalize_shifts_the_export_to_the_origin() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 100,200 110,210"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
@@ -1722,7 +1722,7 @@ fn wblock_normalize_shifts_the_export_to_the_origin() {
 
 #[test]
 fn wblock_export_carries_the_saved_header_values() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,20"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
@@ -1762,7 +1762,7 @@ fn wblock_export_carries_the_saved_header_values() {
 
 #[test]
 fn file_identity_is_stable_and_survives_a_round_trip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let r1 = mutate(
         &mut app,
@@ -1818,7 +1818,7 @@ fn file_identity_is_stable_and_survives_a_round_trip() {
 
 #[test]
 fn state_reports_the_hand_seed() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
     let before = u64::from_str_radix(state["hand_seed"].as_str().unwrap(), 16).unwrap();
@@ -1830,7 +1830,7 @@ fn state_reports_the_hand_seed() {
 
 #[test]
 fn text_search_op_queries_text_and_attributes() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let r = mutate(
         &mut app,
@@ -1869,7 +1869,7 @@ fn text_search_op_queries_text_and_attributes() {
 
 #[test]
 fn text_replace_op_batch_replaces_preserves_formatting_and_undoes() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let r = mutate(
         &mut app,
@@ -1924,7 +1924,7 @@ fn text_replace_op_batch_replaces_preserves_formatting_and_undoes() {
 
 #[test]
 fn text_audit_op_simulates_dry_run_checks_terms_and_dictionary() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let r = mutate(
         &mut app,
@@ -1987,7 +1987,7 @@ fn text_audit_op_simulates_dry_run_checks_terms_and_dictionary() {
 
 #[test]
 fn text_replace_op_supports_dry_run_without_mutating_or_undo() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let r = mutate(
         &mut app,
@@ -2038,7 +2038,7 @@ fn text_replace_op_supports_dry_run_without_mutating_or_undo() {
 
 #[test]
 fn text_audit_system_spellcheck_flags_misspelled_words() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let r = mutate(
         &mut app,
@@ -2128,7 +2128,7 @@ fn text_audit_system_spellcheck_flags_misspelled_words() {
 /// The protocol envelope a bridge supplies, for the operations the
 /// automation surface does not carry (a grip drag lives in the control
 /// surface only).
-fn control(app: &mut OpenCADStudio, mut op: Value) -> Value {
+fn control(app: &mut Tascad, mut op: Value) -> Value {
     use std::sync::atomic::{AtomicUsize, Ordering};
     static NEXT_ID: AtomicUsize = AtomicUsize::new(0);
     let state = app.control_state();
@@ -2157,7 +2157,7 @@ fn stays(p: (f64, f64), want: (f64, f64)) -> bool {
 /// reports itself applied has to hold the geometry where it was drawn.
 #[test]
 fn a_fixed_entity_resists_a_grip_drag() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -2188,7 +2188,7 @@ fn a_fixed_entity_resists_a_grip_drag() {
 /// A command transform must leave a fixed entity where it was, and say why.
 #[test]
 fn a_fixed_entity_resists_a_move() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     let handle = app.automation_op(r#"{"op":"query","type":"Line","detail":"summary"}"#)
@@ -2249,7 +2249,7 @@ fn a_fixed_entity_resists_a_move() {
 /// alone and the command is reported as refused.
 #[test]
 fn a_move_holds_the_whole_selection_when_one_object_is_fixed() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 20,0 30,0"}"#);
@@ -2299,7 +2299,7 @@ fn a_move_holds_the_whole_selection_when_one_object_is_fixed() {
 /// Bounds alignment moves whole objects, so it answers the same refusal.
 #[test]
 fn a_fixed_entity_resists_bounds_alignment() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 20,0 30,0"}"#);
@@ -2352,7 +2352,7 @@ fn a_fixed_curve_resists_a_boolean_and_a_choice() {
     use document::entities::{Polyline2D, Spline, Vertex2D};
     use document::types::Vector3;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let mut polyline = Polyline2D::new();
     polyline
@@ -2447,7 +2447,7 @@ fn a_fixed_curve_resists_a_boolean_and_a_choice() {
 /// A property write must not move a fixed entity, and must say why.
 #[test]
 fn a_fixed_entity_resists_a_property_write() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     let handle = app.automation_op(r#"{"op":"query","type":"Line","detail":"summary"}"#)
@@ -2486,7 +2486,7 @@ fn a_fixed_entity_resists_a_property_write() {
 fn a_fixed_entity_resists_a_stretch() {
     use crate::command::CmdResult;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     let printed = app.automation_op(r#"{"op":"query","type":"Line","detail":"summary"}"#);
@@ -2537,7 +2537,7 @@ fn a_constraint_command_names_geometry_the_network_moves() {
     use crate::scene::named_parameters::DrivingValue;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 200,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,50 10,50"}"#);
@@ -2601,7 +2601,7 @@ fn a_horizontal_command_names_geometry_the_network_moves() {
     use crate::scene::named_parameters::DrivingValue;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 200,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,50 30,60"}"#);
@@ -2659,7 +2659,7 @@ fn a_move_command_does_not_report_geometry_the_solve_moves() {
     use crate::scene::named_parameters::DrivingValue;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 200,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,50 30,60"}"#);
@@ -2726,7 +2726,7 @@ fn a_move_command_does_not_report_geometry_the_solve_moves() {
 fn a_converted_constraint_clamps_the_grip_that_moves_it() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -2782,7 +2782,7 @@ fn a_converted_constraint_clamps_the_grip_that_moves_it() {
 fn a_converted_constraint_clamps_the_grip_that_moves_a_level_line() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -2844,7 +2844,7 @@ fn a_created_dimension_is_a_complete_record_across_a_save() {
     use crate::scene::named_parameters::DrivingValue;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.automation_op(r#"{"op":"run","cmd":"LINE 700,200 700,240"}"#);
@@ -2967,7 +2967,7 @@ fn a_created_constraint_clamps_the_grip_that_moves_it() {
     use crate::command::CmdResult;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -3017,7 +3017,7 @@ fn a_created_constraint_clamps_the_grip_that_moves_it() {
         "and it is the driving one: {:?}",
         constraint.driving_param
     );
-    let span = |app: &OpenCADStudio| {
+    let span = |app: &Tascad| {
         let document = &app.tabs[app.active_tab].scene.document;
         let document::EntityType::Line(entity) = document.get_entity(line).unwrap() else {
             unreachable!("the participant is still a line");
@@ -3058,7 +3058,7 @@ fn a_deleted_constraint_stops_clamping_the_grip_that_moved_it() {
     use crate::command::CmdResult;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -3093,7 +3093,7 @@ fn a_deleted_constraint_stops_clamping_the_grip_that_moved_it() {
         .find(|constraint| constraint.kind == ConstraintKind::DistanceX)
         .expect("the command added a horizontal span")
         .id;
-    let span = |app: &OpenCADStudio| {
+    let span = |app: &Tascad| {
         let document = &app.tabs[app.active_tab].scene.document;
         let document::EntityType::Line(entity) = document.get_entity(line).unwrap() else {
             unreachable!("the participant is still a line");
@@ -3141,7 +3141,7 @@ fn the_delete_command_frees_the_grip_it_clamped() {
     use crate::command::CmdResult;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -3197,7 +3197,7 @@ fn the_delete_command_frees_the_grip_it_clamped() {
         label: "Linear constraint",
     });
     app.drive_headless_task(task).unwrap();
-    let span = |app: &OpenCADStudio, target: document::Handle| {
+    let span = |app: &Tascad, target: document::Handle| {
         let document = &app.tabs[app.active_tab].scene.document;
         let document::EntityType::Line(entity) = document.get_entity(target).unwrap() else {
             unreachable!("the participant is still a line");
@@ -3321,7 +3321,7 @@ fn erasing_a_constrained_line_takes_its_constraint_and_its_dimension() {
     use crate::command::CmdResult;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -3431,7 +3431,7 @@ fn erasing_one_of_two_lines_that_share_a_parameter_keeps_the_parameter() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
     fn constrained(
-        app: &mut OpenCADStudio,
+        app: &mut Tascad,
         line: document::Handle,
         x: f64,
         name: &str,
@@ -3468,7 +3468,7 @@ fn erasing_one_of_two_lines_that_share_a_parameter_keeps_the_parameter() {
             .expect("the constraint draws a dimension")
     }
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -3587,7 +3587,7 @@ fn a_locked_layer_does_not_strand_the_dimension_of_an_erased_line() {
         ConstraintKind, ParametricRef, ParametricScope, DYNAMIC_DIMENSION_LAYER,
     };
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -3674,7 +3674,7 @@ fn the_delete_command_keeps_a_parameter_a_surviving_constraint_still_drives() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
     fn constrained(
-        app: &mut OpenCADStudio,
+        app: &mut Tascad,
         line: document::Handle,
         x: f64,
         name: &str,
@@ -3711,7 +3711,7 @@ fn the_delete_command_keeps_a_parameter_a_surviving_constraint_still_drives() {
             .expect("the constraint draws a dimension")
     }
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -3830,7 +3830,7 @@ fn erasing_the_dimension_on_its_own_leaves_the_constraint_set_clean() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
     fn constrained(
-        app: &mut OpenCADStudio,
+        app: &mut Tascad,
         line: document::Handle,
         y: f64,
         name: &str,
@@ -3867,7 +3867,7 @@ fn erasing_the_dimension_on_its_own_leaves_the_constraint_set_clean() {
             .expect("the constraint draws a dimension")
     }
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -3959,7 +3959,7 @@ fn auto_coincident_names_geometry_the_network_moves() {
     use crate::scene::named_parameters::DrivingValue;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 200,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 0,80"}"#);
@@ -4026,7 +4026,7 @@ fn auto_coincident_names_geometry_the_network_moves() {
 fn a_parallel_command_names_geometry_the_network_moves() {
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 100,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,20 100,40"}"#);
@@ -4080,7 +4080,7 @@ fn auto_constrain_names_geometry_the_network_moves() {
     use crate::scene::named_parameters::DrivingValue;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 200,0"}"#);
     app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 0,80"}"#);
@@ -4144,7 +4144,7 @@ fn auto_constrain_names_geometry_the_network_moves() {
 
 /// A block whose attributes an automation client fills by tag: WIDTH asks
 /// for a value, CONST carries a fixed one.
-fn define_attributed_block(app: &mut OpenCADStudio) {
+fn define_attributed_block(app: &mut Tascad) {
     use document::entities::AttributeDefinition;
     use document::types::Vector3;
     let definition = |tag: &str, value: &str, at: Vector3| {
@@ -4176,7 +4176,7 @@ fn define_attributed_block(app: &mut OpenCADStudio) {
 /// afterwards. The values now come in by tag, like `-INSERT` asks for them.
 #[test]
 fn entities_create_insert_takes_attribute_values_by_tag() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     define_attributed_block(&mut app);
     let created = mutate(
@@ -4217,7 +4217,7 @@ fn entities_create_insert_takes_attribute_values_by_tag() {
 
 #[test]
 fn entities_create_insert_refuses_unknown_constant_and_non_text_attributes() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     define_attributed_block(&mut app);
     for (id, attributes, code) in [
@@ -4264,17 +4264,17 @@ fn ifccad_undo_does_not_reissue_a_saved_linetype_handle() {
     let encoded = encode_ifccad_document(&drawing).unwrap();
     let (loaded, session) = ocs_save::read_ifccad_for_edit(encoded.bytes()).unwrap();
     let session = session.expect("IFCCAD identity session");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
     let tab = app.active_tab;
     app.tabs[tab].scene.document = loaded.document;
     app.tabs[tab].ifccad_session = Some(session.clone());
 
-    let cmd = |app: &mut OpenCADStudio, command| {
+    let cmd = |app: &mut Tascad, command| {
         let reply = request(app, json!({"op":"run","cmd":command}));
         assert_eq!(reply["ok"], true, "{reply}");
     };
-    let saved_pattern_id = |app: &OpenCADStudio, name| {
+    let saved_pattern_id = |app: &Tascad, name| {
         let format = ocs_save::external_format("ifccad").unwrap();
         let bytes = ocs_save::write_external_for_edit(
             &app.tabs[tab].scene.document,
@@ -4316,7 +4316,7 @@ fn native_xref_host_source_edit_grip_undo_and_offline_save() {
         .into_document();
     let (loaded, session) = ocs_save::read_ifccad_for_edit(input).unwrap();
     let session = session.unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.document = loaded.document;
@@ -4420,7 +4420,7 @@ fn ifccad_blocked_mline_survives_studio_edit_save_and_reopen() {
     use document::{Color, Document, EntityType, Vector3};
     use serde_json::json;
 
-    fn live_mline(app: &OpenCADStudio) -> &MLine {
+    fn live_mline(app: &Tascad) -> &MLine {
         let mut mlines = app.tabs[app.active_tab]
             .scene
             .document
@@ -4434,7 +4434,7 @@ fn ifccad_blocked_mline_survives_studio_edit_save_and_reopen() {
         mline
     }
 
-    fn check_live_style(app: &OpenCADStudio) {
+    fn check_live_style(app: &Tascad) {
         let mline = live_mline(app);
         let document = &app.tabs[app.active_tab].scene.document;
         let Some(ObjectType::MLineStyle(style)) =
@@ -4550,8 +4550,8 @@ fn ifccad_blocked_mline_survives_studio_edit_save_and_reopen() {
     assert_eq!(drawing.preservation.as_ref().unwrap().records.len(), 3);
     std::fs::write(&input, encode_ifccad_document(&drawing).unwrap().bytes()).unwrap();
 
-    let mut app = OpenCADStudio::new_for_test();
-    let req = |app: &mut OpenCADStudio, request_json| {
+    let mut app = Tascad::new_for_test();
+    let req = |app: &mut Tascad, request_json| {
         let result = request(app, request_json);
         assert_eq!(result["ok"], true, "{result}");
     };
@@ -4658,7 +4658,7 @@ fn ifccad_blocked_mline_survives_studio_edit_save_and_reopen() {
         .contains(&original_b));
     drop(app);
 
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = Tascad::new_for_test();
     req(&mut reopened, json!({"op":"open","path":output}));
     check_live_style(&reopened);
     assert_eq!(live_mline(&reopened).vertices[0].position, moved);
@@ -4673,7 +4673,7 @@ fn ifccad_blocked_mline_survives_studio_edit_save_and_reopen() {
         .unwrap()
         .records
         .contains(&original_b));
-    let no_live_mline = |app: &OpenCADStudio| {
+    let no_live_mline = |app: &Tascad| {
         let tab = &app.tabs[app.active_tab];
         assert!(tab
             .scene
@@ -4731,7 +4731,7 @@ fn ifccad_blocked_mline_survives_studio_edit_save_and_reopen() {
         saved.preservation.as_ref().unwrap().records,
         [original_backing, original_b]
     );
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = Tascad::new_for_test();
     req(&mut reopened, json!({"op":"open","path":output}));
     no_live_mline(&reopened);
     assert!(reopened.tabs[reopened.active_tab]
@@ -4791,7 +4791,7 @@ fn xref_placement_all_owners_refresh_graphics_grips_history_and_offline_save() {
         .into_document();
     let (loaded, session) = ocs_save::read_ifccad_for_edit(input).unwrap();
     let session = session.unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.document = loaded.document;
@@ -4985,7 +4985,7 @@ fn xref_placement_all_owners_refresh_graphics_grips_history_and_offline_save() {
 
     // Sources are absent on reopen. Binding again must reproduce edited graphics,
     // including normalized local-block origins, rather than just source metadata.
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = Tascad::new_for_test();
     reopened.automation_op(r#"{"op":"new"}"#);
     let j = reopened.active_tab;
     reopened.tabs[j].scene.document = offline.document;
@@ -5019,7 +5019,7 @@ fn xref_placement_all_owners_refresh_graphics_grips_history_and_offline_save() {
 
 #[test]
 fn read_only_blocks_wblock_node_graph_save_and_allows_plot() {
-    let mut app = OpenCADStudio::new_headless(true);
+    let mut app = Tascad::new_headless(true);
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 3"}"#);
     let handle = app.automation_op(r#"{"op":"query","type":"Circle","detail":"summary"}"#)
@@ -5090,7 +5090,7 @@ fn read_only_blocks_wblock_node_graph_save_and_allows_plot() {
 
 #[test]
 fn wblock_requires_overwrite_when_destination_exists() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 0,0 2"}"#);
     let handle = app.automation_op(r#"{"op":"query","type":"Circle","detail":"summary"}"#)
@@ -5126,7 +5126,7 @@ fn wblock_requires_overwrite_when_destination_exists() {
 
 #[test]
 fn legacy_automation_op_blocks_mutations_when_disabled() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.control.enabled = false;
 

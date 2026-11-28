@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     /// The drawing templates (.dwt) in the default template's folder.
     pub(in crate::app) fn template_folder_files(&self) -> Vec<std::path::PathBuf> {
         let Some(dir) = std::path::Path::new(self.qnew_template.trim()).parent() else {
@@ -1031,7 +1031,7 @@ fn parse_background_color(args: &[&str]) -> Option<[f32; 4]> {
 // ── Native ARCHIVE / ETRANSMIT ───────────────────────────────────────────────
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl Tascad {
     fn archive_native(&mut self, i: usize, cmd: &str) {
         let Some(src) = self.tabs[i].current_path.clone() else {
             self.command_line.push_error(
@@ -1120,7 +1120,7 @@ fn write_archive_folder(
 
 #[cfg(not(target_arch = "wasm32"))]
 fn report_package_issues(
-    app: &mut OpenCADStudio,
+    app: &mut Tascad,
     cmd: &str,
     package: &crate::io::transmit::TransmittalPackage,
 ) {
@@ -1150,7 +1150,7 @@ fn report_package_issues(
 // whose bytes never entered the session is reported as skipped rather than
 // silently dropped, the web counterpart of native's missing-file skip.
 #[cfg(target_arch = "wasm32")]
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn archive_web(&mut self, i: usize, cmd: &str) -> Task<Message> {
         let Some(src) = self.tabs[i].current_path.clone() else {
             self.command_line.push_error(
@@ -1302,10 +1302,10 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -1325,7 +1325,7 @@ mod tests {
         .unwrap();
         let out = dir.join("out file.dwg");
         let _ = std::fs::remove_file(&out);
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.script_queue.extend([
             format!("OPEN \"{}\"", a.display()),
             "CIRCLE 0,0 5".to_string(),
@@ -1359,7 +1359,7 @@ mod tests {
             crate::io::save_to_bytes(&doc, "dxf", doc.version).unwrap(),
         )
         .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let text = format!(
             "OPEN \"{}\"\nCIRCLE 0,0 5\nEXIT\nY\nCIRCLE 1,1 2\n",
             a.display()
@@ -1526,7 +1526,7 @@ ZOOM EXTENTS
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn transmittal_command_fixture(tag: &str) -> (std::path::PathBuf, OpenCADStudio) {
+    fn transmittal_command_fixture(tag: &str) -> (std::path::PathBuf, Tascad) {
         let dir = std::env::temp_dir().join(format!(
             "ocs-transmit-command-{tag}-{}-{}",
             std::process::id(),

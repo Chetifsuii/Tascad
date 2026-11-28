@@ -1,18 +1,18 @@
 #[cfg(test)]
 mod layer_and_style_commands {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn out_text(app: &OpenCADStudio) -> String {
+    fn out_text(app: &Tascad) -> String {
         app.command_line.history_plain_text().trim().to_string()
     }
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
-    fn add_layer(app: &mut OpenCADStudio, name: &str, color: document::types::Color) -> document::Handle {
+    fn add_layer(app: &mut Tascad, name: &str, color: document::types::Color) -> document::Handle {
         let i = app.active_tab;
         let doc = &mut app.tabs[i].scene.document;
         let mut layer = document::tables::Layer::new(name);
@@ -25,7 +25,7 @@ mod layer_and_style_commands {
 
     /// Add a layout (with its page setup) and a viewport to it; call again
     /// with the same name to add another viewport to that layout.
-    fn add_viewport(app: &mut OpenCADStudio, layout: &str) -> document::Handle {
+    fn add_viewport(app: &mut Tascad, layout: &str) -> document::Handle {
         let i = app.active_tab;
         if app.tabs[i].scene.add_layout(layout).is_ok() {
             app.tabs[i].scene.initialize_layout_page_setup(layout);
@@ -155,7 +155,7 @@ mod layer_and_style_commands {
             .get("WALLS")
             .expect("the layer exists");
         assert!(!global.flags.frozen, "the layer itself must stay thawed");
-        let frozen_of = |app: &OpenCADStudio, handle: document::Handle| match app.tabs[i].scene.document.get_entity(handle) {
+        let frozen_of = |app: &Tascad, handle: document::Handle| match app.tabs[i].scene.document.get_entity(handle) {
             Some(document::EntityType::Viewport(vp)) => vp.frozen_layers.clone(),
             other => panic!("expected a viewport, got {other:?}"),
         };

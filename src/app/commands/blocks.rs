@@ -37,7 +37,7 @@ fn xbind_kind(word: &str) -> Option<crate::io::xref::XbindKind> {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Shared per-reference status reporting for XRELOAD and XREF Reload.
     /// Extracted verbatim from the XRELOAD arm — no behavior change.
     pub(in crate::app) fn report_xref_status(&mut self, info: &crate::io::xref::XrefInfo) {
@@ -2256,10 +2256,10 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -2351,7 +2351,7 @@ mod tests {
     }
 
     /// Run one command line and return only the command-line text it appended.
-    fn run_capture(app: &mut OpenCADStudio, cmd: &str) -> String {
+    fn run_capture(app: &mut Tascad, cmd: &str) -> String {
         let start = app.command_line.history.len();
         let _ = app.run_command_line(cmd);
         app.command_line.history[start..]
@@ -2361,7 +2361,7 @@ mod tests {
             .join("\n")
     }
 
-    fn define_line_block(app: &mut OpenCADStudio, tab: usize, name: &str) {
+    fn define_line_block(app: &mut Tascad, tab: usize, name: &str) {
         let mut line = document::entities::Line::new();
         line.start = document::types::Vector3::ZERO;
         line.end = document::types::Vector3::new(10.0, 0.0, 0.0);
@@ -2375,7 +2375,7 @@ mod tests {
             .unwrap();
     }
 
-    fn feed(app: &mut OpenCADStudio, text: &str) {
+    fn feed(app: &mut Tascad, text: &str) {
         let _ = app.update(crate::app::Message::CommandInput(text.to_string()));
         let _ = app.update(crate::app::Message::CommandSubmit);
     }
@@ -2643,12 +2643,12 @@ mod tests {
         );
         scene.define_block_raw("Other", document::types::Vector3::ZERO, vec![line(2.0)]);
         app.refresh_block_palette();
-        let preview = |app: &crate::app::OpenCADStudio, name: &str| {
+        let preview = |app: &crate::app::Tascad, name: &str| {
             Rc::clone(&app.block_palette.current_entry(name).unwrap().preview)
         };
         // A preview is worked out once shown, and the one kept for Recent /
         // Favorites is the same, not a copy.
-        let kept = |app: &crate::app::OpenCADStudio, name: &str| {
+        let kept = |app: &crate::app::Tascad, name: &str| {
             let key = format!("|{}", name.to_ascii_uppercase());
             app.block_palette
                 .ref_wires
@@ -2720,7 +2720,7 @@ mod tests {
         }
         app.show_block_palette = true;
         app.block_palette.view = ViewMode::Large;
-        let built = |app: &crate::app::OpenCADStudio| {
+        let built = |app: &crate::app::Tascad| {
             app.block_palette
                 .blocks
                 .iter()
@@ -2768,7 +2768,7 @@ mod tests {
         let mut app = fresh_app();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
-        let define = |app: &mut crate::app::OpenCADStudio, name: &str| {
+        let define = |app: &mut crate::app::Tascad, name: &str| {
             app.tabs[i].scene.define_block_raw(
                 name,
                 document::types::Vector3::ZERO,
@@ -2778,7 +2778,7 @@ mod tests {
         for k in 0..300 {
             define(&mut app, &format!("B{k:03}"));
         }
-        let built = |app: &crate::app::OpenCADStudio| {
+        let built = |app: &crate::app::Tascad| {
             app.block_palette
                 .blocks
                 .iter()
@@ -2835,7 +2835,7 @@ mod tests {
         ));
         // Listed at once, without its thumbnail: that is read in the
         // background once the message is handled.
-        let entry = |app: &crate::app::OpenCADStudio| {
+        let entry = |app: &crate::app::Tascad| {
             app.block_palette
                 .library_entries
                 .iter()
@@ -2907,7 +2907,7 @@ mod tests {
         assert_eq!(app.tabs[0].dirty, dirty_before);
     }
 
-    fn add_dwg_xref(app: &mut OpenCADStudio, name: &str, saved: &str) {
+    fn add_dwg_xref(app: &mut Tascad, name: &str, saved: &str) {
         let i = app.active_tab;
         let mut br = document::tables::BlockRecord::new(name);
         br.flags.is_xref = true;
@@ -3473,7 +3473,7 @@ mod tests {
 /// text alone is pasted as text or not at all.
 #[cfg(all(test, any(target_os = "windows", target_os = "linux")))]
 mod svg_clipboard_format_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use document::entities::Line;
     use document::EntityType;
 
@@ -3499,7 +3499,7 @@ mod svg_clipboard_format_tests {
 
     #[test]
     fn copyclip_does_not_leave_the_svg_to_a_text_only_write() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let line = app.tabs[i]

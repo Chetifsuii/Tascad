@@ -1,7 +1,7 @@
 use super::super::util::*;
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn on_open_file(&mut self) -> Task<Message> {
         // Native: pick a path, then load on a worker thread. Web: the
         // browser hands back bytes, so pick + parse in one step and feed

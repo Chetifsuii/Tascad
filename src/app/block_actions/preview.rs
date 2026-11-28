@@ -10,7 +10,7 @@ pub(in crate::app) struct ParameterPreview {
     pub hidden: Vec<Handle>,
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn block_parameter_geometry_preview(
         &mut self,
         i: usize,

@@ -2,13 +2,13 @@
 //! name; `SETVAR CTABLESTYLE name` sets it. The name must be a table style
 //! of the drawing (any case); it is kept spelled as the style is.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::modules::StyleKey;
 use iced::Task;
 
 const NAME: &str = "CTABLESTYLE";
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_table_style_var(
         &mut self,
         cmd: &str,

@@ -1,12 +1,12 @@
 use super::*;
 
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use glam::DVec3;
 
 /// A selected line (0,0)-(100,0) with its end grip hot (engaging click).
-pub(super) fn hot_line_end() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+pub(super) fn hot_line_end() -> (Tascad, Handle) {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -28,7 +28,7 @@ pub(super) fn hot_line_end() -> (OpenCADStudio, Handle) {
     (app, handle)
 }
 
-pub(super) fn click(app: &mut OpenCADStudio, world: DVec3) {
+pub(super) fn click(app: &mut Tascad, world: DVec3) {
     let i = app.active_tab;
     let bounds = iced::Rectangle::with_size(iced::Size::new(800.0, 600.0));
     let p = app.tabs[i]
@@ -44,12 +44,12 @@ pub(super) fn click(app: &mut OpenCADStudio, world: DVec3) {
     let _ = app.on_viewport_left_release();
 }
 
-pub(super) fn submit(app: &mut OpenCADStudio, text: &str) {
+pub(super) fn submit(app: &mut Tascad, text: &str) {
     app.command_line.input = text.to_string();
     let _ = app.on_command_submit();
 }
 
-pub(super) fn line_end(app: &OpenCADStudio, handle: Handle) -> DVec3 {
+pub(super) fn line_end(app: &Tascad, handle: Handle) -> DVec3 {
     let Some(document::EntityType::Line(line)) =
         app.tabs[app.active_tab].scene.document.get_entity(handle)
     else {

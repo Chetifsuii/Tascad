@@ -5,7 +5,7 @@ use serde_json::{json, Map, Value};
 use std::collections::VecDeque;
 use std::sync::OnceLock;
 
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 
 const COLLECTIONS: &[(&str, bool)] = &[
     ("entities", true),
@@ -1428,7 +1428,7 @@ fn replace_table_entry<T: TableEntry>(table: &mut Table<T>, handle: document::Ha
     *target = edited;
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn record_capabilities(&self) -> Value {
         let document = &self.tabs[self.active_tab].scene.document;
         json!({
@@ -1913,7 +1913,7 @@ mod tests {
     use document::types::{Handle, Vector3};
     use serde_json::{json, Value};
 
-    use super::OpenCADStudio;
+    use super::Tascad;
 
     /// Whole floats match their integer; integers past f64 precision never
     /// match the neighbouring float they round onto.
@@ -1942,7 +1942,7 @@ mod tests {
         ));
     }
 
-    fn execute(app: &mut OpenCADStudio, mut request: Value, id: &str) -> Value {
+    fn execute(app: &mut Tascad, mut request: Value, id: &str) -> Value {
         let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
         let object = request.as_object_mut().unwrap();
         object.insert("protocol".into(), json!(1));
@@ -1954,7 +1954,7 @@ mod tests {
 
     #[test]
     fn entities_records_expose_the_reference_only_designation() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -1968,7 +1968,7 @@ mod tests {
         // The designation is plugin-mutated scene state: mark through the
         // same host API a plugin uses, so the read surface reflects the
         // live set rather than any stored marker.
-        fn mark(app: &mut OpenCADStudio, handle: Handle, on: bool) {
+        fn mark(app: &mut Tascad, handle: Handle, on: bool) {
             let i = app.active_tab;
             crate::app::plugin_host::HostSession::new(app, i)
                 .set_reference_only(handle, on)
@@ -2008,7 +2008,7 @@ mod tests {
 
     #[test]
     fn selectable_custom_record_updates_are_refused() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut entity = EntityType::Line(document::entities::Line::from_points(
@@ -2042,7 +2042,7 @@ mod tests {
 
     #[test]
     fn entities_records_display_type_stays_native_without_a_loaded_plugin() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -2072,7 +2072,7 @@ mod tests {
 
     #[test]
     fn records_query_and_edit_every_mutable_record_family() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -2200,11 +2200,11 @@ mod tests {
     #[test]
     fn set_properties_takes_colour_numbers_and_rgb_like_the_other_ops() {
         use document::types::Color;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
-        let layer = |app: &OpenCADStudio| app.tabs[i].scene.document.layers.get("0").unwrap().color;
-        let set_layer = |app: &mut OpenCADStudio, id: &str, path: &str, value: Value| {
+        let layer = |app: &Tascad| app.tabs[i].scene.document.layers.get("0").unwrap().color;
+        let set_layer = |app: &mut Tascad, id: &str, path: &str, value: Value| {
             execute(
                 app,
                 json!({
@@ -2272,7 +2272,7 @@ mod tests {
 
     #[test]
     fn set_properties_expected_matches_whole_number_floats_by_value() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let insert = Insert::new("A_CPT", Vector3::new(12.0, 34.0, 5.0));
@@ -2333,7 +2333,7 @@ mod tests {
 
     #[test]
     fn record_schema_describes_absent_types_fields_enums_units_and_write_rules() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         let catalog = app.record_schema(&json!({"collection":"entities"}));
@@ -2431,7 +2431,7 @@ mod tests {
 
     #[test]
     fn record_updates_reject_type_identity_and_compare_failures() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let entity = app.tabs[i]
@@ -2479,7 +2479,7 @@ mod tests {
     fn block_records_report_a_dynamic_definitions_evaluated_references() {
         use document::entities::Line;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -2575,7 +2575,7 @@ mod tests {
     fn block_record_reference_lists_are_derived_and_read_only() {
         use document::entities::Line;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(

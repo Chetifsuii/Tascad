@@ -87,7 +87,7 @@ fn the_chain_actions_row_is_offered_only_where_the_actions_run() {
         .find(|p| p.kind == OrientationKind::Alignment)
         .unwrap()
         .handle;
-    let chained_row = |app: &OpenCADStudio| {
+    let chained_row = |app: &Tascad| {
         app.tabs[i]
             .properties
             .sections
@@ -95,7 +95,7 @@ fn the_chain_actions_row_is_offered_only_where_the_actions_run() {
             .flat_map(|s| &s.props)
             .any(|p| p.field == "authoring_chain_actions")
     };
-    let show = |app: &mut OpenCADStudio, handle| {
+    let show = |app: &mut Tascad, handle| {
         app.tabs[i].selected_authoring = Some(handle);
         app.refresh_properties();
     };
@@ -155,7 +155,7 @@ fn the_chain_row_records_the_action_whose_effect_runs_next() {
             .unwrap()
     };
     let move_name = name(&app.tabs[i].scene.document, move_action);
-    let fields = |app: &OpenCADStudio| {
+    let fields = |app: &Tascad| {
         app.tabs[i]
             .properties
             .sections
@@ -195,7 +195,7 @@ fn the_chain_row_records_the_action_whose_effect_runs_next() {
         };
         (line.start.x, line.end.x)
     };
-    let type_name = |app: &mut OpenCADStudio, value: &str| {
+    let type_name = |app: &mut Tascad, value: &str| {
         let _ = app.update(Message::PropGeomInput {
             field: "authoring_action_chain",
             value: value.into(),
@@ -299,7 +299,7 @@ fn the_chain_row_records_the_action_whose_effect_runs_next() {
         property.field == "authoring_action_chain"
             && matches!(&property.value, crate::scene::model::object::PropValue::PlainText(text) if *text == list)
     }));
-    let retained = |app: &OpenCADStudio| {
+    let retained = |app: &Tascad| {
         actions::actions(&app.tabs[i].scene.document, definition)
             .into_iter()
             .find(|(handle, ..)| *handle == scale_action)

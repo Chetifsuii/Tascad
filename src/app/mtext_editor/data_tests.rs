@@ -1,7 +1,7 @@
 //! DATA-09: an MTEXT's relations (XData, extension dictionary, group,
 //! annotation scales, block ownership) survive every kind of editor commit.
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::scene::annotative as anno;
 use document::Document;
 
@@ -10,7 +10,7 @@ const BLOCK: &str = "DATA09_BLOCK";
 const RAW: &str = r"\pxqc;{\fArial|b0|i0|c238|p34;Árvíztűrő} {\C1;tükör}\Pfúrógép Ø±";
 
 struct Fixture {
-    app: OpenCADStudio,
+    app: Tascad,
     model: Handle,
     block: Handle,
 }
@@ -53,7 +53,7 @@ fn rich_mtext(tag: &str) -> MText {
 /// extension dictionary with an XRecord, a GROUP whose member carries the
 /// group as its reactor, two annotation scale contexts, and block ownership.
 fn fixture() -> Fixture {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -279,7 +279,7 @@ fn group_members(doc: &Document, handle: Handle) -> Vec<String> {
         .collect()
 }
 
-fn open(app: &mut OpenCADStudio, handle: Handle) {
+fn open(app: &mut Tascad, handle: Handle) {
     let t = text(&app.tabs[app.active_tab].scene.document, handle).clone();
     let at = t.insertion_point;
     app.open_mtext_editor(
@@ -296,7 +296,7 @@ fn sorted(mut fields: Vec<&'static str>) -> Vec<&'static str> {
     fields
 }
 
-fn commit_unchanged(handle: Handle) -> OpenCADStudio {
+fn commit_unchanged(handle: Handle) -> Tascad {
     let mut f = fixture();
     open(&mut f.app, handle);
     assert!(f.app.mtext_commit());
@@ -304,7 +304,7 @@ fn commit_unchanged(handle: Handle) -> OpenCADStudio {
     f.app
 }
 
-fn commit_property(handle: Handle) -> OpenCADStudio {
+fn commit_property(handle: Handle) -> Tascad {
     let mut f = fixture();
     open(&mut f.app, handle);
     let _ = f.app.update(Message::MTextHeight("4.125".into()));
@@ -315,7 +315,7 @@ fn commit_property(handle: Handle) -> OpenCADStudio {
     f.app
 }
 
-fn commit_text(handle: Handle) -> OpenCADStudio {
+fn commit_text(handle: Handle) -> Tascad {
     let mut f = fixture();
     open(&mut f.app, handle);
     let ed = f.app.mtext_editor.as_mut().unwrap();

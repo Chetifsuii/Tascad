@@ -108,8 +108,8 @@ same origin, and the app stops using its own browser storage (recent files, auto
 snapshots, the restored session, the service worker, `?file=` links). `window.ocsControl`
 stays off unless `&automation=1` is added too.
 
-Messages from the parent carry `source: "opencadstudio-host"`, messages from the app
-`source: "opencadstudio-embed"`; others are ignored.
+Messages from the parent carry `source: "tascad-host"`, messages from the app
+`source: "tascad-embed"`; others are ignored.
 
 | Parent → app | Fields |
 |---|---|
@@ -134,7 +134,7 @@ Other exports still download (or go to `openCadStudioSaveFile`).
 A dialog can be open when the page is ready. The donation prompt appears once per
 application version in each browser profile, so a fresh or disposable profile always
 sees it — unless the session is automated: the first control request drops a prompt
-that is still queued, and a host that sets `localStorage["opencadstudio.automation"]`
+that is still queued, and a host that sets `localStorage["tascad.automation"]`
 to `"1"` before the page loads never gets one. A prompt already on screen stays. While a modal is open `state.modal` is set, and `{"op":"new"}` returns `ok`
 without creating a tab until the modal is closed. Close it first:
 

@@ -83,27 +83,27 @@ Each module has its own tests next to it (`*_tests.rs` in `src/app/mtext_editor/
 
 | PR | Change |
 |---|---|
-| [#2372](https://github.com/HakanSeven12/OpenCADStudio/pull/2372) | Mask and frame drawn on text with run-less strokes |
-| [#2373](https://github.com/HakanSeven12/OpenCADStudio/pull/2373) | Horizontal fractions centred |
-| [#2374](https://github.com/HakanSeven12/OpenCADStudio/pull/2374) | Caret boxes for tabs and vertical text |
-| [#2380](https://github.com/HakanSeven12/OpenCADStudio/pull/2380) | Warning before saving MTEXT features to a format that drops them |
-| [#2381](https://github.com/HakanSeven12/OpenCADStudio/pull/2381) | The same for automation, CLI and control saves |
-| [#2382](https://github.com/HakanSeven12/OpenCADStudio/pull/2382) | Lossless index of the raw source |
-| [#2383](https://github.com/HakanSeven12/OpenCADStudio/pull/2383) | Certified source patches |
-| [#2385](https://github.com/HakanSeven12/OpenCADStudio/pull/2385) | Typing, delete and paste on the source |
-| [#2390](https://github.com/HakanSeven12/OpenCADStudio/pull/2390) | B, I, U, overline, S and case on the source |
-| [#2392](https://github.com/HakanSeven12/OpenCADStudio/pull/2392) | Clear formatting |
-| [#2393](https://github.com/HakanSeven12/OpenCADStudio/pull/2393) | Object font and width, labelled first row |
-| [#2394](https://github.com/HakanSeven12/OpenCADStudio/pull/2394) | Rotation |
-| [#2395](https://github.com/HakanSeven12/OpenCADStudio/pull/2395) | One save path, full undo, object colour |
-| [#2396](https://github.com/HakanSeven12/OpenCADStudio/pull/2396) | Two-row toolbar with menus, minimum size |
-| [#2397](https://github.com/HakanSeven12/OpenCADStudio/pull/2397) | Format-button state, format for the next typed text |
-| [#2398](https://github.com/HakanSeven12/OpenCADStudio/pull/2398) | Selection values, alignment, indents, replace-all |
-| [#2399](https://github.com/HakanSeven12/OpenCADStudio/pull/2399) | Box-width ruler, selection band, status bar |
-| [#2400](https://github.com/HakanSeven12/OpenCADStudio/pull/2400) | Superscript, subscript, Stack, fractions |
-| [#2402](https://github.com/HakanSeven12/OpenCADStudio/pull/2402) | Lists, tab, line spacing mode |
-| [#2404](https://github.com/HakanSeven12/OpenCADStudio/pull/2404) | Background mask and drawing direction |
-| [#2406](https://github.com/HakanSeven12/OpenCADStudio/pull/2406) | Text around native FIELDs, rotation acceptance test |
+| [#2372](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2372) | Mask and frame drawn on text with run-less strokes |
+| [#2373](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2373) | Horizontal fractions centred |
+| [#2374](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2374) | Caret boxes for tabs and vertical text |
+| [#2380](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2380) | Warning before saving MTEXT features to a format that drops them |
+| [#2381](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2381) | The same for automation, CLI and control saves |
+| [#2382](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2382) | Lossless index of the raw source |
+| [#2383](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2383) | Certified source patches |
+| [#2385](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2385) | Typing, delete and paste on the source |
+| [#2390](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2390) | B, I, U, overline, S and case on the source |
+| [#2392](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2392) | Clear formatting |
+| [#2393](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2393) | Object font and width, labelled first row |
+| [#2394](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2394) | Rotation |
+| [#2395](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2395) | One save path, full undo, object colour |
+| [#2396](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2396) | Two-row toolbar with menus, minimum size |
+| [#2397](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2397) | Format-button state, format for the next typed text |
+| [#2398](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2398) | Selection values, alignment, indents, replace-all |
+| [#2399](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2399) | Box-width ruler, selection band, status bar |
+| [#2400](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2400) | Superscript, subscript, Stack, fractions |
+| [#2402](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2402) | Lists, tab, line spacing mode |
+| [#2404](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2404) | Background mask and drawing direction |
+| [#2406](https://github.com/TASCAD_GITHUB_USER/Tascad/pull/2406) | Text around native FIELDs, rotation acceptance test |
 | this one | Clean-up and this note |
 
 #2372–#2381 are independent of each other except #2381 (on #2380). From #2382 on, each pull request builds on the one before it.

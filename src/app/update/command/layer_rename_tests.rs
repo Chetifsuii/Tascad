@@ -1,17 +1,17 @@
 use super::*;
 
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use document::entities::Line;
 use document::{EntityType, Handle};
 
-fn app_with_editing_layer() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_editing_layer() -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.on_layer_new();
     app
 }
 
-fn rename_layer(app: &mut OpenCADStudio, old_name: &str, new_name: &str) {
+fn rename_layer(app: &mut Tascad, old_name: &str, new_name: &str) {
     let i = app.active_tab;
     assert!(
         app.tabs[i]

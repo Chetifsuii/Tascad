@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     /// Read or set the dimension variable `name` for new dimensions. The
     /// value goes in as an override of the current dimension style; the
     /// style's own value clears it.
@@ -4857,7 +4857,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Rename a named object of `type_str` (LAYER BLOCK STYLE DIMSTYLE
     /// LINETYPE UCS VIEW) as one undo step, reporting on the command line.
     pub(crate) fn rename_named_object(
@@ -5110,16 +5110,16 @@ fn rename_symbol(doc: &mut document::Document, ty: &str, old: &str, new: &str) -
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
     /// Through the messages the command line sends when the user presses Enter.
-    fn typed(app: &mut OpenCADStudio, line: &str) {
+    fn typed(app: &mut Tascad, line: &str) {
         let _ = app.update(crate::app::Message::CommandInput(line.to_string()));
         let _ = app.update(crate::app::Message::CommandSubmit);
     }
@@ -5537,7 +5537,7 @@ mod tests {
 
 #[cfg(test)]
 mod scale_validation_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
     /// A linetype scale of zero or less degenerates every dash pattern in the
     /// drawing, which is why the standalone commands reject it. Reaching the
@@ -5547,7 +5547,7 @@ mod scale_validation_tests {
     fn both_doors_to_ltscale_refuse_a_non_positive_value() {
         for name in ["LTSCALE", "CELTSCALE"] {
             for entry in [format!("{name} -5"), format!("SETVAR {name} -5")] {
-                let mut app = OpenCADStudio::new_for_test();
+                let mut app = Tascad::new_for_test();
                 app.automation_op(r#"{"op":"new"}"#);
                 let i = app.active_tab;
                 let before = if name == "LTSCALE" {
@@ -5575,7 +5575,7 @@ mod scale_validation_tests {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// SETBYLAYER's shared workhorse: reset every selected entity's
     /// hard-set colour, linetype, lineweight, transparency, material and
     /// plot style back to ByLayer/ByBlock, honouring the flags and nesting
@@ -5716,7 +5716,7 @@ fn user_register(name: &str) -> Option<(char, usize)> {
     Some((kind, slot))
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Reads or sets one user register. Integers and reals are saved with
     /// the drawing (header USERI/USERR); strings stay with the open tab.
     fn user_register_setvar(&mut self, i: usize, kind: char, slot: usize, value: Option<&str>) {

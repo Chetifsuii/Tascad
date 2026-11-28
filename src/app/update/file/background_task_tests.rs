@@ -1,7 +1,7 @@
 use super::*;
 
 use super::background_task;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use iced::futures::StreamExt;
 use iced::Task;
 
@@ -37,7 +37,7 @@ fn worker_panic_becomes_a_failure_message() {
 
 #[test]
 fn worker_panic_is_reported_on_the_command_line() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let task = background_task(
         "STL export",
         || panic!("worker exploded"),

@@ -2,7 +2,7 @@
 //! its grips — 0 each member's own, 1 one grip at the centre of the group's
 //! extents, 2 that grip and a box round the extents.
 
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use std::sync::atomic::{AtomicI16, Ordering};
 
 static MODE: AtomicI16 = AtomicI16::new(2);
@@ -15,7 +15,7 @@ pub(crate) fn set_group_display_mode(mode: i16) {
     MODE.store(mode.clamp(0, 2), Ordering::Relaxed);
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// `GROUPDISPLAYMODE [value]`: a value outside 0–2 is refused and
     /// asked for again. Grips already shown keep their look until the
     /// selection is next made, as in the reference.
@@ -48,7 +48,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// `MATCHMODE [value]`: the properties MATCHPROP transfers, a profile
     /// value. Any whole number from 0 is kept as given; anything else is
     /// refused and asked for again.

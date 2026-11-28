@@ -12,7 +12,7 @@
 //! update is over it is parked again (`settle_tool_windows`). A tool that is
 //! no longer the active modal after its message was closed or replaced.
 
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, Tascad};
 #[cfg(not(target_arch = "wasm32"))]
 use iced::widget::{column, container, row, text};
 use iced::widget::{mouse_area, Space};
@@ -284,7 +284,7 @@ pub(crate) fn main_window_frames() -> iced::Subscription<iced::time::Instant> {
     iced::window::frames()
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The update iced runs: one message, then open tools parked again.
     pub fn update_root(&mut self, msg: Message) -> Task<Message> {
         let msg = self.route_tool_keyboard(msg);
@@ -778,7 +778,7 @@ impl OpenCADStudio {
 // ── Windows of their own (desktop) ──────────────────────────────────────────
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl Tascad {
     /// The window of its own a dialog opening now was opened from. The main
     /// window counts as none: nothing can come between it and its dialog.
     fn dialog_opener(&self) -> Option<iced::window::Id> {
@@ -1259,7 +1259,7 @@ impl OpenCADStudio {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl Tascad {
     /// A pallet's window takes the pointer while one of its column dividers
     /// (the Layer Manager's, Layer Walk's, the External References') is
     /// dragged, as the main window's workspace does for a docked pallet.
@@ -1534,7 +1534,7 @@ mod tests {
 
     /// Press the button labelled `label` in the open tool frames and run
     /// what it sends, as iced does.
-    fn press_in_tools(app: &mut OpenCADStudio, label: &'static str) {
+    fn press_in_tools(app: &mut Tascad, label: &'static str) {
         let sent = press_text(app.with_tool_windows(Space::new().into()), label);
         assert!(!sent.is_empty(), "{label} sent nothing");
         for msg in sent {
@@ -1544,7 +1544,7 @@ mod tests {
 
     /// A real key press, through the app's own event listener.
     #[cfg(not(target_arch = "wasm32"))]
-    fn key(app: &mut OpenCADStudio, key: iced::keyboard::Key, text: &str) {
+    fn key(app: &mut Tascad, key: iced::keyboard::Key, text: &str) {
         use iced::keyboard::{key::NativeCode, key::Physical, Event, Location, Modifiers};
         let main = MAIN_WINDOW
             .lock()
@@ -1571,7 +1571,7 @@ mod tests {
     #[test]
     fn keys_go_to_the_dialog_that_has_the_keyboard() {
         use iced::keyboard::{key::Named, Key};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"BLOCK"}"#);
         let _ = app.update_root(Message::Noop);
@@ -1614,7 +1614,7 @@ mod tests {
         use iced::keyboard::{key::NativeCode, key::Physical, Event, Key, Location, Modifiers};
 
         fn send(
-            app: &mut OpenCADStudio,
+            app: &mut Tascad,
             id: iced::window::Id,
             main: iced::window::Id,
             ch: &str,
@@ -1639,7 +1639,7 @@ mod tests {
         }
         for native in [false, true] {
             for letter in ["c", "N", "s"] {
-                let mut app = OpenCADStudio::new_for_test();
+                let mut app = Tascad::new_for_test();
                 let id = app.push_test_document();
                 let index = app.tabs.len() - 1;
                 app.active_tab = index;
@@ -1721,7 +1721,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_dialog_that_picks_on_the_drawing_comes_back_with_the_pick() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.add_entity(document::EntityType::Line(
@@ -1759,7 +1759,7 @@ mod tests {
 
     #[test]
     fn a_dialog_opened_from_a_dialog_replaces_it_and_gives_it_back() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         // Plot › Edit… (plot style).
         let _ = app.update_root(Message::PlotDialogOpen);
@@ -1790,7 +1790,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_dialog_opens_in_a_window_of_its_own() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.main_window = Some(iced::window::Id::unique());
         let measured = Message::ToolWindow(
@@ -1872,7 +1872,7 @@ mod tests {
     fn a_manager_floats_over_the_drawing_when_called_like_a_dialog() {
         use crate::app::config::DockSide;
         use crate::ui::dock::{DockMsg, PanelId};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.dock.dock(PanelId::Layers, DockSide::Right, usize::MAX);
         app.float_pallet_centred(PanelId::Layers);
@@ -1916,15 +1916,15 @@ mod tests {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn focus(app: &mut OpenCADStudio, id: iced::window::Id) {
+    fn focus(app: &mut Tascad, id: iced::window::Id) {
         let _ = app.update_root(Message::SpaceMouseFocus(id, true));
     }
 
     /// An app with the Layer manager open in a window of its own, focused.
     #[cfg(not(target_arch = "wasm32"))]
-    fn app_with_layer_manager_window() -> (OpenCADStudio, iced::window::Id) {
+    fn app_with_layer_manager_window() -> (Tascad, iced::window::Id) {
         use crate::ui::dock::PanelId;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.main_window = Some(iced::window::Id::unique());
         let _ = app.dispatch_command("LAYERS");
@@ -1941,7 +1941,7 @@ mod tests {
 
     /// Dialog `kind` got its size and with it its window, which has the focus.
     #[cfg(not(target_arch = "wasm32"))]
-    fn dialog_window(app: &mut OpenCADStudio, kind: ModalKind) -> OsWindow {
+    fn dialog_window(app: &mut Tascad, kind: ModalKind) -> OsWindow {
         let _ = app.update_root(Message::ToolWindow(
             kind,
             Box::new(Message::ModalContentResized(Size::new(400.0, 300.0))),
@@ -1957,7 +1957,7 @@ mod tests {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn open_layer_states_from_manager(app: &mut OpenCADStudio) -> Vec<iced::window::Id> {
+    fn open_layer_states_from_manager(app: &mut Tascad) -> Vec<iced::window::Id> {
         let (mut targets, messages) = drain(app.update_root(Message::LayerMoreRun(Box::new(
             Message::Command("LAYERSTATE".into()),
         ))));
@@ -1973,7 +1973,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_dialog_from_the_layer_manager_returns_to_it() {
-        type Close = fn(&mut OpenCADStudio, iced::window::Id) -> Task<Message>;
+        type Close = fn(&mut Tascad, iced::window::Id) -> Task<Message>;
         let closes: [Close; 3] = [
             // The dialog's own Close button.
             |app, _| {
@@ -2117,7 +2117,7 @@ mod tests {
     #[test]
     fn a_docked_layer_manager_changes_no_focus() {
         use crate::ui::dock::PanelId;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let main = iced::window::Id::unique();
         app.main_window = Some(main);
@@ -2139,10 +2139,10 @@ mod tests {
     fn a_manager_opens_as_a_window_or_a_pallet_by_where_it_is_called() {
         use crate::app::config::DockSide;
         use crate::ui::dock::{DockMsg, PanelId};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.main_window = Some(iced::window::Id::unique());
-        let in_window = |app: &OpenCADStudio| {
+        let in_window = |app: &Tascad| {
             app.os_windows
                 .iter()
                 .any(|window| window.content == Detached::Panel(PanelId::Layers))
@@ -2175,7 +2175,7 @@ mod tests {
     #[test]
     fn a_pallet_moves_into_its_own_window_hides_and_comes_back() {
         use crate::ui::dock::{DockMsg, PanelId};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.main_window = Some(iced::window::Id::unique());
         let _ = app.dock_set_open(PanelId::QuickCalc, true);
@@ -2221,7 +2221,7 @@ mod tests {
 
     #[test]
     fn plot_commit_from_its_window_closes_the_plot_tool() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::PlotDialogOpen);
         assert!(app.tool_open(ModalKind::Plot));
@@ -2235,7 +2235,7 @@ mod tests {
 
     #[test]
     fn plot_blocked_by_a_missing_style_table_says_so_in_the_dialog() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::PlotDialogOpen);
         app.plot_dialog.to_file = true;
@@ -2257,7 +2257,7 @@ mod tests {
 
     #[test]
     fn plot_stays_open_beside_the_drawing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::PlotDialogOpen);
         assert_eq!(app.active_modal, None);
@@ -2266,7 +2266,7 @@ mod tests {
 
     #[test]
     fn tool_dialogs_park_beside_the_drawing_and_close_through_their_frame() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         // A tool opens the way a modal does, then parks: the drawing is free.
         app.active_modal = Some(ModalKind::About);
@@ -2278,7 +2278,7 @@ mod tests {
         assert!(app.tool_open(ModalKind::About) && app.tool_open(ModalKind::DraftingSettings));
         // A message for one (its layout measuring it) keeps the stacking
         // order; opening it again brings it to the front.
-        let front = |app: &OpenCADStudio| app.tool_windows.last().map(|tool| tool.kind);
+        let front = |app: &Tascad| app.tool_windows.last().map(|tool| tool.kind);
         let _ = app.update_root(Message::ToolWindow(
             ModalKind::About,
             Box::new(Message::ModalContentResized(Size::new(300.0, 200.0))),

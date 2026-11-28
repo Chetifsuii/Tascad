@@ -1,4 +1,4 @@
-//! OpenCADStudio properties selection aggregation benchmark suite.
+//! Tascad properties selection aggregation benchmark suite.
 //!
 //! Aggregating an N-entity selection used to cost O(N × sections × props²)
 //! with per-entity i18n plus clone churn.
@@ -40,9 +40,9 @@ use std::time::Instant;
 
 use document::entities::{Circle, EntityType, Line};
 use document::types::{Color, Handle, LineWeight, Vector3};
-use OpenCADStudio::scene::model::object::PropSection;
-use OpenCADStudio::scene::view::dispatch;
-use OpenCADStudio::scene::Scene;
+use Tascad::scene::model::object::PropSection;
+use Tascad::scene::view::dispatch;
+use Tascad::scene::Scene;
 
 const RUNS: usize = 5;
 const ITERATIONS: usize = 5;

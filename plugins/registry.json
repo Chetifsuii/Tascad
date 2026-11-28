@@ -1,6 +1,6 @@
 [
   {
-    "repo": "HakanSeven12/opencad-example-plugin",
+    "repo": "TASCAD_GITHUB_USER/opencad-example-plugin",
     "name": "Example Plugin",
     "description": "Reference dynamically-loaded add-on (ribbon tab + EX_HELLO command)."
   },
@@ -22,7 +22,7 @@
   {
     "repo": "schoeller/ocs_python_repl",
     "name": "Python REPL Plugin",
-    "description": "Out-of-process V4 plugin for Open CAD Studio that opens an IPython REPL in an OS terminal window bound to the active document tab. Python code reads the live document through a zero-copy shared-memory snapshot and mutates it through the plugin API. Limited to entity types Point, Line, Circle, Arc, Ellipse, Polyline, Polyline2D, Polyline3D, LwPolyline, Spline, MText and XData"
+    "description": "Out-of-process V4 plugin for Tascad that opens an IPython REPL in an OS terminal window bound to the active document tab. Python code reads the live document through a zero-copy shared-memory snapshot and mutates it through the plugin API. Limited to entity types Point, Line, Circle, Arc, Ellipse, Polyline, Polyline2D, Polyline3D, LwPolyline, Spline, MText and XData"
   },
   {
     "repo": "pabloxbezx/teren-ocs-plugin",

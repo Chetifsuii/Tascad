@@ -9,8 +9,8 @@ use iced_test::simulator::Simulator;
 
 const SIZE: iced::Size = iced::Size::new(1600.0, 900.0);
 
-fn hatching() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn hatching() -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -26,7 +26,7 @@ fn hatching() -> OpenCADStudio {
     app
 }
 
-fn kind(app: &OpenCADStudio) -> u8 {
+fn kind(app: &Tascad) -> u8 {
     let settings = app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
@@ -42,7 +42,7 @@ fn label(key: &str) -> String {
 /// One mouse event through the app the way the running program handles it:
 /// the widgets see it, the app takes their messages, the view is rebuilt.
 fn mouse(
-    app: &mut OpenCADStudio,
+    app: &mut Tascad,
     renderer: &mut iced::Renderer,
     cache: &mut Cache,
     at: iced::Point,
@@ -83,7 +83,7 @@ fn mouse(
     seen
 }
 
-fn spots(app: &OpenCADStudio) -> (iced::Point, Vec<iced::Point>) {
+fn spots(app: &Tascad) -> (iced::Point, Vec<iced::Point>) {
     let mut ui = Simulator::with_size(Default::default(), SIZE, app.view_main());
     let b = ui.find(label("type")).unwrap().visible_bounds().unwrap();
     let list = iced::Point::new(b.x + 150.0, b.center_y());
@@ -103,7 +103,7 @@ fn renderer() -> iced::Renderer {
 
 /// Click at `at` through the live loop (move, press, release).
 fn click(
-    app: &mut OpenCADStudio,
+    app: &mut Tascad,
     renderer: &mut iced::Renderer,
     cache: &mut Cache,
     at: iced::Point,
@@ -119,7 +119,7 @@ fn click(
 }
 
 /// Picks "User defined", the fourth row of the open Type list.
-fn choose_user_defined(app: &mut OpenCADStudio) {
+fn choose_user_defined(app: &mut Tascad) {
     let (list, rows) = spots(app);
     let mut renderer = renderer();
     let mut cache = Cache::default();
@@ -136,9 +136,9 @@ fn the_type_list_switches_a_new_hatch_to_user_defined() {
 }
 
 /// A solid hatch over (0,0)–(10,10), selected, with HATCHEDIT started on it.
-fn editing_hatch() -> (OpenCADStudio, document::Handle) {
+fn editing_hatch() -> (Tascad, document::Handle) {
     use document::entities::{BoundaryEdge, BoundaryPath, Hatch, PolylineEdge};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut hatch = Hatch::new();
@@ -160,7 +160,7 @@ fn editing_hatch() -> (OpenCADStudio, document::Handle) {
     (app, handle)
 }
 
-fn the_hatch(app: &OpenCADStudio, handle: document::Handle) -> document::entities::Hatch {
+fn the_hatch(app: &Tascad, handle: document::Handle) -> document::entities::Hatch {
     match app.tabs[app.active_tab].scene.document.get_entity(handle) {
         Some(document::EntityType::Hatch(hatch)) => (**hatch).clone(),
         other => panic!("hatch expected, got {other:?}"),

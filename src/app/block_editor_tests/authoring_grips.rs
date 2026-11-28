@@ -31,7 +31,7 @@ fn block_actions_rotate_flip_mouse_grips_authoring_history_and_reopen() {
         assert_eq!(app.tabs[source].history.undo_stack.len(), depth + 1);
     }
     let baseline = app.tabs[source].scene.document.clone();
-    let click = |app: &mut OpenCADStudio, world: glam::DVec3| {
+    let click = |app: &mut Tascad, world: glam::DVec3| {
         let scene = &app.tabs[app.active_tab].scene;
         let (w, h) = scene.selection.borrow().view.vp_size;
         let tile = scene.active_model_tile_bounds(w, h);
@@ -54,7 +54,7 @@ fn block_actions_rotate_flip_mouse_grips_authoring_history_and_reopen() {
         )));
         let _ = app.update(Message::ViewportLeftRelease);
     };
-    let check = |app: &OpenCADStudio, insert: Handle, expected: Vector3| {
+    let check = |app: &Tascad, insert: Handle, expected: Vector3| {
         let doc = &app.tabs[app.active_tab].scene.document;
         let EntityType::Insert(ins) = doc.get_entity(insert).unwrap() else {
             panic!()
@@ -355,7 +355,7 @@ fn authoring_edit_mouse_selection_endpoint_label_marker_history_and_reopen() {
         glam::DVec3::new(10., 7., 0.),
         1600. / 900.,
     );
-    let click = |app: &mut OpenCADStudio, point: Vector3| {
+    let click = |app: &mut Tascad, point: Vector3| {
         let scene = &app.tabs[app.active_tab].scene;
         let (w, h) = scene.selection.borrow().view.vp_size;
         let b = scene.active_model_tile_bounds(w, h);
@@ -553,7 +553,7 @@ fn erase_removes_selected_action_and_parameter_takes_its_actions() {
         actions::create(doc, def, Kind::Move, p, &targets, glam::DVec3::ZERO).unwrap()
     };
     let (first, second) = (action(), action());
-    let live = |app: &OpenCADStudio| {
+    let live = |app: &Tascad| {
         let doc = &app.tabs[app.active_tab].scene.document;
         actions::actions(doc, def)
             .iter()
@@ -632,7 +632,7 @@ fn block_editor_renames_orientation_basepoint_and_visibility_parameters() {
     begin(&mut app, reference);
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let rename = |app: &mut OpenCADStudio, handle: Handle, name: &str| {
+    let rename = |app: &mut Tascad, handle: Handle, name: &str| {
         app.tabs[i].selected_authoring = Some(handle);
         let _ = app.update(Message::PropGeomInput {
             field: "authoring_name",
@@ -826,7 +826,7 @@ fn the_chain_actions_row_toggles_the_parameter_and_undoes() {
     use document::objects::{DynamicBlockData, ObjectType};
 
     fn linear(
-        app: &OpenCADStudio,
+        app: &Tascad,
         tab: usize,
         parameter: Handle,
     ) -> &document::objects::BlockLinearParameter {
@@ -839,18 +839,18 @@ fn the_chain_actions_row_toggles_the_parameter_and_undoes() {
         };
         data
     }
-    fn chained(app: &OpenCADStudio, tab: usize, parameter: Handle) -> bool {
+    fn chained(app: &Tascad, tab: usize, parameter: Handle) -> bool {
         linear(app, tab, parameter)
             .parameter
             .parameter
             .chain_actions
     }
     // The distance limits are the part of the record the toggle must not disturb.
-    fn limits(app: &OpenCADStudio, tab: usize, parameter: Handle) -> (f64, f64) {
+    fn limits(app: &Tascad, tab: usize, parameter: Handle) -> (f64, f64) {
         let set = &linear(app, tab, parameter).value_set;
         (set.minimum, set.maximum)
     }
-    let row = |app: &mut OpenCADStudio| {
+    let row = |app: &mut Tascad| {
         app.refresh_properties();
         app.tabs[app.active_tab]
             .properties

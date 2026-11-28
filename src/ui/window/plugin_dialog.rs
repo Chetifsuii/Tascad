@@ -2,7 +2,7 @@
 //!
 //! Renders arbitrary `DialogDef` structures declared by plugins into native iced
 //! widget trees with rows, columns, inputs, checkboxes, pick lists, and buttons,
-//! matching the OpenCADStudio design system and theme.
+//! matching the Tascad design system and theme.
 
 use iced::widget::{
     Space, button, checkbox, column, container, pick_list, row, rule, scrollable, text, text_input,

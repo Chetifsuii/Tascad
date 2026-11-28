@@ -1,9 +1,9 @@
 #[cfg(test)]
 mod insert_and_dimstyle_commands {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -41,7 +41,7 @@ mod insert_and_dimstyle_commands {
         };
         assert_eq!(step.options().len(), 2);
     }
-    fn out(app: &OpenCADStudio) -> String {
+    fn out(app: &Tascad) -> String {
         app.command_line
             .history_plain_text()
             .trim()

@@ -26,7 +26,7 @@ pub(crate) fn temp_pdf_path(kind: &str) -> std::path::PathBuf {
         .map(|duration| duration.as_nanos())
         .unwrap_or(0);
     std::env::temp_dir().join(format!(
-        "open_cad_studio_{kind}_{}_{stamp}_{id}.pdf",
+        "tascad_{kind}_{}_{stamp}_{id}.pdf",
         std::process::id()
     ))
 }
@@ -1076,7 +1076,7 @@ fn gdi_raster_print(
             (draw_w, draw_h, (page_w - draw_w) / 2, (page_h - draw_h) / 2)
         };
 
-        let doc_name = wide("OpenCADStudio Plot");
+        let doc_name = wide("Tascad Plot");
         // An optional redirect writes the spooled output to a file instead of
         // the physical tray — how "Microsoft Print to PDF" prints silently,
         // and how the fallback proves itself in tests without wasting paper.

@@ -5,8 +5,8 @@ use document::tables::BlockRecord;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 use glam::DVec3;
-use OpenCADStudio::command::EntityTransform;
-use OpenCADStudio::scene::Scene;
+use Tascad::command::EntityTransform;
+use Tascad::scene::Scene;
 
 #[test]
 fn copy_dimension_duplicates_its_block() {

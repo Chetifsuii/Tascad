@@ -1,9 +1,9 @@
 //! Dock behaviour through the app: drags, hover, menus, and the real view.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 
-pub(super) fn fresh() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+pub(super) fn fresh() -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     // These tests drive dock controls, not the hardware warning dialog.
     // Software snapshots intentionally have no scene GPU adapter.
@@ -47,7 +47,7 @@ fn with_stack(f: impl FnOnce() + Send + 'static) {
         .unwrap_or_else(|e| std::panic::resume_unwind(e));
 }
 
-fn dock_app() -> OpenCADStudio {
+fn dock_app() -> Tascad {
     let mut app = fresh();
     // Tests load the user's persisted config; reset the dock to a known
     // state so this stays hermetic.
@@ -65,7 +65,7 @@ fn dock_app() -> OpenCADStudio {
 }
 
 /// Where the current dock drag would land, if it has started.
-fn drag_target(app: &OpenCADStudio) -> Option<crate::ui::dock::DropTarget> {
+fn drag_target(app: &Tascad) -> Option<crate::ui::dock::DropTarget> {
     app.dock_drag
         .and_then(|d| d.movement())
         .and_then(|(_, _, target)| target)
@@ -74,7 +74,7 @@ fn drag_target(app: &OpenCADStudio) -> Option<crate::ui::dock::DropTarget> {
 /// Press `id`'s title bar at `from`, drag to `to`, and return the target
 /// shown just before release.
 fn drag_panel(
-    app: &mut OpenCADStudio,
+    app: &mut Tascad,
     id: crate::ui::dock::PanelId,
     from: iced::Point,
     to: iced::Point,
@@ -440,7 +440,7 @@ fn dock_float_resize_grows_the_panel() {
         260.0,
         300.0,
     ));
-    let resize = |app: &mut OpenCADStudio, edge: FloatEdge, from: (f32, f32), to: (f32, f32)| {
+    let resize = |app: &mut Tascad, edge: FloatEdge, from: (f32, f32), to: (f32, f32)| {
         let _ = app.on_dock(DockMsg::FloatResizeGrab(PanelId::BlockPalette, edge));
         let _ = app.on_dock(DockMsg::DragMove(iced::Point::new(from.0, from.1)));
         let _ = app.on_dock(DockMsg::DragMove(iced::Point::new(to.0, to.1)));
@@ -478,8 +478,8 @@ fn dock_and_window_changes_set_the_viewport_size_before_layout() {
     use crate::ui::dock::{DockMsg, PanelId};
     let mut app = dock_app();
     let i = app.active_tab;
-    let vp = |app: &OpenCADStudio| app.tabs[i].scene.selection.borrow().view.vp_size;
-    let room = |app: &OpenCADStudio| {
+    let vp = |app: &Tascad| app.tabs[i].scene.selection.borrow().view.vp_size;
+    let room = |app: &Tascad| {
         let (l, r) = app.dock_edge_insets();
         l + r
     };
@@ -698,7 +698,7 @@ fn floating_title_bar_without_docking_flips_at_the_screen_edge() {
 
 /// The screen x (in the window) of the model camera's target, measured
 /// against the current docked edges.
-fn target_screen_x(app: &OpenCADStudio, probe: glam::DVec3) -> f64 {
+fn target_screen_x(app: &Tascad, probe: glam::DVec3) -> f64 {
     let i = app.active_tab;
     let cam = app.tabs[i].scene.camera.borrow();
     let (left, right) = app.dock_edge_insets();
@@ -906,12 +906,12 @@ fn headless_renderer() -> iced::Renderer {
 const VIEW_SIZE: iced::Size = iced::Size::new(1600.0, 900.0);
 
 /// Centre of the first text `label` in the real view.
-fn find_in_view(app: &OpenCADStudio, label: &str) -> iced::Point {
+fn find_in_view(app: &Tascad, label: &str) -> iced::Point {
     try_find_in_view(app, label).unwrap_or_else(|| panic!("{label} not found"))
 }
 
 /// Centre of the first text `label` in the real view, if it is there.
-fn try_find_in_view(app: &OpenCADStudio, label: &str) -> Option<iced::Point> {
+fn try_find_in_view(app: &Tascad, label: &str) -> Option<iced::Point> {
     use iced_test::core::widget;
     use iced_test::runtime::user_interface::{Cache, UserInterface};
     use iced_test::Selector;
@@ -929,7 +929,7 @@ fn try_find_in_view(app: &OpenCADStudio, label: &str) -> Option<iced::Point> {
 
 /// Centre of the drawing tab named `name`: the lowest text `name` in the real
 /// view, the title bar showing the same name above it.
-fn find_tab_in_view(app: &OpenCADStudio, name: &str) -> iced::Point {
+fn find_tab_in_view(app: &Tascad, name: &str) -> iced::Point {
     use iced_test::core::widget;
     use iced_test::runtime::user_interface::{Cache, UserInterface};
     use iced_test::Selector;
@@ -951,7 +951,7 @@ fn find_tab_in_view(app: &OpenCADStudio, name: &str) -> iced::Point {
 /// `at`: feed `events` one at a time, and between events hand the
 /// published messages to the app and rebuild the view while keeping the
 /// widget-tree cache, as the runtime does.
-fn drive_view(app: &mut OpenCADStudio, at: iced::Point, events: &[iced::Event]) {
+fn drive_view(app: &mut Tascad, at: iced::Point, events: &[iced::Event]) {
     use iced_test::core::{mouse, shell, window};
     use iced_test::runtime::user_interface::{Cache, UserInterface};
     let mut renderer = headless_renderer();
@@ -1539,7 +1539,7 @@ fn orientation_parameter_batch_starts_from_actual_palette_rows() {
     });
 }
 
-pub(super) fn authoring_app() -> OpenCADStudio {
+pub(super) fn authoring_app() -> Tascad {
     use document::{
         entities::{Insert, Line},
         types::Vector3,
@@ -1830,7 +1830,7 @@ fn block_actions_lookup_palette_asks_for_the_parameter_before_the_table() {
         let _ = app.run_command_line("BPARAMETER LOOKUP 0,0");
         let i = app.active_tab;
         let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-        let placed = |app: &OpenCADStudio| {
+        let placed = |app: &Tascad| {
             crate::scene::block_lookup::parameters(&app.tabs[i].scene.document, definition)
                 .into_iter()
                 .map(|(handle, _)| handle)
@@ -2268,7 +2268,7 @@ fn authoring_palettes_unwired_move_action_does_not_start_a_command() {
 }
 
 /// Locate rotated category controls by their stable widget IDs.
-fn authoring_control(app: &OpenCADStudio, id: &'static str) -> iced::Point {
+fn authoring_control(app: &Tascad, id: &'static str) -> iced::Point {
     use iced_test::core::widget;
     use iced_test::runtime::user_interface::{Cache, UserInterface};
     use iced_test::Selector;
@@ -2289,7 +2289,7 @@ fn authoring_control(app: &OpenCADStudio, id: &'static str) -> iced::Point {
 #[test]
 fn block_edit_entry_dialog_answers_an_empty_name_when_ok_is_clicked() {
     use crate::app::ModalKind;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].scene.deselect_all();
@@ -2325,7 +2325,7 @@ fn block_edit_entry_dialog_answers_an_empty_name_when_ok_is_clicked() {
     assert!(app.tabs[tab].active_block_edit.is_none());
 }
 
-fn authoring_click(app: &mut OpenCADStudio, point: iced::Point) {
+fn authoring_click(app: &mut Tascad, point: iced::Point) {
     drive_view(
         app,
         point,
@@ -2467,7 +2467,7 @@ fn authoring_palettes_selected_page_survives_test_block_and_close_and_ignores_hi
 }
 
 /// Optional rendered evidence when reviewing palette layout changes.
-fn authoring_capture(app: &OpenCADStudio, name: &str) {
+fn authoring_capture(app: &Tascad, name: &str) {
     if std::env::var_os("OCS_AUTHORING_PALETTE_CAPTURES").is_none() {
         return;
     }
@@ -2712,7 +2712,7 @@ fn layer_tree_node_menu_items_act() {
     let mut renderer = headless_renderer();
     let mut cache = Cache::default();
     let mut step =
-        |app: &mut OpenCADStudio, at: iced::Point, events: &[iced::Event], find: Option<&str>| {
+        |app: &mut Tascad, at: iced::Point, events: &[iced::Event], find: Option<&str>| {
             let cursor = mouse::Cursor::Available(at);
             let mut found = None;
             for event in events {
@@ -3012,7 +3012,7 @@ fn the_docks_run_up_to_the_ribbon_beside_the_drawing_tabs() {
         // the docks are a tab bar taller than the drawing.
         assert!(!app.file_tabs_above_docks);
         // The viewport's height is measured whenever the view lays out.
-        let vp_h = |app: &OpenCADStudio| {
+        let vp_h = |app: &Tascad| {
             app.tabs[app.active_tab]
                 .scene
                 .selection
@@ -3111,7 +3111,7 @@ fn a_group_grip_lights_only_after_its_latest_hover_rests() {
 }
 
 /// Click on a strip icon: press and release without moving.
-fn click_icon(app: &mut OpenCADStudio, id: crate::ui::dock::PanelId) {
+fn click_icon(app: &mut Tascad, id: crate::ui::dock::PanelId) {
     let _ = app.on_dock(crate::ui::dock::DockMsg::IconPress(id));
     let _ = app.on_dock(crate::ui::dock::DockMsg::DragRelease);
 }
@@ -3246,7 +3246,7 @@ fn a_click_on_the_shown_icon_folds_the_edge_in_the_real_view() {
         let mut app = dock_app();
         let title = find_in_view(&app, "PROPERTIES");
         let at = iced::Point::new(crate::ui::dock::DOCK_STRIP_W / 2.0, title.y);
-        let click = |app: &mut OpenCADStudio| {
+        let click = |app: &mut Tascad| {
             let mut simulator = iced_test::Simulator::with_size(
                 iced::Settings::default(),
                 VIEW_SIZE,

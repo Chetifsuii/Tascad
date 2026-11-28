@@ -327,7 +327,7 @@ fn fresh_common(source: &EntityCommon) -> EntityCommon {
     common
 }
 
-impl super::OpenCADStudio {
+impl super::Tascad {
     pub(super) fn solid_edit(&mut self, request: SolidEditRequest) -> Task<Message> {
         let i = self.active_tab;
         let handle = request.handle;
@@ -786,7 +786,7 @@ fn polyline_distance(p: DVec3, points: &[DVec3]) -> f64 {
         .fold(f64::INFINITY, f64::min)
 }
 
-impl super::OpenCADStudio {
+impl super::Tascad {
     /// The curves where the surfaces and solids `handles` meet one another: each edge imprinting
     /// one on another adds, drawn in the first one's layer and colour.
     pub(super) fn extract_intersections(&mut self, i: usize, handles: &[Handle]) -> Result<String, String> {

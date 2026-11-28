@@ -71,7 +71,7 @@ fn read_and_convert(job: &PdfImportJob, naming: &pdf_import::LayerNaming) -> Pdf
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// PDFIMPORT: the page read and converted off the UI thread;
     /// [`Self::finish_pdf_import`] places the result when it arrives. A
     /// panic in the reader or the conversion becomes an error on the
@@ -358,7 +358,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// PDFATTACH's end: every page's definition (created or reused, with the
     /// definitions dictionary) and underlay in one undo step. When the
     /// pages can be placed by their geospatial data (`auto_place` and a
@@ -657,8 +657,8 @@ mod geo_attach_tests {
     use glam::DVec3;
     use std::sync::Arc;
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.tabs[app.active_tab].dirty = false;
         app
@@ -694,7 +694,7 @@ mod geo_attach_tests {
         bytes
     }
 
-    fn set_crs(app: &mut OpenCADStudio) {
+    fn set_crs(app: &mut Tascad) {
         crate::io::crs::set_document_crs(
             &mut app.tabs[app.active_tab].scene.document,
             &crate::io::crs::CrsDefinition::from_epsg(5514).unwrap(),
@@ -717,7 +717,7 @@ mod geo_attach_tests {
         )
     }
 
-    fn attached(app: &OpenCADStudio) -> Vec<(String, Underlay)> {
+    fn attached(app: &Tascad) -> Vec<(String, Underlay)> {
         let document = &app.tabs[app.active_tab].scene.document;
         document
             .entities()
@@ -935,7 +935,7 @@ mod geo_attach_tests {
         crate::scene::model::pdf_raster::register_source(path, Arc::new(two_page_pdf()));
         let read = app.open_pdf_attach_dialog(path);
         app.drive_headless_task(read).expect("the read task");
-        let available = |app: &OpenCADStudio| app.pdf_attach.as_ref().unwrap().geopdf_available;
+        let available = |app: &Tascad| app.pdf_attach.as_ref().unwrap().geopdf_available;
         assert!(!available(&app), "no coordinate system");
         let answer = |path: &str, page: &str| {
             crate::app::Message::PdfDialog(PdfDialogMsg::AttachGeoChecked(
@@ -984,7 +984,7 @@ mod geo_attach_tests {
     }
 
     /// The underlays in drawing `i`.
-    fn underlays_in(app: &OpenCADStudio, i: usize) -> usize {
+    fn underlays_in(app: &Tascad, i: usize) -> usize {
         app.tabs[i]
             .scene
             .document
@@ -1152,7 +1152,7 @@ mod geo_attach_tests {
 
     /// The Attach window open on a GeoPDF file with the automatic choice
     /// on and the placement on screen.
-    fn geopdf_window(app: &mut OpenCADStudio, path: &str) {
+    fn geopdf_window(app: &mut Tascad, path: &str) {
         set_crs(app);
         crate::scene::model::pdf_raster::register_source(path, Arc::new(two_page_pdf()));
         let read = app.open_pdf_attach_dialog(path);
@@ -1378,15 +1378,15 @@ mod pdfimport_tests {
         path
     }
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
     /// The fixture's page 1 attached at the origin, full size: the
     /// underlay's handle.
-    fn attached(app: &mut OpenCADStudio) -> document::Handle {
+    fn attached(app: &mut Tascad) -> document::Handle {
         let i = app.active_tab;
         let path = inkscape();
         let pages = crate::modules::insert::pdf_attach::underlays_for_pages(
@@ -1408,7 +1408,7 @@ mod pdfimport_tests {
         underlays(app)[0].0
     }
 
-    fn underlays(app: &OpenCADStudio) -> Vec<(document::Handle, Underlay)> {
+    fn underlays(app: &Tascad) -> Vec<(document::Handle, Underlay)> {
         app.tabs[app.active_tab]
             .scene
             .document
@@ -1422,7 +1422,7 @@ mod pdfimport_tests {
 
     /// The texts of the drawing, and its other objects by kind (underlays
     /// left out).
-    fn content(app: &OpenCADStudio) -> (Vec<String>, Vec<String>) {
+    fn content(app: &Tascad) -> (Vec<String>, Vec<String>) {
         let mut texts = Vec::new();
         let mut others = Vec::new();
         for e in app.tabs[app.active_tab].scene.document.entities() {
@@ -1441,7 +1441,7 @@ mod pdfimport_tests {
         (texts, others)
     }
 
-    fn import(app: &mut OpenCADStudio, source: PdfImportSource) -> usize {
+    fn import(app: &mut Tascad, source: PdfImportSource) -> usize {
         let i = app.active_tab;
         let before = app.tabs[i].history.undo_stack.len();
         let task = app.run_pdf_import(i, source);
@@ -1457,13 +1457,13 @@ mod pdfimport_tests {
         })
     }
 
-    fn history(app: &OpenCADStudio) -> String {
+    fn history(app: &Tascad) -> String {
         app.command_line.history_plain_text()
     }
 
     /// The layers whose names follow the import's `PDF<n>_` prefix (the
     /// number counts the session's imports), without it.
-    fn import_layers(app: &OpenCADStudio) -> Vec<String> {
+    fn import_layers(app: &Tascad) -> Vec<String> {
         let mut names: Vec<String> = app.tabs[app.active_tab]
             .scene
             .document
@@ -1672,13 +1672,13 @@ mod pdfimport_tests {
     }
 
     /// -PDFIMPORT at its file name prompt, the File option taken.
-    fn at_file_name(app: &mut OpenCADStudio) {
+    fn at_file_name(app: &mut Tascad) {
         let _ = app.update(Message::Command("-PDFIMPORT".to_string()));
         let task = app.feed_command(StepInput::Text("F".to_string()));
         app.drive_headless_task(task).expect("the command's task");
     }
 
-    fn prompt(app: &OpenCADStudio) -> String {
+    fn prompt(app: &Tascad) -> String {
         app.tabs[app.active_tab]
             .active_cmd
             .as_ref()

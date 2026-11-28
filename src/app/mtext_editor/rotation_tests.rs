@@ -1,8 +1,8 @@
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 
-fn app(normal: Vector3) -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app(normal: Vector3) -> (Tascad, Handle) {
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -20,7 +20,7 @@ fn app(normal: Vector3) -> (OpenCADStudio, Handle) {
     (app, h)
 }
 
-fn mt_of(app: &OpenCADStudio, h: Handle) -> &MText {
+fn mt_of(app: &Tascad, h: Handle) -> &MText {
     let EntityType::MText(mt) = app.tabs[1].scene.document.get_entity(h).unwrap() else {
         panic!()
     };

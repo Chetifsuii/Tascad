@@ -16,13 +16,13 @@ use document::{EntityType, Handle};
 use glam::{DVec3, EulerRot, Mat4, Quat};
 use iced::{Point as ScreenPoint, Rectangle};
 
-use OpenCADStudio::modules::draw::modify::entity_index::ModifyEntityIndex;
-use OpenCADStudio::modules::draw::modify::trim::TrimAabbIndex;
-use OpenCADStudio::scene::model::wire_model::{SnapHint, WireGeom, WireModel};
-use OpenCADStudio::scene::pick::interaction_index::InteractionIndex;
-use OpenCADStudio::scene::pick::quadtree::QuadTree;
-use OpenCADStudio::scene::view::camera::{Camera, Projection};
-use OpenCADStudio::scene::Scene;
+use Tascad::modules::draw::modify::entity_index::ModifyEntityIndex;
+use Tascad::modules::draw::modify::trim::TrimAabbIndex;
+use Tascad::scene::model::wire_model::{SnapHint, WireGeom, WireModel};
+use Tascad::scene::pick::interaction_index::InteractionIndex;
+use Tascad::scene::pick::quadtree::QuadTree;
+use Tascad::scene::view::camera::{Camera, Projection};
+use Tascad::scene::Scene;
 
 #[path = "support/harness.rs"]
 mod harness;
@@ -256,7 +256,7 @@ fn build_3d_solid_scene_fixture() -> (Scene, Mat4, DVec3, Rectangle, Vec<ScreenP
 
 fn main() {
     let mut runner = BenchmarkRunner::new(
-        "OpenCADStudio 2D/3D Spatial Indexing & Hit-Testing Benchmark",
+        "Tascad 2D/3D Spatial Indexing & Hit-Testing Benchmark",
         "spatial_index_metrics.json",
     );
 

@@ -7,7 +7,7 @@ use crate::scene::{
 use glam::DVec3;
 
 struct NestedFixture {
-    app: OpenCADStudio,
+    app: Tascad,
     parent: Handle,
     nested: Handle,
     sibling: Handle,
@@ -107,12 +107,12 @@ fn nested_dynamic_properties_follow_editor_and_drawing_history() {
         parameter,
     } = nested_fixture();
     let i = app.active_tab;
-    let length = |app: &OpenCADStudio, reference| {
+    let length = |app: &Tascad, reference| {
         let frame =
             actions::instance::frame(&app.tabs[i].scene.document, reference, &parameter).unwrap();
         frame.base.distance(frame.end)
     };
-    let evaluated_child = |app: &OpenCADStudio| {
+    let evaluated_child = |app: &Tascad| {
         let doc = &app.tabs[i].scene.document;
         let EntityType::Insert(reference) = doc.get_entity(parent).unwrap() else {
             panic!()
@@ -121,12 +121,12 @@ fn nested_dynamic_properties_follow_editor_and_drawing_history() {
             .find_map(|e| matches!(e, EntityType::Insert(_)).then(|| e.common().handle))
             .unwrap()
     };
-    let select_nested = |app: &mut OpenCADStudio| {
+    let select_nested = |app: &mut Tascad| {
         app.tabs[i].scene.select_entity(nested, true);
         app.tabs[i].selected_handle = Some(nested);
         app.refresh_properties();
     };
-    let key = |app: &OpenCADStudio, visible: bool| {
+    let key = |app: &Tascad, visible: bool| {
         app.tabs[i]
             .properties
             .sections
@@ -148,7 +148,7 @@ fn nested_dynamic_properties_follow_editor_and_drawing_history() {
             })
             .unwrap()
     };
-    let submit = |app: &mut OpenCADStudio, key, value: &str| {
+    let submit = |app: &mut Tascad, key, value: &str| {
         let _ = app.update(Message::PropBlockInput {
             key,
             value: value.into(),
@@ -180,7 +180,7 @@ fn nested_dynamic_properties_follow_editor_and_drawing_history() {
     let evaluated = evaluated_child(&app);
     assert_eq!(length(&app, evaluated), 15.);
     assert!(matches!(
-        OpenCADStudio::visibility_property(&app.tabs[i].scene.document, evaluated).unwrap().value,
+        Tascad::visibility_property(&app.tabs[i].scene.document, evaluated).unwrap().value,
         PropValue::ChoiceWithTooltip { selected, .. } if selected == "Hidden"
     ));
     app.undo_steps(1);
@@ -202,7 +202,7 @@ fn nested_dynamic_properties_follow_editor_and_drawing_history() {
             let frame = actions::instance::frame(&saved, reference, &parameter).unwrap();
             assert_eq!(frame.base.distance(frame.end), 15.);
             assert!(matches!(
-                OpenCADStudio::visibility_property(&saved, reference).unwrap().value,
+                Tascad::visibility_property(&saved, reference).unwrap().value,
                 PropValue::ChoiceWithTooltip { selected, .. } if selected == "Hidden"
             ));
         }
@@ -230,7 +230,7 @@ fn nested_dynamic_properties_follow_editor_and_drawing_history() {
         app.command_line.last_error
     );
     app.close_block_edit(i, false);
-    let copied_nested = |app: &OpenCADStudio| {
+    let copied_nested = |app: &Tascad| {
         app.tabs[i]
             .scene
             .document
@@ -277,12 +277,12 @@ fn batch_nested_properties_respect_ownership_and_save_in_one_undo_step() {
     .unwrap()
     .unwrap();
     let drawing_depth = main_depth(&app);
-    let select = |app: &mut OpenCADStudio, second| {
+    let select = |app: &mut Tascad, second| {
         app.tabs[i].scene.select_entity(nested, true);
         app.tabs[i].scene.select_entity(second, false);
         app.refresh_properties();
     };
-    let key = |app: &OpenCADStudio, visibility: bool| {
+    let key = |app: &Tascad, visibility: bool| {
         app.tabs[i]
             .properties
             .sections
@@ -303,23 +303,23 @@ fn batch_nested_properties_respect_ownership_and_save_in_one_undo_step() {
                 _ => None,
             })
     };
-    let submit = |app: &mut OpenCADStudio, key, value: &str| {
+    let submit = |app: &mut Tascad, key, value: &str| {
         let _ = app.update(Message::PropBlockInput {
             key,
             value: value.into(),
         });
         let _ = app.update(Message::PropBlockCommit(key));
     };
-    let lengths = |app: &OpenCADStudio| {
+    let lengths = |app: &Tascad| {
         [nested, sibling, independent].map(|handle| {
             let frame =
                 actions::instance::frame(&app.tabs[i].scene.document, handle, &parameter).unwrap();
             frame.base.distance(frame.end)
         })
     };
-    let hidden = |app: &OpenCADStudio, handle| {
+    let hidden = |app: &Tascad, handle| {
         matches!(
-            OpenCADStudio::visibility_property(&app.tabs[i].scene.document, handle).unwrap().value,
+            Tascad::visibility_property(&app.tabs[i].scene.document, handle).unwrap().value,
             PropValue::ChoiceWithTooltip { selected, .. } if selected == "Hidden"
         )
     };

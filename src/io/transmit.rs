@@ -319,7 +319,7 @@ impl TransmittalPackage {
 
     pub fn finish(mut self) -> Self {
         let mut report = format!(
-            "OpenCADStudio transmittal report\n\
+            "Tascad transmittal report\n\
              ================================\n\
              Drawing: {}\n\n",
             self.drawing_name
@@ -1771,7 +1771,7 @@ mod tests {
         ] {
             assert_eq!(entries.get(name), Some(&expected), "entry {name}");
         }
-        assert!(!entries.contains_key("opencadstudio.lin"));
+        assert!(!entries.contains_key("tascad.lin"));
         assert_eq!(
             entries.get("xref/inner.dxf"),
             Some(&std::fs::read(dir.join("inner.dxf")).unwrap().as_slice())

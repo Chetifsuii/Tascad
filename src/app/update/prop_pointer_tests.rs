@@ -1,10 +1,10 @@
 
     use super::Message;
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::ui::dock::PanelId;
 
-    fn drawing_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn drawing_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }

@@ -5,17 +5,17 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>Open CAD Studio</string>
+    <string>Tascad</string>
     <key>CFBundleExecutable</key>
-    <string>OpenCADStudio</string>
+    <string>Tascad</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>io.github.HakanSeven12.OpenCadStudio</string>
+    <string>io.github.TASCAD_GITHUB_USER.Tascad</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Open CAD Studio</string>
+    <string>Tascad</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

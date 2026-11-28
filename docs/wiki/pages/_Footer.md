@@ -1,1 +1,1 @@
-Open CAD Studio is free software under the GPL-3.0 licence · [Source code](https://github.com/HakanSeven12/OpenCADStudio) · [Download](https://www.opencadstudio.com/download/) · [Web app](https://www.opencadstudio.com) · [Discussions](https://github.com/HakanSeven12/OpenCADStudio/discussions)
+Tascad is free software under the GPL-3.0 licence · [Source code](https://github.com/TASCAD_GITHUB_USER/Tascad) · [Download](https://www.tascad.com/download/) · [Web app](https://www.tascad.com) · [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions)

@@ -1,7 +1,7 @@
 //! ATTDEF (dialog), -ATTDEF (command line), AFLAGS, and the Edit Attribute
 //! Definition dialog opened by double-click / TEXTEDIT / DDEDIT.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::command::CadCommand;
 use crate::modules::draw::draw::attdef::{
     self as attdef, AttdefCommand, AttdefPickCommand, AttdefPlaceCommand, AttdefSpec, Justify,
@@ -11,7 +11,7 @@ use crate::ui::window::attdef_dialog::{
 };
 use iced::Task;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_attdef(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         if matches!(cmd, "ATTDEF" | "-ATTDEF") {
             // Placement measures the tag with its style's font.
@@ -411,7 +411,7 @@ mod tests {
 
     #[test]
     fn the_attribute_definition_dialog_seeds_its_numbers_at_drawing_precision() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.open_attdef_dialog(0);
         let state = app.attdef_dialog.as_ref().expect("the dialog is open");
         assert_eq!(state.height, "2.5000");

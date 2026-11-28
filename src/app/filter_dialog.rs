@@ -4,7 +4,7 @@
 //! the same engine as Quick Select, whose "Advanced…" opens it with the
 //! Quick Select conditions as groups.
 
-use super::{Message, OpenCADStudio, QSelectPropertyChoice, QSelectResult, QSelectScope};
+use super::{Message, Tascad, QSelectPropertyChoice, QSelectResult, QSelectScope};
 pub use crate::filter::dialog_state::{FilterBucket, FilterDialogState, FilterRow, FilterSeed};
 use crate::filter::{Condition, Filter, Group, Item, Match, Op};
 use document::Handle;
@@ -425,7 +425,7 @@ impl crate::command::CadCommand for FilterSampleCommand {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn on_filter_message(&mut self, msg: FilterMsg) -> Task<Message> {
         match msg {
             FilterMsg::PickObject => return self.filter_pick_object(),
@@ -1605,8 +1605,8 @@ mod tests {
     use document::entities::{Circle, Line};
     use document::types::Vector3;
 
-    fn app_with_objects() -> (OpenCADStudio, Vec<Handle>) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_objects() -> (Tascad, Vec<Handle>) {
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         for name in ["FAL-KULSO", "AJTO"] {
@@ -1632,7 +1632,7 @@ mod tests {
         (app, handles)
     }
 
-    fn filter(app: &mut OpenCADStudio, msg: FilterMsg) {
+    fn filter(app: &mut Tascad, msg: FilterMsg) {
         let _ = app.update(Message::FilterDialog(msg));
     }
 
@@ -1685,7 +1685,7 @@ mod tests {
         let (mut app, handles) = app_with_objects();
         let i = app.active_tab;
         filter(&mut app, FilterMsg::Open(None));
-        let pick = |app: &mut OpenCADStudio, handle| {
+        let pick = |app: &mut Tascad, handle| {
             filter(app, FilterMsg::PickObject);
             assert!(app.filter_dialog.is_none(), "the dialog steps aside");
             let result = app.tabs[i]
@@ -1849,7 +1849,7 @@ mod tests {
     fn window_scope_in_quick_select_and_filter() {
         let (mut app, handles) = app_with_objects();
         let i = app.active_tab;
-        let pick = |app: &mut OpenCADStudio, picked: &[Handle]| {
+        let pick = |app: &mut Tascad, picked: &[Handle]| {
             for h in picked {
                 app.tabs[i].scene.select_entity(*h, false);
             }
@@ -2951,7 +2951,7 @@ mod view {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The FILTER dialog in the shared movable modal frame.
     pub(super) fn filter_overlay<'a>(
         &self,

@@ -18,7 +18,7 @@
 //! stored uppercased. Native builds use `ocad.pgp`; web builds store the same
 //! PGP text in `localStorage`.
 
-use super::OpenCADStudio;
+use super::Tascad;
 use rustc_hash::FxHashMap;
 #[cfg(not(target_arch = "wasm32"))]
 use std::path::PathBuf;
@@ -68,7 +68,7 @@ fn read_alias_version_web() -> u32 {
 }
 
 #[cfg(target_arch = "wasm32")]
-const WEB_ALIAS_KEY: &str = "opencadstudio.aliases";
+const WEB_ALIAS_KEY: &str = "tascad.aliases";
 
 /// Version of the shipped default alias table. Bump this whenever the embedded
 /// defaults add aliases or change a default target, so existing profiles can be
@@ -84,7 +84,7 @@ const WEB_ALIAS_KEY: &str = "opencadstudio.aliases";
 const DEFAULT_ALIASES_VERSION: u32 = 19;
 
 #[cfg(target_arch = "wasm32")]
-const WEB_ALIAS_VERSION_KEY: &str = "opencadstudio.aliases.version";
+const WEB_ALIAS_VERSION_KEY: &str = "tascad.aliases.version";
 
 /// The aliases introduced by a given version of the default table (1-indexed).
 /// A profile that last saw version `V` receives each alias in versions `V+1..`
@@ -184,7 +184,7 @@ pub(super) fn to_pgp(map: &FxHashMap<String, String>) -> String {
     let mut rows: Vec<(&String, &String)> = map.iter().collect();
     rows.sort_by(|a, b| a.0.cmp(b.0));
     let mut out = String::from(
-        "; OpenCADStudio command aliases.\n\
+        "; Tascad command aliases.\n\
          ; Format:  ALIAS,*COMMAND   (lines starting with ';' are comments)\n\
          ; Edit here or via the ALIASEDIT command. One alias per line.\n\n",
     );
@@ -318,7 +318,7 @@ fn alias_rows_as_pgp(rows: &[Vec<String>]) -> String {
     text
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Merge into the working buffer only. Apply persists; closing can discard.
     pub(super) fn import_alias_pgp(&mut self, bytes: &[u8]) {
         // A workbook is the two columns Export writes (#3444): read its rows
@@ -507,7 +507,7 @@ mod tests {
 
     #[test]
     fn import_merges_supported_aliases_without_activating_them() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let original = app.command_aliases.clone();
         app.alias_editor_rows = vec![("KEEP".into(), "LINE".into()), ("E".into(), "ERASE".into())];
         app.import_alias_pgp(

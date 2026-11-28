@@ -28,7 +28,7 @@ use iced::Task;
 #[cfg(not(target_arch = "wasm32"))]
 use ocs_plugin_api::process::PluginProcess;
 
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 
 /// How often a running command is looked at without a wake: its deadline
 /// is checked then.
@@ -67,7 +67,7 @@ fn verb(line: &str) -> &str {
         .trim_start_matches(['_', '.'])
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Start `line` on its plugin without waiting, if it can run that way
     /// (see the module). `frame_drawn`: the command got its frame. `Some`:
     /// it started; the task delivers the plugin's wakes.
@@ -322,15 +322,15 @@ impl PluginRun {
 mod tests {
     use super::*;
 
-    fn app_running(line: &str) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_running(line: &str) -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let tab_id = app.tabs[app.active_tab].id;
         app.plugin_run = Some(PluginRun::for_test(line, tab_id));
         app
     }
 
-    fn last_error(app: &OpenCADStudio) -> String {
+    fn last_error(app: &Tascad) -> String {
         app.command_line
             .history
             .iter()
@@ -409,7 +409,7 @@ mod tests {
 
     #[test]
     fn no_run_without_a_frame_a_window_or_a_plugin() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         assert!(

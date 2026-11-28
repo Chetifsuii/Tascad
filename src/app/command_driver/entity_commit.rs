@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn handle_commit_entity(
         &mut self,
         entity: document::EntityType,
@@ -1570,7 +1570,7 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod hatch_transparency_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::command::StepInput;
     use document::types::{Transparency, Vector2};
     use glam::DVec3;
@@ -1581,7 +1581,7 @@ mod hatch_transparency_tests {
     /// transparent (invisible).
     #[test]
     fn a_new_hatch_takes_the_panel_transparency_percent() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut square = document::entities::LwPolyline::from_points(vec![

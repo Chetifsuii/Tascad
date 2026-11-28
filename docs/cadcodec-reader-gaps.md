@@ -1,12 +1,12 @@
 # opencadcodec DXF reader/writer gaps found by the OCS Python host audit
 
-Reports on `HakanSeven12/opencadcodec` (the `opencadcodec` crate). Every finding was made against
+Reports on `TASCAD_GITHUB_USER/opencadcodec` (the `opencadcodec` crate). Every finding was made against
 **opencadcodec revision `5b682ed`** by saving a document with `DxfWriter` or `DwgWriter`,
 reloading it, and comparing entity fields.
 
 **Status (23 September 2026):** the fixes landed in opencadcodec as
-[#48](https://github.com/HakanSeven12/opencadcodec/pull/48) (issues 1-6) and
-[#51](https://github.com/HakanSeven12/opencadcodec/pull/51) (the first three style findings), and
+[#48](https://github.com/TASCAD_GITHUB_USER/opencadcodec/pull/48) (issues 1-6) and
+[#51](https://github.com/TASCAD_GITHUB_USER/opencadcodec/pull/51) (the first three style findings), and
 the block description with commit `dd1d7bf` (opencadcodec issue #49). OCS pins `1c3be0c`, which
 includes it; the canaries below were flipped against `dd1d7bf`. What is still open:
 
@@ -24,9 +24,9 @@ OCS repository:
 ```sh
 STAGE="$PWD/work/bundled-plugins/opencad.python"
 bash plugins/opencad-python/tools/stage-bundled.sh "$STAGE" --debug
-cargo build --bin OpenCADStudio
+cargo build --bin Tascad
 OCS_TEST_PYTHON_PLUGIN="$STAGE/libopencad_python.dylib" \
-OCS_PLUGIN_RUNNER_EXE="$PWD/target/debug/OpenCADStudio" \
+OCS_PLUGIN_RUNNER_EXE="$PWD/target/debug/Tascad" \
 cargo test --lib app::plugin_host::tests::<test name> -- --test-threads=1
 ```
 
@@ -210,7 +210,7 @@ These are format constraints or OCS-side issues, not reader bugs:
 ### Text and dimension style findings (2026-09-21)
 
 Found by `audit_python_text_and_dim_styles_over_real_ipc`; each is pinned by a canary. The first
-three are fixed in [HakanSeven12/opencadcodec#51](https://github.com/HakanSeven12/opencadcodec/pull/51)
+three are fixed in [TASCAD_GITHUB_USER/opencadcodec#51](https://github.com/TASCAD_GITHUB_USER/opencadcodec/pull/51)
 (independent of #48); the last two are not filed, because fixing them needs the XDATA layout
 AutoCAD expects and that cannot be checked here.
 

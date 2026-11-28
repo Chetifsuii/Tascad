@@ -4,10 +4,10 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::ui::window::surface_list::{SurfaceList, SurfaceListMsg};
 
-impl OpenCADStudio {
+impl Tascad {
     /// After a command result: a command at its surface list prompt opens
     /// the window, with the surface it shows picked.
     pub(in crate::app) fn open_surface_list_if_asked(&mut self) {

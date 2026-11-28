@@ -7,7 +7,7 @@ use document::types::Handle;
 use document::EntityType;
 use iced::Task;
 
-use super::super::{Message, OpenCADStudio};
+use super::super::{Message, Tascad};
 
 /// Cell of a tag the block does not carry; ATTIN leaves it alone.
 const MISSING: &str = "<>";
@@ -113,7 +113,7 @@ fn decode(bytes: &[u8]) -> String {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_attout(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         match cmd.trim().to_ascii_uppercase().as_str() {
             "ATTOUT" => Some(self.attout(i)),

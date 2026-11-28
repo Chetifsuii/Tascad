@@ -1,8 +1,8 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 
 #[test]
 fn the_magnet_checkbox_is_saved_and_restored() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     assert!(app.autosnap_magnet, "the magnet is on by default");
 
     let _ = app.update_root(Message::AutoSnapMagnetChanged(false));
@@ -14,7 +14,7 @@ fn the_magnet_checkbox_is_saved_and_restored() {
         .settings;
     assert!(!saved.autosnap_magnet);
 
-    let mut next = OpenCADStudio::new_for_test();
+    let mut next = Tascad::new_for_test();
     next.apply_settings(&saved);
     assert!(!next.autosnap_magnet, "the next session keeps it off");
 

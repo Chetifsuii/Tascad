@@ -1,17 +1,17 @@
 //! NAMEDSEL: the typed form, its undo steps, and the sets in a saved file.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> Tascad {
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
+fn add_lines(app: &mut Tascad, count: usize) -> Vec<Handle> {
     let i = app.active_tab;
     (0..count)
         .map(|row| {
@@ -34,11 +34,11 @@ fn hex(handles: &[Handle]) -> String {
         .join(" ")
 }
 
-fn set(app: &OpenCADStudio, name: &str) -> Option<(String, Vec<Handle>)> {
+fn set(app: &Tascad, name: &str) -> Option<(String, Vec<Handle>)> {
     app.tabs[app.active_tab].scene.named_selection(name)
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<Handle> {
+fn selected(app: &Tascad) -> Vec<Handle> {
     let mut handles: Vec<Handle> = app.tabs[app.active_tab]
         .scene
         .selected_entities()
@@ -49,7 +49,7 @@ fn selected(app: &OpenCADStudio) -> Vec<Handle> {
     handles
 }
 
-fn out(app: &OpenCADStudio) -> String {
+fn out(app: &Tascad) -> String {
     app.command_line.history_plain_text()
 }
 
@@ -292,7 +292,7 @@ fn save_and_open(extension: &str) {
     let saved = app.automation_op(&serde_json::json!({"op":"save","path":path}).to_string());
     assert_eq!(saved["ok"], true, "the save reported success: {saved}");
     // A new app: its only copy of the drawing is the one read from the file.
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = Tascad::new_for_test();
     let opened = reopened.automation_op(&serde_json::json!({"op":"open","path":path}).to_string());
     assert_eq!(opened["ok"], true, "the open reported success: {opened}");
     assert_eq!(set(&reopened, "FRAME"), Some(("FRAME".to_string(), lines)));
@@ -330,7 +330,7 @@ fn namedsel_saves_the_pickfirst_selection() {
     );
 }
 
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut Tascad, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandSubmit);
 }
@@ -403,14 +403,14 @@ fn namedsel_recall_at_the_command_prompt_shows_grips() {
     );
 }
 
-fn line_start_x(app: &OpenCADStudio, handle: Handle) -> f64 {
+fn line_start_x(app: &Tascad, handle: Handle) -> f64 {
     match app.tabs[app.active_tab].scene.document.get_entity(handle) {
         Some(EntityType::Line(line)) => line.start.x,
         _ => panic!("a line"),
     }
 }
 
-fn start_move_with_frame(app: &mut OpenCADStudio, lines: &[Handle]) {
+fn start_move_with_frame(app: &mut Tascad, lines: &[Handle]) {
     let _ = app.dispatch_command(&format!("NAMEDSEL SAVE FRAME {}", hex(&lines[..2])));
     app.tabs[app.active_tab].scene.deselect_all();
     let _ = app.run_command_line("MOVE");

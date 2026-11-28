@@ -1,6 +1,6 @@
-# OpenCADStudio command reference
+# Tascad command reference
 
-Generated from the command registry of OpenCADStudio `main` (commit f664c42, 2026-11-02).
+Generated from the command registry of Tascad `main` (commit f664c42, 2026-11-02).
 
 | | Count |
 |---|---|

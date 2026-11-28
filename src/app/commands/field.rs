@@ -1,7 +1,7 @@
 //! FIELD and the Field dialog behind the ƒ buttons of the attribute
 //! definition dialogs.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::command::CadCommand;
 use crate::modules::annotate::field_cmd::{
     FieldObjectPickCommand, FieldPlaceCommand, FieldTablePickCommand,
@@ -12,7 +12,7 @@ use crate::ui::window::field_dialog::{
 };
 use iced::Task;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_field(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         match cmd {
             "FIELD" => {
@@ -795,12 +795,12 @@ fn text_case(value: &str, case: usize) -> String {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::ui::window::field_dialog::{FieldDialogMsg, FieldDialogState, FieldTarget};
     use document::entities::{EntityType, LwPolyline, MText};
 
-    fn app_with_custom_properties() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_custom_properties() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.document.summary_info.custom_properties = vec![
@@ -871,7 +871,7 @@ mod tests {
 
     #[test]
     fn a_field_text_opens_its_field_and_ok_changes_it_in_place() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut square = LwPolyline::new();
@@ -916,7 +916,7 @@ mod tests {
     fn ok_on_an_unchanged_level_mark_keeps_its_format() {
         use document::entities::Line;
         use document::types::Vector3;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let document = &mut app.tabs[i].scene.document;
@@ -954,8 +954,8 @@ mod tests {
     fn editing(
         code: &str,
         object: EntityType,
-    ) -> (OpenCADStudio, document::Handle, document::Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    ) -> (Tascad, document::Handle, document::Handle) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let document = &mut app.tabs[i].scene.document;
@@ -974,7 +974,7 @@ mod tests {
         (app, text, object)
     }
 
-    fn written(app: &OpenCADStudio, text: document::Handle) -> (String, String) {
+    fn written(app: &Tascad, text: document::Handle) -> (String, String) {
         let document = &app.tabs[app.active_tab].scene.document;
         let (code, _) = crate::entities::field::whole_text_field(document, text).unwrap();
         let Some(EntityType::MText(shown)) = document.get_entity(text) else {
@@ -1075,8 +1075,8 @@ mod tests {
     }
 
     /// A new text's Field dialog on the Formula field, with `formula` typed.
-    fn formula_dialog(formula: &str) -> (OpenCADStudio, usize) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn formula_dialog(formula: &str) -> (Tascad, usize) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.open_field_dialog(FieldTarget::NewText);
@@ -1113,7 +1113,7 @@ mod tests {
     /// (as HATCHEDIT does): a click inside a hatch picks it.
     #[test]
     fn select_object_picks_a_hatch_by_a_click_inside_it() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.open_field_dialog(FieldTarget::NewText);
@@ -1146,7 +1146,7 @@ mod tests {
 
     #[test]
     fn a_formula_of_fields_reopens_with_its_operands_in_place() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let document = &mut app.tabs[i].scene.document;

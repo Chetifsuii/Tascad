@@ -3,7 +3,7 @@
 //! sent along with a report without the drawing it was about (#2606). The
 //! mode and the folder are profile settings.
 
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -109,7 +109,7 @@ pub(crate) fn write_line(text: &str) {
                 .duration_since(std::time::UNIX_EPOCH)
                 .map(|d| d.as_secs())
                 .unwrap_or(0);
-            let path = folder.join(format!("opencadstudio-{stamp}-{}.log", std::process::id()));
+            let path = folder.join(format!("tascad-{stamp}-{}.log", std::process::id()));
             let Ok(mut opened) = std::fs::OpenOptions::new()
                 .create(true)
                 .append(true)
@@ -119,7 +119,7 @@ pub(crate) fn write_line(text: &str) {
             };
             let _ = writeln!(
                 opened,
-                "Open CAD Studio {} ({} {}), started at Unix time {stamp}",
+                "Tascad {} ({} {}), started at Unix time {stamp}",
                 env!("CARGO_PKG_VERSION"),
                 std::env::consts::OS,
                 std::env::consts::ARCH,
@@ -132,7 +132,7 @@ pub(crate) fn write_line(text: &str) {
     });
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// LOGFILEON / LOGFILEOFF / LOGFILEMODE [0|1].
     pub(super) fn log_file_setvar(&mut self, name: &str, value: Option<&str>) {
         let on = match name {
@@ -238,7 +238,7 @@ impl OpenCADStudio {
 mod tests {
     #[test]
     fn the_command_line_reaches_the_log_file() {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let folder = std::env::temp_dir().join(format!("ocs-logfile-{}", std::process::id()));
         app.automation_op(

@@ -35,7 +35,7 @@ fn api16_number_panel() -> ocs_plugin_api::dialog::PanelDef {
 fn api16_panel_registration_is_idempotent_and_owner_authenticated() {
     use ocs_plugin_api::dialog::DialogValue;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let tab_id = app.tabs[0].id;
     let mut host = HostSession::new(&mut app, 0);
@@ -98,7 +98,7 @@ fn api16_panel_registration_is_idempotent_and_owner_authenticated() {
 fn api16_panel_snapshot_uses_the_real_session_tab_without_document_writes() {
     use ocs_plugin_api::dialog::DialogValue;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let first_tab_id = app.tabs[0].id;
     {
@@ -148,7 +148,7 @@ fn api16_panel_snapshot_uses_the_real_session_tab_without_document_writes() {
 fn api16_panel_snapshot_rejects_malformed_and_missing_panels_without_writes() {
     use ocs_plugin_api::dialog::DialogValue;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let document_before = app.tabs[0].scene.document.clone();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -193,7 +193,7 @@ fn api17_panel_reset_preserves_owner_and_aliases_remain_authenticated() {
     use crate::app::Message;
     use ocs_plugin_api::dialog::DialogValue;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut app, 0);
@@ -241,7 +241,7 @@ fn api17_panel_reset_preserves_owner_and_aliases_remain_authenticated() {
 fn api17_explicit_plugin_panel_reopens_in_clean_screen_without_document_writes() {
     use ocs_plugin_api::dialog::{DialogControl, PanelDef};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     app.clean_screen = true;
     let mut host = HostSession::new(&mut app, 0);
@@ -295,7 +295,7 @@ fn api17_explicit_plugin_panel_reopens_in_clean_screen_without_document_writes()
 
 #[test]
 fn plugin_panels_toggle_like_graphic_attributes_including_clean_screen() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     app.clean_screen = true;
     let graphic_id = crate::ui::dock::PanelId::GraphicAttributes;
@@ -335,7 +335,7 @@ fn plugin_panels_toggle_like_graphic_attributes_including_clean_screen() {
 fn api17_update_panel_for_plugin_allows_owned_modal_dialog() {
     use ocs_plugin_api::dialog::{DialogControl, DialogDef, DialogValue};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let dlg = DialogDef::new("Test Dialog").with_control(DialogControl::Text {
         id: "field1".into(),

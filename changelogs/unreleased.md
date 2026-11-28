@@ -1,4 +1,4 @@
-# OpenCADStudio - Unreleased (2026-11-22 to Present)
+# Tascad - Unreleased (2026-11-22 to Present)
 
 > **Summary:** Faster polygon fills, polyline area calculations, and concave XCLIP hatch clipping.
 

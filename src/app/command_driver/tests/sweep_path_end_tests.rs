@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod sweep_path_end_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::command::CmdResult;
     use document::entities::{LwPolyline, LwVertex};
     use document::types::Vector2;
@@ -9,7 +9,7 @@ mod sweep_path_end_tests {
     /// start lies farther from the world origin than its end used to fail.
     #[test]
     fn sweep_from_the_picked_end_of_a_bent_path() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut hexagon = LwPolyline::new();

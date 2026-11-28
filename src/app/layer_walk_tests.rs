@@ -3,21 +3,21 @@
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
     use crate::ui::dock::PanelId;
     use crate::ui::window::layer_walk::{LayerWalkMenuItem, LayerWalkMsg};
     use document::entities::Line;
     use document::EntityType;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
     /// The walk keys its set on layer handles, so a test layer needs a real
     /// one — exactly what the LAYER command does when it creates a table row.
-    fn add_layer(app: &mut OpenCADStudio, tab: usize, name: &str) {
+    fn add_layer(app: &mut Tascad, tab: usize, name: &str) {
         let mut layer = document::tables::Layer::new(name);
         layer.handle = app.tabs[tab].scene.document.allocate_handle();
         let _ = app.tabs[tab].scene.document.layers.add(layer);
@@ -25,7 +25,7 @@ mod tests {
 
     /// `WALLS` / `DOOR` with two / one objects, `GHOST` with none. The current
     /// layer stays on `0`, and no layer gets any protection from the walk.
-    fn three_layer_drawing() -> OpenCADStudio {
+    fn three_layer_drawing() -> Tascad {
         let mut app = fresh_app();
         let i = app.active_tab;
         for name in ["WALLS", "DOOR", "GHOST"] {
@@ -44,12 +44,12 @@ mod tests {
         app
     }
 
-    fn walk(app: &mut OpenCADStudio, msg: LayerWalkMsg) {
+    fn walk(app: &mut Tascad, msg: LayerWalkMsg) {
         let _ = app.update(Message::Laywalk(msg));
     }
 
     /// The layers the walk currently hides, by name.
-    fn hidden(app: &OpenCADStudio, names: &[&str]) -> Vec<String> {
+    fn hidden(app: &Tascad, names: &[&str]) -> Vec<String> {
         let tab = &app.tabs[app.active_tab];
         names
             .iter()
@@ -61,14 +61,14 @@ mod tests {
             .collect()
     }
 
-    fn session(app: &OpenCADStudio) -> &crate::ui::window::layer_walk::LayerWalkSession {
+    fn session(app: &Tascad) -> &crate::ui::window::layer_walk::LayerWalkSession {
         app.tabs[app.active_tab]
             .layer_walk
             .as_ref()
             .expect("a walk is open")
     }
 
-    fn rows(app: &OpenCADStudio) -> Vec<String> {
+    fn rows(app: &Tascad) -> Vec<String> {
         app.tabs[app.active_tab]
             .layer_walk_rows
             .iter()

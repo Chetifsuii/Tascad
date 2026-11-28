@@ -1,5 +1,5 @@
 //! Semantic control shared by the GUI, headless client and web adapter.
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use crate::command::{InputKind, StepInput};
 use iced::Task;
 use serde_json::{json, Value};
@@ -580,7 +580,7 @@ pub(super) fn ref_status_name(status: crate::io::xref_model::RefStatus) -> &'sta
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn control_busy(&self) -> bool {
         self.control.pending.is_some()
     }
@@ -2378,7 +2378,7 @@ pub(super) fn action_names() -> &'static [&'static str] {
     actions::NAMES
 }
 
-pub(super) fn controlled_open_pending(app: &OpenCADStudio) -> bool {
+pub(super) fn controlled_open_pending(app: &Tascad) -> bool {
     app.control
         .pending
         .as_ref()
@@ -2388,7 +2388,7 @@ pub(super) fn controlled_open_pending(app: &OpenCADStudio) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    pub(super) fn request(app: &mut OpenCADStudio, mut req: Value) -> Value {
+    pub(super) fn request(app: &mut Tascad, mut req: Value) -> Value {
         let state = app.control_state();
         req["protocol"] = json!(1);
         req["document_id"] = state["document_id"].clone();
@@ -2408,7 +2408,7 @@ mod tests {
     }
     #[test]
     fn plugin_panel_surface_ops_pass_the_control_envelope() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         // plugin_panels is a query: no request_id, no document_id.
         let read = request(&mut app, json!({"op":"plugin_panels"}));
@@ -2436,19 +2436,19 @@ mod tests {
 
     #[test]
     fn edits_reach_an_inactive_document_without_switching_tabs() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let target = app.tabs[app.active_tab].id;
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let visible = app.active_tab;
-        let revision = |app: &OpenCADStudio| {
+        let revision = |app: &Tascad| {
             app.tabs
                 .iter()
                 .find(|t| t.id == target)
                 .unwrap()
                 .edit_revision
         };
-        let send = |app: &mut OpenCADStudio, mut req: Value| {
+        let send = |app: &mut Tascad, mut req: Value| {
             req["protocol"] = json!(1);
             req["document_id"] = json!(target);
             req["revision"] = json!(revision(app));
@@ -2462,7 +2462,7 @@ mod tests {
         );
         assert_eq!(created["ok"], true, "{created}");
         assert_eq!(app.active_tab, visible, "the visible tab must not change");
-        let count = |app: &OpenCADStudio, id: u64| {
+        let count = |app: &Tascad, id: u64| {
             let tab = app.tabs.iter().find(|t| t.id == id).unwrap();
             tab.scene.document.entities().count()
         };
@@ -2479,7 +2479,7 @@ mod tests {
 
     #[test]
     fn qsave_completion_reports_clean_document_state() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         assert_eq!(
             request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}))["status"],
@@ -2515,7 +2515,7 @@ mod tests {
 
     #[test]
     fn qsave_save_failure_settles_instead_of_hanging() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         assert_eq!(
             request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}))["status"],
@@ -2558,7 +2558,7 @@ mod tests {
         // DWG R2000 cannot store drawing properties; a script that acknowledged
         // losses with allow_lossy must not be parked behind the confirmation.
         for allow_lossy in [false, true] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = Tascad::new_for_test();
             app.main_window = Some(iced::window::Id::unique());
             assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
             let i = app.active_tab;
@@ -2587,7 +2587,7 @@ mod tests {
     fn windowed_save_with_allow_lossy_still_asks_before_a_converter_loses_content() {
         // allow_lossy only waives the drawing-properties warning; a converter
         // target keeps its parked loss prompt.
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let i = app.active_tab;
@@ -2620,7 +2620,7 @@ mod tests {
 
     #[test]
     fn capture_parks_for_the_next_frame_then_finishes_with_its_result() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let path = std::env::temp_dir().join(format!("ocs-capture-frame-{}.png", session_id()));
@@ -2662,7 +2662,7 @@ mod tests {
 
     #[test]
     fn control_stepwise_drawing_undo_and_properties() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(
             request(&mut app, json!({"op":"new"}))["status"],
             "completed"
@@ -2748,7 +2748,7 @@ mod tests {
         use document::types::Vector3;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let i = app.active_tab;
         let scene = &mut app.tabs[i].scene;
@@ -2799,7 +2799,7 @@ mod tests {
         );
         assert_eq!(app.tabs[i].selected_handle, Some(reference));
 
-        let rows = |app: &mut OpenCADStudio| {
+        let rows = |app: &mut Tascad| {
             let read = request(app, json!({"op":"properties"}));
             assert_eq!(read["ok"], true, "{read}");
             let custom = read["sections"]
@@ -2896,7 +2896,7 @@ mod tests {
         use document::types::Vector3;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let i = app.active_tab;
         let scene = &mut app.tabs[i].scene;
@@ -2949,7 +2949,7 @@ mod tests {
         };
         assert_eq!(line.start.y, 3.0);
         assert_eq!(app.tabs[i].history.undo_stack.len(), depth + 1);
-        let row = OpenCADStudio::visibility_property(doc, reference).unwrap();
+        let row = Tascad::visibility_property(doc, reference).unwrap();
         let row = property_json(&row);
         assert_eq!(row["kind"], "choice");
         assert_eq!(row["value"], "Other");
@@ -2968,12 +2968,12 @@ mod tests {
         };
         assert_eq!(insert.block_name, "VISIBILITY_TEST");
         let row =
-            OpenCADStudio::visibility_property(&app.tabs[i].scene.document, reference).unwrap();
+            Tascad::visibility_property(&app.tabs[i].scene.document, reference).unwrap();
         assert_eq!(property_json(&row)["value"], "VisibilityState0");
     }
     #[test]
     fn selection_changes_are_published_to_the_event_stream() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let handle = request(&mut app, json!({"op":"query","type":"Line"}))["entities"][0]
@@ -3015,7 +3015,7 @@ mod tests {
     /// ones that happened to pass through `automation_op`'s wrapper.
     #[test]
     fn a_control_select_moves_the_selection_revision_when_the_set_changes() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,5 10,5"}));
@@ -3026,7 +3026,7 @@ mod tests {
             .map(|e| e["handle"].as_str().unwrap().to_string())
             .collect();
         let revision =
-            |app: &OpenCADStudio| app.control_state()["selection_revision"].as_u64().unwrap();
+            |app: &Tascad| app.control_state()["selection_revision"].as_u64().unwrap();
 
         let before = revision(&app);
         request(&mut app, json!({"op":"select","handles":[&lines[0]]}));
@@ -3056,7 +3056,7 @@ mod tests {
     /// name the handles it meant. `handles` on the input request closes that.
     #[test]
     fn selection_input_can_name_the_handles_the_prompt_should_receive() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let handle = request(&mut app, json!({"op":"query","type":"Line"}))["entities"][0]
@@ -3119,7 +3119,7 @@ mod tests {
     /// be a defect, so both are pinned here.
     #[test]
     fn plain_clicks_accumulate_and_shift_click_removes() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         for y in [0.0, 4.0, 8.0] {
             request(
@@ -3134,7 +3134,7 @@ mod tests {
             glam::DVec3::new(12.0, 10.0, 0.0),
             1600.0 / 900.0,
         );
-        let click = |app: &mut OpenCADStudio, y: f64, modifiers: &str| {
+        let click = |app: &mut Tascad, y: f64, modifiers: &str| {
             let r = request(
                 app,
                 json!({"op":"click","point":[2.0,y,0.0],"modifiers":modifiers}),
@@ -3181,7 +3181,7 @@ mod tests {
     /// before the GUI check, so a headless caller gets the reason too.
     #[test]
     fn a_region_capture_without_bounds_is_refused_by_name() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let r = request(
             &mut app,
@@ -3208,7 +3208,7 @@ mod tests {
     #[test]
     fn a_center_point_constraint_resolves_an_exact_endpoint_and_refuses_the_targets_own_centre() {
         use crate::scene::parametric_constraints::ParametricScope;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"CIRCLE 5,5 2"}));
@@ -3217,7 +3217,7 @@ mod tests {
             .as_str()
             .unwrap()
             .to_string();
-        let constraints = |app: &OpenCADStudio| {
+        let constraints = |app: &Tascad| {
             app.tabs[app.active_tab]
                 .scene
                 .parametric_constraint_set(ParametricScope::ModelSpace)
@@ -3278,7 +3278,7 @@ mod tests {
     /// `(0,0)` for a query at `(5,0)`. It now says the point is not in view.
     #[test]
     fn a_snap_outside_the_viewport_is_reported_as_such() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"CIRCLE 0,0 5"}));
@@ -3307,11 +3307,11 @@ mod tests {
     #[test]
     fn equal_distance_judges_its_points_on_the_fourth_pick() {
         use crate::scene::parametric_constraints::ParametricScope;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,5 10,5"}));
-        let constraints = |app: &OpenCADStudio| {
+        let constraints = |app: &Tascad| {
             app.tabs[app.active_tab]
                 .scene
                 .parametric_constraint_set(ParametricScope::ModelSpace)
@@ -3361,7 +3361,7 @@ mod tests {
     #[test]
     fn equal_constraint_takes_a_live_selection_set() {
         use crate::scene::parametric_constraints::ParametricScope;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,5 4,5"}));
@@ -3373,13 +3373,13 @@ mod tests {
             .map(|entity| entity["handle"].as_str().unwrap().to_string())
             .collect();
         assert_eq!(handles.len(), 2);
-        let constraints = |app: &OpenCADStudio| {
+        let constraints = |app: &Tascad| {
             app.tabs[app.active_tab]
                 .scene
                 .parametric_constraint_set(ParametricScope::ModelSpace)
                 .map_or(0, |set| set.constraints.len())
         };
-        let line_length = |app: &OpenCADStudio, handle: &str| {
+        let line_length = |app: &Tascad, handle: &str| {
             let document::EntityType::Line(line) = app.tabs[app.active_tab]
                 .scene
                 .document
@@ -3436,7 +3436,7 @@ mod tests {
     /// exception rather than silently absorbed.
     #[test]
     fn geometry_revision_moves_only_when_the_drawing_changes() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let handle = request(&mut app, json!({"op":"query","type":"Line"}))["entities"][0]
@@ -3444,9 +3444,9 @@ mod tests {
             .as_str()
             .unwrap()
             .to_string();
-        let revision = |app: &OpenCADStudio| app.tabs[app.active_tab].scene.geometry_epoch;
+        let revision = |app: &Tascad| app.tabs[app.active_tab].scene.geometry_epoch;
         let mut moved: Vec<(&str, u64)> = Vec::new();
-        let mut check = |app: &mut OpenCADStudio, label: &'static str, before: u64| {
+        let mut check = |app: &mut Tascad, label: &'static str, before: u64| {
             let after = revision(app);
             if after != before {
                 moved.push((label, after));
@@ -3486,7 +3486,7 @@ mod tests {
     /// be named.
     #[test]
     fn changes_names_only_entities_whose_geometry_moved() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let flat = request(&mut app, json!({"op":"query","type":"Line"}))["entities"][0]["handle"]
@@ -3528,7 +3528,7 @@ mod tests {
     fn pickfirst_hide_and_show_apply_to_the_selected_constraint() {
         use crate::scene::parametric_constraints::ParametricScope;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let handle = request(&mut app, json!({"op":"query","type":"Line"}))["entities"][0]
@@ -3573,7 +3573,7 @@ mod tests {
     fn pickfirst_hide_applies_inside_the_definition_editor() {
         use crate::scene::parametric_constraints::ParametricScope;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -3642,7 +3642,7 @@ mod tests {
     fn gcreset_resets_only_the_selected_constraint_display() {
         use crate::scene::parametric_constraints::ParametricScope;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,5 10,5"}));
@@ -3730,7 +3730,7 @@ mod tests {
     fn constraint_aliases_act_on_the_selection_or_refuse() {
         use crate::scene::parametric_constraints::{ConstraintKind, ParametricScope};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,5 10,5"}));
@@ -3746,7 +3746,7 @@ mod tests {
             .as_str()
             .unwrap()
             .to_string();
-        let constraints = |app: &OpenCADStudio| {
+        let constraints = |app: &Tascad| {
             app.tabs[app.active_tab]
                 .scene
                 .parametric_constraint_set(ParametricScope::ModelSpace)
@@ -3906,7 +3906,7 @@ mod tests {
             ConstraintKind, ParametricRef, ParametricScope,
         };
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 40,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,10 10,10"}));
@@ -3944,7 +3944,7 @@ mod tests {
             "a new dimensional constraint starts in the dynamic form"
         );
 
-        let record = |app: &mut OpenCADStudio| {
+        let record = |app: &mut Tascad| {
             request(app, json!({"op":"select","handles":[&lines[0]]}));
             let read = request(app, json!({"op":"get_selection"}));
             read["result"]["entities"][0]["constraints"].clone()
@@ -4064,7 +4064,7 @@ mod tests {
             ConstraintKind, ParametricRef, ParametricScope,
         };
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 40,0"}));
         let lines = request(&mut app, json!({"op":"query","type":"Line"}))["entities"]
@@ -4141,7 +4141,7 @@ mod tests {
             ConstraintKind, ParametricRef, ParametricScope,
         };
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 700,200 700,240"}));
         let drawn = request(&mut app, json!({"op":"query","type":"Line"}))["entities"]
@@ -4219,7 +4219,7 @@ mod tests {
         use crate::command::CmdResult;
         use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 40,0"}));
         let drawn = request(&mut app, json!({"op":"query","type":"Line"}))["entities"]
@@ -4244,7 +4244,7 @@ mod tests {
             label: "Linear constraint",
         });
         app.drive_headless_task(task).unwrap();
-        let end_x = |app: &OpenCADStudio| {
+        let end_x = |app: &Tascad| {
             let document = &app.tabs[app.active_tab].scene.document;
             let document::EntityType::Line(line_entity) = document.get_entity(line).unwrap() else {
                 panic!("the picked entity is the line");
@@ -4270,7 +4270,7 @@ mod tests {
     /// the option list is not the only way to reach any of them.
     #[test]
     fn every_umbrella_type_answers_to_its_own_command_name() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,5 10,5"}));
@@ -4317,7 +4317,7 @@ mod tests {
     fn geom_constraint_remembers_the_last_type_used() {
         use crate::scene::parametric_constraints::{ConstraintKind, ParametricScope};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,5 10,5"}));
@@ -4368,7 +4368,7 @@ mod tests {
     fn gc_named_constraints_run_the_umbrella_handlers() {
         use crate::scene::parametric_constraints::{ConstraintKind, ParametricScope};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,5 16,9"}));
@@ -4442,7 +4442,7 @@ mod tests {
 
     #[test]
     fn command_discovery_explains_batch_and_interactive_use() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let detail = app
             .control_request(json!({"op":"commands","name":"pline"}))
             .0;
@@ -4462,7 +4462,7 @@ mod tests {
     }
     #[test]
     fn control_queries_exact_curve_relationships_and_metrics() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE -5,0 5,0"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,-5 0,5"}));
@@ -4513,7 +4513,7 @@ mod tests {
 
     #[test]
     fn control_measure_solid_bounds_torus() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         for center in [
             [0.0, 0.0, 0.0],
             [1000000000.25, -1000000000.5, 1000000000.75],
@@ -4554,7 +4554,7 @@ mod tests {
 
     #[test]
     fn control_measure_solid_bounds_roundtrip() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let created = request(
             &mut app,
@@ -4595,7 +4595,7 @@ mod tests {
 
     #[test]
     fn control_measure_solid_bounds_preserves_curve_bounds() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         for (cmd, kind, min, max, length) in [
             (
@@ -4646,7 +4646,7 @@ mod tests {
 
     #[test]
     fn control_measure_solid_bounds_without_geometry() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let scene = &mut app.tabs[app.active_tab].scene;
         let handle = scene
@@ -4676,7 +4676,7 @@ mod tests {
 
     #[test]
     fn control_shell_roundtrips_with_kernel_mass_properties() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"start","cmd":"BOX"}));
         request(
@@ -4765,7 +4765,7 @@ mod tests {
 
     #[test]
     fn control_retry_is_idempotent_and_stale_state_rejected() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let state = app.control_state();
         let req = json!({"op":"run","cmd":"LINE 0,0 10,0","request_id":"line","document_id":state["document_id"],"revision":state["revision"]});
@@ -4780,7 +4780,7 @@ mod tests {
     }
     #[test]
     fn external_change_modal_actions_are_automatable() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let names = crate::app::automation_action_names();
         for name in [
             "external_change_reload",
@@ -4802,7 +4802,7 @@ mod tests {
         assert_eq!(reply["status"], "completed", "{reply}");
     }
 
-    fn recoverable_open_failure(app: &mut OpenCADStudio) {
+    fn recoverable_open_failure(app: &mut Tascad) {
         app.opening = Some(crate::app::OpenProgress {
             id: 7,
             name: "damaged.dwg".to_string(),
@@ -4832,7 +4832,7 @@ mod tests {
     /// at once.
     #[test]
     fn a_later_failure_settles_with_its_code_and_request_id() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.control.pending = Some(Operation {
             id: "later-failure".to_string(),
             request: json!({"op":"dgn_import"}),
@@ -4856,7 +4856,7 @@ mod tests {
 
     #[test]
     fn controlled_open_recovers_instead_of_waiting_on_the_recovery_prompt() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let errors = app.command_line.error_revision;
         app.control.pending = Some(Operation {
             id: "open-damaged".to_string(),
@@ -4886,7 +4886,7 @@ mod tests {
 
     #[test]
     fn recovery_prompt_is_answerable_through_actions() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert!(crate::app::automation_action_names().contains(&"recovery_accept"));
         let reply = request(
             &mut app,
@@ -4914,7 +4914,7 @@ mod tests {
     #[test]
     fn close_confirmation_prompt_is_automatable() {
         use crate::app::ModalKind;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(
             request(&mut app, json!({"op":"new"}))["status"],
             "completed"
@@ -4945,7 +4945,7 @@ mod tests {
         assert_eq!(app.tabs.len(), 1);
         assert_eq!(request(&mut app, json!({"op":"entities"}))["total"], 0);
         // Save closes the drawing through the save flow rather than refusing.
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(
             request(&mut app, json!({"op":"new"}))["status"],
             "completed"
@@ -4974,7 +4974,7 @@ mod tests {
         use document::types::Vector3;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -5028,7 +5028,7 @@ mod tests {
         use document::types::Vector3;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let i = app.active_tab;
         app.tabs[i]
@@ -5069,7 +5069,7 @@ mod tests {
     #[test]
     fn block_definition_dialog_fields_are_automatable() {
         use crate::app::ModalKind;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(
             request(&mut app, json!({"op":"new"}))["status"],
             "completed"
@@ -5119,7 +5119,7 @@ mod tests {
 
     #[test]
     fn pending_request_id_reuse_rejects_changed_payload() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         assert_eq!(
             request(&mut app, json!({"op":"new"}))["status"],
@@ -5159,7 +5159,7 @@ mod tests {
 
     #[test]
     fn control_errors_and_missing_entities_do_not_report_success() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let result = request(&mut app, json!({"op":"run","cmd":"NONEXISTENT_COMMAND"}));
         assert_eq!(result["status"], "failed", "{result}");
@@ -5174,7 +5174,7 @@ mod tests {
     }
     #[test]
     fn cancel_ends_the_started_command() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let started = request(&mut app, json!({"op":"start","cmd":"PURGE"}));
         assert_eq!(started["status"], "waiting_input", "{started}");
@@ -5187,10 +5187,10 @@ mod tests {
     }
     #[test]
     fn cancel_of_another_clients_command_needs_force() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let id = app.control_state()["document_id"].clone();
-        let send = |app: &mut OpenCADStudio, extra: Value| {
+        let send = |app: &mut Tascad, extra: Value| {
             let mut req = json!({
                 "protocol":1,
                 "request_id":format!("force-{}", app.control.serial),
@@ -5219,7 +5219,7 @@ mod tests {
 
     #[test]
     fn direct_user_input_takes_command_ownership() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"start","cmd":"LINE"}));
         let _ = app.update(Message::ViewportLeftPress);
@@ -5237,7 +5237,7 @@ mod tests {
     }
     #[test]
     fn control_preserves_other_documents_and_waits_for_async_open() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"CIRCLE 0,0 3"}));
         let id = app.control_state()["document_id"].as_u64().unwrap();
@@ -5269,7 +5269,7 @@ mod tests {
         let bytes = crate::io::save_to_bytes(&doc, "dwg", doc.version).unwrap();
         let path = std::env::temp_dir().join(format!("ocs-xref-open-{}.dwg", session_id()));
         std::fs::write(&path, bytes).unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let opened = request(&mut app, json!({"op":"open","path":path}));
         let _ = std::fs::remove_file(&path);
         assert_eq!(opened["ok"], true, "{opened}");
@@ -5324,7 +5324,7 @@ mod tests {
         use base64::Engine as _;
         let bytes = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/web/fonts/greek.ttf"))
             .expect("bundled web font");
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let reply = request(
             &mut app,
@@ -5354,7 +5354,7 @@ mod tests {
 
     #[test]
     fn open_from_bytes_is_refused_natively_without_touching_documents() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let tabs = app.tabs.len();
         let reply = request(
@@ -5368,7 +5368,7 @@ mod tests {
 
     #[test]
     fn point_steps_that_take_keywords_accept_points() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"CIRCLE 0,0 3"}));
         request(&mut app, json!({"op":"select","type":"CIRCLE"}));
@@ -5402,7 +5402,7 @@ mod tests {
 
     #[test]
     fn embed_image_op_places_an_ole2frame_and_undoes_it() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let img = image::RgbaImage::from_pixel(40, 30, image::Rgba([9, 9, 9, 255]));
         let path = std::env::temp_dir().join(format!("ocs-embed-{}.png", session_id()));
@@ -5415,7 +5415,7 @@ mod tests {
         assert_eq!(response["status"], "completed", "{response}");
         let handle = response["result"]["handle"].as_str().unwrap().to_string();
         assert_eq!(response["result"]["kind"], "Ole2Frame");
-        let ole_count = |app: &OpenCADStudio| {
+        let ole_count = |app: &Tascad| {
             app.tabs[app.active_tab]
                 .scene
                 .document
@@ -5440,7 +5440,7 @@ mod tests {
 
     #[test]
     fn embed_image_calibrates_from_source_and_target_points() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let img = image::RgbaImage::from_pixel(100, 100, image::Rgba([12, 12, 12, 255]));
         let path = std::env::temp_dir().join(format!("ocs-embed-calib-{}.png", session_id()));
@@ -5468,7 +5468,7 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
 
-    fn user_select_pick(app: &mut OpenCADStudio, kind: &str) -> String {
+    fn user_select_pick(app: &mut Tascad, kind: &str) -> String {
         let handle = app.automation_op(
             format!(r#"{{"op":"query","type":"{kind}","detail":"summary"}}"#).as_str(),
         )["entities"][0]["handle"]
@@ -5482,14 +5482,14 @@ mod tests {
         handle
     }
 
-    fn user_select_result(app: &mut OpenCADStudio, request_id: &str) -> Value {
+    fn user_select_result(app: &mut Tascad, request_id: &str) -> Value {
         app.control_request(json!({"op":"operation","request_id":request_id}))
             .0
     }
 
     #[test]
     fn user_select_stays_running_until_the_user_confirms_then_returns_entities() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         assert_eq!(
             request(&mut app, json!({"op":"new"}))["status"],
@@ -5522,7 +5522,7 @@ mod tests {
 
     #[test]
     fn user_select_hands_over_constraints_from_geometry_detail_up() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,10"}));
@@ -5567,7 +5567,7 @@ mod tests {
 
     #[test]
     fn user_select_filter_deselects_entities_outside_the_request() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,10"}));
@@ -5596,7 +5596,7 @@ mod tests {
 
     #[test]
     fn user_select_escape_cancels_and_an_empty_enter_confirms_zero() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,10"}));
@@ -5622,7 +5622,7 @@ mod tests {
 
     #[test]
     fn user_select_request_is_printed_and_stays_visible_until_answered() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,10"}));
@@ -5667,7 +5667,7 @@ mod tests {
 
     #[test]
     fn user_select_requires_a_gui_window() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let reply = request(&mut app, json!({"op":"user_select","request_id":"us-h"}));
         assert_eq!(reply["code"], "gui_required", "{reply}");
@@ -5675,7 +5675,7 @@ mod tests {
 
     #[test]
     fn getpoint_resolves_with_the_clicked_point_and_esc_cancels() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         request(&mut app, json!({"op":"new"}));
         let asked = request(
@@ -5705,7 +5705,7 @@ mod tests {
 
     #[test]
     fn getpoint_snap_marker_and_snapped_answer_while_pending() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 100,0"}));
@@ -5766,7 +5766,7 @@ mod tests {
 
     #[test]
     fn user_select_snap_marker_shows_while_pending() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 100,0"}));
@@ -5827,7 +5827,7 @@ mod tests {
 
     #[test]
     fn get_selection_reports_insert_block_and_position() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,10"}));
         let line = app.automation_op(r#"{"op":"query","type":"LINE","detail":"summary"}"#)
@@ -5889,7 +5889,7 @@ mod tests {
 
     #[test]
     fn plot_op_applies_per_layer_lineweights() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         {
             let scene = &mut app.tabs[app.active_tab].scene;
@@ -5951,7 +5951,7 @@ mod tests {
 
     #[test]
     fn plot_op_geopdf_preserves_model_pages_in_single_mixed_and_per_page_pdfs() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 100,80"}));
         app.tabs[app.active_tab]
@@ -6045,7 +6045,7 @@ mod tests {
 
     #[test]
     fn plot_op_geopdf_missing_crs_falls_back_to_plain_pdf_and_blocks_nothing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 100,80"}));
         app.plot_dialog.geopdf = true;
@@ -6083,7 +6083,7 @@ mod tests {
         let mut svg_text = String::new();
         let mut stable = false;
         for _ in 0..8 {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = Tascad::new_for_test();
             request(&mut app, json!({"op":"new"}));
             let generation = crate::scene::text::sdf_atlas::generation();
             let text = document::entities::MText::with_value(
@@ -6114,7 +6114,7 @@ mod tests {
 
     #[test]
     fn plot_op_applies_ctb_colors_through_layer_aci() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         {
             let scene = &mut app.tabs[app.active_tab].scene;
@@ -6222,7 +6222,7 @@ mod tests {
 
     #[test]
     fn plot_op_applies_svg_stroke_and_explicit_plot_overrides() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 100,100"}));
         let mut widths = Vec::new();
@@ -6279,7 +6279,7 @@ mod tests {
 
     #[test]
     fn plot_op_explicitly_disabled_plot_style_wins_over_requested_table() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         let mut line = document::entities::Line::from_points(
             document::types::Vector3::ZERO,
@@ -6380,7 +6380,7 @@ mod tests {
     /// dispatch match only invokes from some of its arms.
     #[test]
     fn entities_transform_rejects_unknown_actions_without_panicking() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let lines = app.control_request(json!({"op":"query","type":"Line"})).0;
@@ -6421,7 +6421,7 @@ mod tests {
         assert_eq!(moved["ok"], true, "{moved}");
     }
 
-    fn panel_row_text(app: &OpenCADStudio, label: &str) -> String {
+    fn panel_row_text(app: &Tascad, label: &str) -> String {
         app.tabs[app.active_tab]
             .properties
             .sections
@@ -6443,7 +6443,7 @@ mod tests {
     /// geometry that is no longer there.
     #[test]
     fn a_transform_rebuilds_the_selected_grips_and_panel() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let lines = app.control_request(json!({"op":"query","type":"Line"})).0;
@@ -6501,7 +6501,7 @@ mod tests {
     /// script can see what the step did without re-reading the drawing.
     #[test]
     fn undo_of_an_array_names_the_copies_it_removed() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let lines = app.control_request(json!({"op":"query","type":"Line"})).0;
@@ -6552,7 +6552,7 @@ mod tests {
     /// carry them instead of answering `changes: null`.
     #[test]
     fn undo_of_a_definition_step_names_the_handles_it_restored() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let lines = app.control_request(json!({"op":"query","type":"Line"})).0;
@@ -6589,7 +6589,7 @@ mod tests {
     /// screen works, and an undo they take then is not that request's doing.
     #[test]
     fn a_history_step_records_nothing_when_no_request_is_routing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let changes = || vec![(document::Handle::new(1), crate::scene::ChangeKind::Modified)];
         app.control.note_history_changes(changes());
         assert!(
@@ -6611,7 +6611,7 @@ mod tests {
     /// viewport paints and a drag aims from.
     #[test]
     fn loading_a_selection_set_rebuilds_the_grips() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         let first = app.control_request(json!({"op":"query","type":"Line"})).0["entities"][0]
@@ -6655,7 +6655,7 @@ mod tests {
         );
     }
 
-    fn two_line_handles(app: &mut OpenCADStudio) -> Vec<String> {
+    fn two_line_handles(app: &mut Tascad) -> Vec<String> {
         request(app, json!({"op":"new"}));
         request(app, json!({"op":"run","cmd":"LINE 0,0 10,0"}));
         request(app, json!({"op":"run","cmd":"LINE 0,5 10,5"}));
@@ -6676,7 +6676,7 @@ mod tests {
     /// of the file find it.
     #[test]
     fn a_set_saved_by_the_op_is_in_the_drawing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let handles = two_line_handles(&mut app);
         let saved = request(
             &mut app,
@@ -6693,7 +6693,7 @@ mod tests {
 
     #[test]
     fn the_load_op_reads_a_set_saved_by_namedsel() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let handles = two_line_handles(&mut app);
         let _ = app.dispatch_command(&format!("NAMEDSEL SAVE FRAME {}", handles[0]));
         let loaded = request(&mut app, json!({"op":"selection_set_load","name":"frame"}));
@@ -6711,7 +6711,7 @@ mod tests {
 
     #[test]
     fn the_save_op_is_one_undo_step() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let handles = two_line_handles(&mut app);
         request(
             &mut app,
@@ -6734,7 +6734,7 @@ mod tests {
 
     #[test]
     fn the_save_op_refuses_a_bad_name_or_no_objects() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let handles = two_line_handles(&mut app);
         let bad = request(
             &mut app,
@@ -6756,7 +6756,7 @@ mod tests {
         use crate::app::insert_attributes_tests::{
             askable, define, park_insert, placed_attributes,
         };
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let i = app.active_tab;
         define(
@@ -6809,7 +6809,7 @@ mod tests {
         use crate::app::insert_attributes_tests::{
             askable, define, park_insert, placed_attributes,
         };
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         let i = app.active_tab;
         define(&mut app, i, "ATTDIA_SHRUG", vec![askable("TAG1", "", "7")]);
@@ -6829,7 +6829,7 @@ mod tests {
 
     #[test]
     fn plot_op_model_defaults_to_fit_when_scale_and_fit_are_omitted() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         request(&mut app, json!({"op":"new"}));
         request(&mut app, json!({"op":"run","cmd":"LINE 0,0 100,100"}));
         // A previous non-fit preference must not leak into an API request whose
@@ -6906,7 +6906,7 @@ mod tests {
     /// window may not swallow a field request.
     #[test]
     fn a_window_plot_reaches_a_named_layout() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         assert_eq!(
             request(&mut app, json!({"op":"run","cmd":"LINE 0,0 100,100"}))["status"],
@@ -6953,7 +6953,7 @@ mod tests {
     /// stored list is a hint, and ownership keeps the real viewports.
     #[test]
     fn a_stale_block_record_list_still_plots_layout_content() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert_eq!(request(&mut app, json!({"op":"new"}))["ok"], true);
         assert_eq!(
             request(&mut app, json!({"op":"run","cmd":"LINE 0,0 100,100"}))["status"],
@@ -7046,7 +7046,7 @@ mod tests {
     fn panel_ui_automation_edits_and_resets_only_the_form() {
         use ocs_plugin_api::dialog::{DialogControl, PanelDef};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let panel_id = "cvifc.ifc_h_properties";
         let panel = PanelDef::new(panel_id, "IFC properties")
             .with_control(DialogControl::Number {
@@ -7111,7 +7111,7 @@ mod tests {
             Some("opencad.civil_ifc"),
         );
         let declared_action =
-            OpenCADStudio::panel_button_action(&app.plugin_panels[panel_id].def.controls, "apply");
+            Tascad::panel_button_action(&app.plugin_panels[panel_id].def.controls, "apply");
         assert_eq!(declared_action.as_deref(), Some("CVI_IFC_PANEL_APPLY"));
         assert_eq!(app.tabs[0].scene.document, before);
         assert_eq!(app.tabs[0].history.undo_stack.len(), before_undo);

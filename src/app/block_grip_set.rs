@@ -1,8 +1,8 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use crate::command::{CadCommand, CmdResult};
 use iced::Task;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn start_block_grip_set(&mut self) -> Task<Message> {
         let tab = &self.tabs[self.active_tab];
         let Some(session) = tab.active_block_edit_session() else {

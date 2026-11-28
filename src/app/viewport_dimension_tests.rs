@@ -1,4 +1,4 @@
-use super::OpenCADStudio;
+use super::Tascad;
 use crate::command::{DimensionAssociationSource, StepInput};
 use crate::entities::dim_override;
 use crate::scene::viewport_ref::{AcceptedSnap, MeasurementScale, ViewportFrame};
@@ -9,8 +9,8 @@ use document::types::{Handle, Vector3};
 use document::{Document, EntityType};
 use glam::DVec3;
 
-fn fixture() -> (OpenCADStudio, Handle, ViewportFrame) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (Tascad, Handle, ViewportFrame) {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let mut scene = Scene::new();
     let line = scene.add_entity(EntityType::Line(Line::from_points(
@@ -54,7 +54,7 @@ fn hit(frame: ViewportFrame, source: Handle, model: DVec3) -> SnapResult {
     }
 }
 
-fn point(app: &mut OpenCADStudio, frame: ViewportFrame, source: Handle, model: DVec3) {
+fn point(app: &mut Tascad, frame: ViewportFrame, source: Handle, model: DVec3) {
     let i = app.active_tab;
     let hit = hit(frame, source, model);
     let paper = hit.world.with_z(0.0);
@@ -88,7 +88,7 @@ fn displayed(doc: &Document) -> f64 {
     dim.measurement() * MeasurementScale::user_lfac_for_space(factor, true)
 }
 
-pub(super) fn preview_text(app: &OpenCADStudio, entity: &EntityType) -> String {
+pub(super) fn preview_text(app: &Tascad, entity: &EntityType) -> String {
     let EntityType::Dimension(dimension) = entity else {
         panic!("expected dimension")
     };
@@ -98,7 +98,7 @@ pub(super) fn preview_text(app: &OpenCADStudio, entity: &EntityType) -> String {
     crate::entities::dimension::dimension_text_value(dimension, Some(&style)).unwrap()
 }
 
-fn finish_aligned(app: &mut OpenCADStudio, line: Handle, frame: ViewportFrame) {
+fn finish_aligned(app: &mut Tascad, line: Handle, frame: ViewportFrame) {
     let _ = app.dispatch_command("DIMALIGNED");
     point(app, frame, line, DVec3::ZERO);
     point(app, frame, line, DVec3::X * 100.0);
@@ -1260,7 +1260,7 @@ fn start_centerline_dimension(
     paper_first: bool,
     paper_kind: SnapType,
     factor: f64,
-) -> (OpenCADStudio, Handle, Handle, ViewportFrame) {
+) -> (Tascad, Handle, Handle, ViewportFrame) {
     let (mut app, model, frame) = fixture();
     let i = app.active_tab;
     let paper = app.tabs[i]

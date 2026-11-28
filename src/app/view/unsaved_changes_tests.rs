@@ -12,8 +12,8 @@ fn with_ui_test(test: impl FnOnce() + Send + 'static) {
         .unwrap_or_else(|error| std::panic::resume_unwind(error));
 }
 
-fn dirty_definition_edit() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn dirty_definition_edit() -> Tascad {
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.define_block_raw(
@@ -41,7 +41,7 @@ fn dirty_definition_edit() -> OpenCADStudio {
     app
 }
 
-fn dialog(app: &OpenCADStudio) -> Element<'_, Message> {
+fn dialog(app: &Tascad) -> Element<'_, Message> {
     crate::ui::modal::modal(
         Space::new().width(Fill).height(Fill),
         "Block - Save Parameter Changes?",

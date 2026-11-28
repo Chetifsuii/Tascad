@@ -1,15 +1,15 @@
 //! Text around native FIELDs: the fields are atomic, the text around them
 //! is edited and formatted, and the save matches what the codec would write.
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use document::fields::NewField;
 use document::objects::ObjectType;
 use document::DxfVersion;
 
 /// An MTEXT whose value is `template` with each `%<\_FldIdx n>%` shown as
 /// `values[n]`, opened in the editor.
-fn host(template: &str, values: &[&str]) -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn host(template: &str, values: &[&str]) -> (Tascad, Handle) {
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -32,32 +32,32 @@ fn children(values: &[&str]) -> Vec<NewField> {
         .map(|(i, v)| NewField::new(format!(r"\AcVar CustomValue{i}"), *v))
         .collect()
 }
-fn value(app: &OpenCADStudio, h: Handle) -> String {
+fn value(app: &Tascad, h: Handle) -> String {
     match app.tabs[1].scene.document.get_entity(h) {
         Some(EntityType::MText(t)) => t.value.clone(),
         _ => panic!(),
     }
 }
-fn raw(app: &OpenCADStudio) -> String {
+fn raw(app: &Tascad) -> String {
     ed(app).content.text()
 }
-fn ed(app: &OpenCADStudio) -> &MTextEditorState {
+fn ed(app: &Tascad) -> &MTextEditorState {
     app.mtext_editor.as_ref().unwrap()
 }
-fn caret(app: &mut OpenCADStudio, at: usize) {
+fn caret(app: &mut Tascad, at: usize) {
     let ed = app.mtext_editor.as_mut().unwrap();
     ed.sel = Some((at, at));
     ed.sel_anchor = at;
     ed.caret = at;
 }
-fn select(app: &mut OpenCADStudio, a: usize, b: usize) {
+fn select(app: &mut Tascad, a: usize, b: usize) {
     let ed = app.mtext_editor.as_mut().unwrap();
     ed.sel = Some((a, b));
     ed.sel_anchor = a;
     ed.caret = b;
 }
 /// Every FIELD-related object except the host's container.
-fn other_field_objects(app: &OpenCADStudio, container: Handle) -> Vec<String> {
+fn other_field_objects(app: &Tascad, container: Handle) -> Vec<String> {
     let doc = &app.tabs[1].scene.document;
     let mut out: Vec<String> = doc
         .objects
@@ -70,7 +70,7 @@ fn other_field_objects(app: &OpenCADStudio, container: Handle) -> Vec<String> {
     out.sort();
     out
 }
-fn container(app: &OpenCADStudio, h: Handle) -> (Handle, String, String) {
+fn container(app: &Tascad, h: Handle) -> (Handle, String, String) {
     let doc = &app.tabs[1].scene.document;
     let (handle, field) = doc
         .objects
@@ -278,7 +278,7 @@ fn an_edited_field_host_reopens_editable_after_dwg_and_dxf() {
             Some(vec![3..5]),
             "{ext}: the field is found again"
         );
-        let mut reopened = OpenCADStudio::new_for_test();
+        let mut reopened = Tascad::new_for_test();
         reopened
             .tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(1));
@@ -292,13 +292,13 @@ fn an_edited_field_host_reopens_editable_after_dwg_and_dxf() {
 }
 
 /// A drawing whose document has the custom property "Job No" = "42-7".
-fn with_job_no(app: &mut OpenCADStudio) {
+fn with_job_no(app: &mut Tascad) {
     app.tabs[1].scene.document.summary_info.custom_properties =
         vec![("Job No".into(), "42-7".into())];
 }
 
 /// Ctrl+F in the editor, then the Document field "Job No", then OK.
-fn insert_job_no(app: &mut OpenCADStudio) {
+fn insert_job_no(app: &mut Tascad) {
     use crate::ui::window::field_dialog::{FieldDialogMsg, CATEGORIES};
     let _ = app.run_action("FIND");
     let category = CATEGORIES
@@ -319,7 +319,7 @@ fn insert_job_no(app: &mut OpenCADStudio) {
 }
 
 /// A plain text "ab" opened in the editor.
-fn plain() -> (OpenCADStudio, Handle) {
+fn plain() -> (Tascad, Handle) {
     let (mut app, h) = host("ab", &[]);
     with_job_no(&mut app);
     (app, h)
@@ -339,7 +339,7 @@ fn find_in_the_editor_opens_the_field_dialog_for_it() {
 
 #[test]
 fn find_outside_the_editor_does_not_open_the_field_dialog() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.run_action("FIND");
     assert!(app.field_dialog.is_none());
 }
@@ -384,7 +384,7 @@ fn an_inserted_field_keeps_the_existing_ones_and_leaves_no_orphan() {
 
 #[test]
 fn a_cancelled_insert_changes_nothing() {
-    let count = |app: &OpenCADStudio| {
+    let count = |app: &Tascad| {
         app.tabs[1]
             .scene
             .document
@@ -404,8 +404,8 @@ fn a_cancelled_insert_changes_nothing() {
 
 /// An MTEXT that is one field, the area of a 2×2 square shown as "4.0",
 /// not yet open in the editor.
-fn area_text() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn area_text() -> (Tascad, Handle) {
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -522,7 +522,7 @@ fn a_field_just_inserted_can_be_deleted_whole() {
 /// while it is edited and come back when the editor closes.
 #[test]
 fn an_mtext_open_in_the_editor_hides_its_own_grips() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;

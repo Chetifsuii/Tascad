@@ -50,7 +50,7 @@ pub struct MarketView<'a> {
 /// Latest desktop builds, used by the browser-only plugin notice.
 #[cfg(target_arch = "wasm32")]
 pub const DESKTOP_DOWNLOAD_URL: &str =
-    "https://github.com/HakanSeven12/OpenCADStudio/releases/latest";
+    "https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest";
 
 // Register the command names for autocomplete. On the web they open a desktop
 // download notice instead of the native marketplace.
@@ -309,7 +309,7 @@ fn external_card<'a>(
     }
     if p.bundled {
         actions = actions.push(
-            text(t!("Bundled with Open CAD Studio"))
+            text(t!("Bundled with Tascad"))
                 .size(11)
                 .style(muted_style),
         );
@@ -648,7 +648,7 @@ fn registry_error_message(error: &str) -> (Cow<'static, str>, Cow<'static, str>)
         (
             t!("Unable to verify the server certificate"),
             t!(
-                "Open CAD Studio could not trust the certificate presented for the plugin registry. Check your system certificate and proxy settings, then retry."
+                "Tascad could not trust the certificate presented for the plugin registry. Check your system certificate and proxy settings, then retry."
             ),
         )
     } else if error.contains("timed out") || error.contains("timeout") {
@@ -757,7 +757,7 @@ fn marketplace_section<'a>(
         col = col.push(notice);
     }
 
-    // Curated registry entries (from the OpenCADStudio repo).
+    // Curated registry entries (from the Tascad repo).
     for e in m.registry {
         // A plugin installed just now keeps its card, its button a Restart.
         if (repository_is_installed(&e.repo, Some(&e.name), externals)
@@ -1177,7 +1177,7 @@ pub fn view_web_notice<'a>() -> Element<'a, Message> {
                 .width(Length::Fit)
                 .align_x(iced::alignment::Horizontal::Center),
             text(t!(
-                "Open CAD Studio plugins are native packages and cannot run inside a browser. Download the desktop app to browse, install, and use plugins."
+                "Tascad plugins are native packages and cannot run inside a browser. Download the desktop app to browse, install, and use plugins."
             ))
             .size(13)
             .width(Length::Fit)
@@ -1250,7 +1250,7 @@ mod tests {
                 tag: "v1.4.0".to_string(),
                 api_version: 4,
                 acadrust_source: Some(
-                    "git+https://github.com/HakanSeven12/opencadcodec.git?rev=94df2c3#94df2c3f87fa051b16ffc3923f80e9247c85c5fd".to_string(),
+                    "git+https://github.com/TASCAD_GITHUB_USER/opencadcodec.git?rev=94df2c3#94df2c3f87fa051b16ffc3923f80e9247c85c5fd".to_string(),
                 ),
                 acadrust_declared: true,
                 acadrust_compatible: true,
@@ -1262,7 +1262,7 @@ mod tests {
                 tag: "v2.0.0".to_string(),
                 api_version: 4,
                 acadrust_source: Some(
-                    "git+https://github.com/HakanSeven12/opencadcodec.git?rev=0908da7#0908da7b6e4f702a6c78359a57f53e2b79cf39eb".to_string(),
+                    "git+https://github.com/TASCAD_GITHUB_USER/opencadcodec.git?rev=0908da7#0908da7b6e4f702a6c78359a57f53e2b79cf39eb".to_string(),
                 ),
                 acadrust_declared: true,
                 acadrust_compatible: false,

@@ -37,7 +37,7 @@ pub fn parse_obj(src: &str) -> Option<Vec<Mesh>> {
             "v" => {
                 let vals: Vec<f64> = parts.filter_map(|s| s.parse().ok()).collect();
                 if vals.len() >= 3 {
-                    // OBJ is Y-up right-handed; OpenCADStudio's world is Z-up.
+                    // OBJ is Y-up right-handed; Tascad's world is Z-up.
                     // Rotate +90° about X so OBJ Y→world Z (up): (x, y, z) → (x, -z, y).
                     positions.push(Vector3::new(vals[0], -vals[2], vals[1]));
                 }

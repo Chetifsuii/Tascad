@@ -2,7 +2,7 @@
 
 use super::quad::quad_item_icon;
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use crate::entities::traits::RenderConvertible;
 use document::entities::{Line, Point};
 use document::xdata::XDataValue;
@@ -22,7 +22,7 @@ fn linetype_operations_follow_the_shared_rules() {
         from: from.to_owned(),
         to: to.to_owned(),
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -78,9 +78,9 @@ fn linetype_operations_follow_the_shared_rules() {
 #[test]
 fn plugin_layout_changes_reach_the_layout_tab_bar() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
-    let tabs = |app: &OpenCADStudio| app.tabs[0].scene.cached_layout_names().to_vec();
+    let tabs = |app: &Tascad| app.tabs[0].scene.cached_layout_names().to_vec();
     let before = tabs(&app);
     assert!(!before.iter().any(|n| n == "Plugin Sheet"));
 
@@ -123,9 +123,9 @@ fn plugin_layout_changes_reach_the_layout_tab_bar() {
 fn plugin_sets_custom_properties_in_one_undo_step() {
     use document::entities::{EntityType, MText};
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
-    let props = |app: &OpenCADStudio| {
+    let props = |app: &Tascad| {
         app.tabs[0]
             .scene
             .document
@@ -209,9 +209,9 @@ fn plugin_sets_custom_properties_in_one_undo_step() {
 #[test]
 fn plugin_sets_the_layout_tab_order_in_one_undo_step() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
-    let tabs = |app: &OpenCADStudio| app.tabs[0].scene.cached_layout_names().to_vec();
+    let tabs = |app: &Tascad| app.tabs[0].scene.cached_layout_names().to_vec();
     let mut host = HostSession::new(&mut app, 0);
     for name in ["Sheet A", "Sheet B"] {
         host.layout_operation(Op::LayoutCreate {
@@ -270,7 +270,7 @@ fn plugin_sets_the_layout_tab_order_in_one_undo_step() {
 
 #[test]
 fn selection_query_is_live_and_replacement_is_validated() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let a = host.add_entity(EntityType::Point(Point::new()));
@@ -287,7 +287,7 @@ fn selection_query_is_live_and_replacement_is_validated() {
 
 #[test]
 fn nested_insert_attribute_crud_uses_parent_storage_and_undo() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let (insert_handle, attribute_handle);
     {
@@ -395,7 +395,7 @@ fn nested_insert_attribute_crud_uses_parent_storage_and_undo() {
 
 #[test]
 fn scripted_selection_does_not_expand_linked_leader_annotation() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let annotation = host.add_entity(EntityType::Text(document::entities::Text::default()));
@@ -408,7 +408,7 @@ fn scripted_selection_does_not_expand_linked_leader_annotation() {
 
 #[test]
 fn entity_transaction_validates_before_mutation_and_undoes_as_one_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let (first, second);
     {
@@ -500,9 +500,9 @@ fn run_mesh_lifecycle(case: &MeshCase) {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1451,7 +1451,7 @@ fn audit_python_ole2frame_creation_rules_over_real_ipc() {
     picture.save(&jpeg).unwrap();
     picture.save(&tiff).unwrap();
     std::fs::write(&text, "not a picture").unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1577,7 +1577,7 @@ fn audit_python_viewport_ids_and_scale_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let paper = host
@@ -1820,7 +1820,7 @@ fn modify_wrappers_audit_body() {
     // The array assertions below check loose copies; ARRAYRECT/ARRAYPOLAR
     // build associative arrays by default (thread-local, this thread only).
     crate::modules::draw::defaults::set_array_assoc(0.0);
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2229,7 +2229,7 @@ fn audit_python_nested_input_is_validated_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2315,10 +2315,10 @@ fn audit_python_nested_input_is_validated_over_real_ipc() {
 #[test]
 fn script_commands_setting_gates_the_runner() {
     use ocs_plugin_api::host::CommandRequest as R;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     assert!(app.script_commands, "scripts may run commands by default");
-    let run = |app: &mut OpenCADStudio, line: &str| {
+    let run = |app: &mut Tascad, line: &str| {
         HostSession::new(app, 0).run_command(R::Run { line: line.into() })
     };
     assert!(run(&mut app, "LINE 0,0 10,0").is_ok());
@@ -2364,7 +2364,7 @@ fn script_commands_setting_gates_the_runner() {
 #[allow(unused_must_use)]
 fn spike_command_runner_prompts() {
     use ocs_plugin_api::host::CommandRequest as R;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let show = |label: &str, r: &Result<ocs_plugin_api::host::CommandOutcome, String>| match r {
@@ -2429,7 +2429,7 @@ fn audit_python_raster_image_definition_linkage_over_real_ipc() {
     image::RgbaImage::from_pixel(6, 6, image::Rgba([90, 9, 9, 255]))
         .save(&b)
         .unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2570,9 +2570,9 @@ fn staged_python_point_pick_and_cancel_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let process = {
         let mut host = HostSession::new(&mut app, 0);
@@ -2586,7 +2586,7 @@ fn staged_python_point_pick_and_cancel_over_real_ipc() {
             .expect("spawn staged Python plugin"),
         )
     };
-    let request = |app: &mut OpenCADStudio, prompt: &str, entity: bool| {
+    let request = |app: &mut Tascad, prompt: &str, entity: bool| {
         let mut started = None;
         {
             let mut host = HostSession::new(app, 0);
@@ -2724,7 +2724,7 @@ fn staged_python_drag_previews_and_resumes_the_script_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let script = std::env::temp_dir().join(format!("ocs_py_drag_{}.py", std::process::id()));
     std::fs::write(
@@ -2743,7 +2743,7 @@ else:
     )
     .unwrap();
     let script_path = script.to_string_lossy().replace('\\', "/");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let process = {
         let mut host = HostSession::new(&mut app, 0);
@@ -2757,7 +2757,7 @@ else:
             .expect("spawn staged Python plugin"),
         )
     };
-    let history = |app: &OpenCADStudio| {
+    let history = |app: &Tascad| {
         app.command_line
             .history
             .iter()
@@ -2848,7 +2848,7 @@ fn staged_python_typed_line_leaves_the_requested_point_prompt_open() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let _serial = crate::plugin::external::PROCESS_TESTS_LOCK
         .lock()
@@ -2860,7 +2860,7 @@ fn staged_python_typed_line_leaves_the_requested_point_prompt_open() {
     )
     .unwrap();
     let script_path = script.to_string_lossy().replace('\\', "/");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let id = {
         let mut host = HostSession::new(&mut app, 0);
@@ -2901,9 +2901,9 @@ fn staged_python_tabs_isolate_tokens_and_notifications() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(2));
@@ -3042,7 +3042,7 @@ fn staged_python_tabs_isolate_tokens_and_notifications() {
     // Notifications are best-effort and consumed by the runner's reader
     // thread before its next Dispatch. Give that thread a bounded handoff.
     std::thread::sleep(std::time::Duration::from_millis(50));
-    let poll_events_until = |app: &mut OpenCADStudio, tab: usize, epoch: &str| {
+    let poll_events_until = |app: &mut Tascad, tab: usize, epoch: &str| {
         let mut output = String::new();
         for _ in 0..10 {
             {
@@ -3139,7 +3139,7 @@ fn staged_python_tabs_isolate_tokens_and_notifications() {
 
 #[test]
 fn unmapped_canvas_kind_layer_change_undoes() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let handle;
     {
@@ -3172,7 +3172,7 @@ fn unmapped_canvas_kind_layer_change_undoes() {
 
 #[test]
 fn insert_transform_transaction_undoes_without_changing_block_identity() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let handle;
     {
@@ -3203,7 +3203,7 @@ fn insert_transform_transaction_undoes_without_changing_block_identity() {
 
 #[test]
 fn system_variables_change_without_command_reentry() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     assert_eq!(
@@ -3263,7 +3263,7 @@ fn system_variables_change_without_command_reentry() {
 
 #[test]
 fn xdata_record_round_trips_and_registers_appid() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let mut host = HostSession::new(&mut app, 0);
     let h = host.add_entity(EntityType::Point(Point::new()));
 
@@ -3293,7 +3293,7 @@ fn xdata_record_round_trips_and_registers_appid() {
 #[test]
 fn plugin_state_round_trips_through_hostapi_trait() {
     use ocs_plugin_api::host::{self, HostApi};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let mut session = HostSession::new(&mut app, 0);
     let host: &mut dyn HostApi = &mut session;
 
@@ -3315,7 +3315,7 @@ fn plugin_state_round_trips_through_hostapi_trait() {
 #[test]
 fn ensure_plugin_state_type_mismatch_does_not_panic() {
     use ocs_plugin_api::host::{self, HostApi};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let mut session = HostSession::new(&mut app, 0);
     let host: &mut dyn HostApi = &mut session;
     let _ = host::ensure_plugin_state(host, "opencad.demo", || 7u32);
@@ -3361,7 +3361,7 @@ impl ocs_plugin_api::host::InteractiveCommand for PlacePoint {
 
 #[test]
 fn plugin_interactive_command_drives_host_flow() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut app, 0);
@@ -3413,10 +3413,10 @@ impl ocs_plugin_api::host::InteractiveCommand for CollectPoints {
 fn app_collecting_two_points(
     steps_back: bool,
 ) -> (
-    OpenCADStudio,
+    Tascad,
     std::sync::Arc<std::sync::Mutex<Vec<[f64; 3]>>>,
 ) {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut app, 0);
@@ -3546,7 +3546,7 @@ impl ocs_plugin_api::host::InteractiveCommand for PreviewArc {
 
 #[test]
 fn plugin_cursor_move_preview_wires() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
 
     // 1. Polyline default color (None -> CYAN)
@@ -3650,7 +3650,7 @@ impl ocs_plugin_api::host::InteractiveCommand for PickThenMark {
 
 #[test]
 fn plugin_object_pick_routes_to_command() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let target = {
         let mut host = HostSession::new(&mut app, 0);
@@ -3675,7 +3675,7 @@ fn plugin_object_pick_routes_to_command() {
 #[test]
 fn host_document_reader_sees_entities() {
     use ocs_plugin_api::host::ReaderEntityKind;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     host.add_entity(document::EntityType::Point(document::entities::Point::at(
@@ -3690,7 +3690,7 @@ fn host_document_reader_sees_entities() {
 
 #[test]
 fn host_document_view_publish_and_read_shared() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let info = host.document_view().unwrap();
@@ -3712,7 +3712,7 @@ fn host_document_view_publish_and_read_shared() {
 /// handle, read it back, and remove it.
 #[test]
 fn document_reader_to_xdata_roundtrip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let h = host.add_entity(EntityType::Point(Point::at(document::types::Vector3::new(
@@ -3743,7 +3743,7 @@ fn document_reader_to_xdata_roundtrip() {
 /// memory, then write and read-back XDATA through the normal HostApi RPCs.
 #[test]
 fn shared_document_view_read_then_write_xdata_roundtrip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let info = host.document_view().unwrap();
@@ -3777,7 +3777,7 @@ mod layer_management;
 
 #[test]
 fn entity_creation_with_novel_layer_refreshes_gui() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
 
     // Verify DYNAMIC_PLUGIN_LINES does not exist initially
@@ -3860,7 +3860,7 @@ fn entity_creation_with_novel_layer_refreshes_gui() {
 
 #[test]
 fn plugin_execute_command() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -4000,7 +4000,7 @@ fn staging_plan_chain() -> ocs_plugin_api::host::ParametricChain {
 
 #[test]
 fn parametric_staging_is_reference_only_in_one_undo_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let chain = staging_plan_chain();
     let handles;
@@ -4042,7 +4042,7 @@ fn parametric_staging_is_reference_only_in_one_undo_step() {
 
 #[test]
 fn parametric_staging_refusals_change_nothing_and_record_no_steps() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut broken = staging_plan_chain();
     let mut host = HostSession::new(&mut app, 0);
@@ -4106,7 +4106,7 @@ fn traverse_instance_for(tolerance: f64) -> ocs_plugin_api::host::PluginClassIns
 
 #[test]
 fn parametric_sample_is_a_pure_read() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let chain = staging_profile_chain();
     {
@@ -4131,7 +4131,7 @@ fn parametric_sample_is_a_pure_read() {
 
 #[test]
 fn parametric_validation_is_pure_and_rejects_a_hard_corner() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let chain = staging_profile_chain();
     let mut hard_corner = chain.clone();
@@ -4185,7 +4185,7 @@ fn parametric_validation_is_pure_and_rejects_a_hard_corner() {
 
 #[test]
 fn parametric_staging_joins_a_plugin_scope() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let plan = staging_plan_chain();
     let profile = staging_profile_chain();
@@ -4268,7 +4268,7 @@ fn grip_edit_restage_updates_the_display_set_in_place() {
     // handle and the write never touches it), and the XDATA identity
     // stamp survives because the honest lane bases the replacement on
     // the stamped clone and patches only geometry — no re-stamping.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let handles;
@@ -4482,7 +4482,7 @@ fn plugin_class_parameters_read_write_and_refuse() {
     // parameter writes through the record's (name, value) pair in ONE
     // undo step; unknown names, read-only rows, and unparseable values
     // refuse before any change.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let handles;
@@ -4625,7 +4625,7 @@ fn plugin_class_parameters_panel_binds_and_commits() {
     // The panel surface (API v14): a stamped selectable entity (the
     // v10/v12 lane's own anchor) rides its class's declared rows, and
     // the commit route writes the record row through the session pair.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let handle;
@@ -4719,7 +4719,7 @@ fn plugin_class_parameters_panel_binds_and_commits() {
     }
 
     // A selection without a registered class stamp renders no section.
-    let mut plain = OpenCADStudio::new_for_test();
+    let mut plain = Tascad::new_for_test();
     plain.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut plain, 0);
@@ -4741,7 +4741,7 @@ fn plugin_class_parameters_panel_binds_and_commits() {
 
 #[test]
 fn undo_group_keeps_execute_command_and_entity_writes_in_one_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     app.finish_all_pending_history();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -4803,7 +4803,7 @@ fn undo_group_keeps_execute_command_and_entity_writes_in_one_step() {
 fn undo_group_keeps_push_undo_snapshot_and_layer_commands_in_one_step() {
     use ocs_plugin_api::host::{LayerConfig, TableOperation};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     app.finish_all_pending_history();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -4885,7 +4885,7 @@ fn undo_group_keeps_push_undo_snapshot_and_layer_commands_in_one_step() {
 fn undo_group_survives_refused_block_table_operation() {
     use ocs_plugin_api::host::TableOperation;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     app.finish_all_pending_history();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -4947,7 +4947,7 @@ fn undo_group_keeps_interactive_plugin_command_commit_in_one_step() {
         }
     }
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     app.finish_all_pending_history();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -5005,7 +5005,7 @@ fn undo_group_keeps_interactive_plugin_command_commit_in_one_step() {
 fn script_command_bypasses_are_blocked() {
     use ocs_plugin_api::host::CommandRequest;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
 
     for blocked in [
@@ -5039,11 +5039,11 @@ fn script_command_bypasses_are_blocked() {
         assert!(!executed, "execute_command must reject `{blocked}`");
     }
 
-    assert!(OpenCADStudio::is_valid_py_resume_script("PY_RESUME 7 /tmp/a.py"));
-    assert!(!OpenCADStudio::is_valid_py_resume_script(
+    assert!(Tascad::is_valid_py_resume_script("PY_RESUME 7 /tmp/a.py"));
+    assert!(!Tascad::is_valid_py_resume_script(
         "PY_RESUME 7 /tmp/a.py\nQUIT"
     ));
-    assert!(!OpenCADStudio::is_valid_py_resume_script("QUIT"));
+    assert!(!Tascad::is_valid_py_resume_script("QUIT"));
 
     // CommandStep::Dispatch / CmdResult::Script coming from an active PLUGIN command
     // must be blocked even on denied verbs or when SCRIPTCOMMANDS = 0.
@@ -5087,7 +5087,7 @@ fn script_command_bypasses_are_blocked() {
 fn embed_picture_rejects_paths_outside_allowed_roots_and_escaping_symlinks() {
     use ocs_plugin_api::host::SolidOperation;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
 
     // 1x1 PNG bytes inside temp_dir should still be allowed by EmbedPicture checks

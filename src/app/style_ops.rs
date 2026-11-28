@@ -17,7 +17,7 @@
 //! when each manager was hand-copied: a dead New, a missing ribbon refresh, a
 //! style added without a handle (dropped on DWG save, issue #67).
 
-use super::OpenCADStudio;
+use super::Tascad;
 use document::objects::{MLineStyle, MultiLeaderStyle, ObjectType, TableStyle};
 use document::tables::{DimStyle, TextStyle};
 use document::types::Handle;
@@ -138,7 +138,7 @@ impl StyleKind {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     // ── Queries ────────────────────────────────────────────────────────────
 
     /// All style names for `kind`, in display order (object-backed styles are
@@ -1688,7 +1688,7 @@ pub(super) struct ScaleStage {
     materialized: bool,
 }
 
-impl OpenCADStudio {
+impl Tascad {
     fn capture_scale_state(&self) -> ScaleSnapshot {
         let i = self.active_tab;
         let doc = &self.tabs[i].scene.document;
@@ -1827,12 +1827,12 @@ impl OpenCADStudio {
 #[cfg(test)]
 mod rename_follow_tests {
     // #42: renaming a text style must follow into dimstyle dimtxsty.
-    use super::{OpenCADStudio, StyleKind};
+    use super::{Tascad, StyleKind};
     use document::tables::{DimStyle, TextStyle};
 
     #[test]
     fn text_rename_follows_dimtxsty() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut ts = TextStyle::new("OLD");

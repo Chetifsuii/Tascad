@@ -1,13 +1,13 @@
 //! TEXTLAYER: the layer new TEXT and MTEXT go on. Kept in the drawing's
 //! variable dictionary; empty means the current layer.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use document::Handle;
 use iced::Task;
 
 const NAME: &str = "TEXTLAYER";
 
-impl OpenCADStudio {
+impl Tascad {
     /// TEXTLAYER of drawing `i`, `None` for the current layer.
     pub(crate) fn text_layer(&self, i: usize) -> Option<String> {
         crate::io::drawing_variable(&self.tabs[i].scene.document, NAME)

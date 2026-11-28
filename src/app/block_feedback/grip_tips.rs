@@ -61,7 +61,7 @@ fn description(
     })
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn dynamic_grip_tip(&self, handle: Handle, id: usize) -> Option<String> {
         if !self.block_editor_preferences.grip_tips {
             return None;

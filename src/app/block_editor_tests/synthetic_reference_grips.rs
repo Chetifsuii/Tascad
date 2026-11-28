@@ -25,8 +25,8 @@ fn drawing(
     name: &str,
     entities: Vec<EntityType>,
     second: impl FnOnce(&mut Insert),
-) -> (OpenCADStudio, Handle, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+) -> (Tascad, Handle, Handle) {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i]
@@ -43,7 +43,7 @@ fn drawing(
     (app, plain, placed)
 }
 
-fn definition_members(app: &OpenCADStudio, name: &str) -> Vec<Handle> {
+fn definition_members(app: &Tascad, name: &str) -> Vec<Handle> {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -54,7 +54,7 @@ fn definition_members(app: &OpenCADStudio, name: &str) -> Vec<Handle> {
         .clone()
 }
 
-fn save_and_close(app: &mut OpenCADStudio) {
+fn save_and_close(app: &mut Tascad) {
     let _ = app.dispatch_command("BSAVE");
     let _ = app.dispatch_command("BCLOSE");
     assert!(app.tabs[app.active_tab].active_block_edit.is_none());
@@ -63,7 +63,7 @@ fn save_and_close(app: &mut OpenCADStudio) {
 /// A swing door: a 70 x 4 leaf hinged at the origin, its 90 degree swing arc
 /// and a short jamb. A one-grip Linear "Thickness" parameter runs from the
 /// hinge across the leaf and stretches the leaf's far edge.
-fn swing_door() -> (OpenCADStudio, Handle, Handle, i32) {
+fn swing_door() -> (Tascad, Handle, Handle, i32) {
     let entities = vec![
         line((0., 0.), (70., 0.)),
         line((70., 0.), (70., 4.)),
@@ -123,7 +123,7 @@ fn swing_door() -> (OpenCADStudio, Handle, Handle, i32) {
 /// A two-grip Linear "Width" parameter spans the opening; one Stretch follows
 /// the end grip over the right jamb and another follows the base grip over
 /// the left jamb.
-fn window() -> (OpenCADStudio, Handle, Handle, i32) {
+fn window() -> (Tascad, Handle, Handle, i32) {
     let entities = vec![
         line((0., 0.), (0., 10.)),
         line((100., 0.), (100., 10.)),
@@ -195,7 +195,7 @@ fn window() -> (OpenCADStudio, Handle, Handle, i32) {
     (app, plain, mirrored, id)
 }
 
-fn select(app: &mut OpenCADStudio, insert: Handle) {
+fn select(app: &mut Tascad, insert: Handle) {
     let i = app.active_tab;
     app.tabs[i].scene.selected.clear();
     app.tabs[i].scene.select_entity(insert, true);
@@ -203,7 +203,7 @@ fn select(app: &mut OpenCADStudio, insert: Handle) {
     app.refresh_properties();
 }
 
-fn grip(app: &mut OpenCADStudio, insert: Handle, id: i32, role: usize) -> crate::scene::GripDef {
+fn grip(app: &mut Tascad, insert: Handle, id: i32, role: usize) -> crate::scene::GripDef {
     select(app, insert);
     let wanted = runtime::id(id, role).unwrap();
     app.tabs[app.active_tab]
@@ -216,7 +216,7 @@ fn grip(app: &mut OpenCADStudio, insert: Handle, id: i32, role: usize) -> crate:
 
 /// Drags the grip `distance` units along its own direction and returns the
 /// requested world target.
-fn drag(app: &mut OpenCADStudio, insert: Handle, id: i32, role: usize, distance: f64) -> DVec3 {
+fn drag(app: &mut Tascad, insert: Handle, id: i32, role: usize, distance: f64) -> DVec3 {
     let start = grip(app, insert, id, role);
     let target = start.world + start.dir.expect("linear grips have a direction") * distance;
     assert!(app.start_test_action_grip(insert, start.id));
@@ -261,7 +261,7 @@ fn assert_lines(actual: &[(DVec3, DVec3)], expected: &[((f64, f64), (f64, f64))]
     }
 }
 
-fn block_name(app: &OpenCADStudio, insert: Handle) -> String {
+fn block_name(app: &Tascad, insert: Handle) -> String {
     match app.tabs[app.active_tab].scene.document.get_entity(insert) {
         Some(EntityType::Insert(reference)) => reference.block_name.clone(),
         _ => panic!(),
@@ -426,7 +426,7 @@ fn synthetic_window_grip_edits_persist_through_dwg_and_dxf() {
                 let context = format!("{extension} mirrored={mirrored} role={role}");
                 let bytes = crate::io::save_to_bytes(&changed, extension, changed.version).unwrap();
                 let saved = crate::io::load_bytes(&format!("window.{extension}"), bytes).unwrap();
-                let mut reopened = OpenCADStudio::new_for_test();
+                let mut reopened = Tascad::new_for_test();
                 let j = reopened.active_tab;
                 reopened.tabs[j].scene.document = saved;
                 let restored = grip(&mut reopened, insert, id, role);
@@ -461,7 +461,7 @@ fn synthetic_window_grip_edits_persist_through_dwg_and_dxf() {
 
 /// A synthetic coupled-flip block with two orthogonal Flip parameters and a Linear parameter
 /// driving a Stretch action.
-fn coupled_flip_synthetic() -> (OpenCADStudio, Handle, i32, i32, i32) {
+fn coupled_flip_synthetic() -> (Tascad, Handle, i32, i32, i32) {
     let entities = vec![
         line((0., 0.), (100., 0.)),
         line((100., 0.), (100., 20.)),
@@ -560,7 +560,7 @@ fn coupled_flip_synthetic() -> (OpenCADStudio, Handle, i32, i32, i32) {
 }
 
 fn assert_coupled_geometry(
-    app: &OpenCADStudio,
+    app: &Tascad,
     insert: Handle,
     width: f64,
     vertical: bool,
@@ -585,7 +585,7 @@ fn assert_coupled_geometry(
     );
 }
 
-fn toggle(app: &mut OpenCADStudio, insert: Handle, id: i32) {
+fn toggle(app: &mut Tascad, insert: Handle, id: i32) {
     let before = grip(app, insert, id, 0);
     assert_eq!(before.shape, crate::scene::model::object::GripShape::Arrow);
     assert!(app.start_test_action_grip(insert, before.id));
@@ -633,7 +633,7 @@ fn synthetic_coupled_flip_workflow_and_linear_stretch_roundtrip() {
                 bytes,
             )
             .unwrap();
-            let mut reopened = OpenCADStudio::new_for_test();
+            let mut reopened = Tascad::new_for_test();
             let j = reopened.active_tab;
             reopened.tabs[j].scene.document = loaded;
             assert!(
@@ -659,7 +659,7 @@ fn synthetic_coupled_flip_workflow_and_linear_stretch_roundtrip() {
     }
 }
 
-fn assert_window_arc(app: &OpenCADStudio, insert: Handle, center: DVec3, radius: f64) {
+fn assert_window_arc(app: &Tascad, insert: Handle, center: DVec3, radius: f64) {
     let (_, arcs) = geometry(&app.tabs[app.active_tab].scene.document, insert);
     assert_eq!(arcs.len(), 1);
     assert!(
@@ -714,7 +714,7 @@ fn synthetic_window_scale_grips_refresh_reload_reset_and_continue() {
             let doc = &app.tabs[i].scene.document;
             let bytes = crate::io::save_to_bytes(doc, ext, doc.version).unwrap();
             let loaded = crate::io::load_bytes(&format!("synthetic.{ext}"), bytes).unwrap();
-            let mut reopened = OpenCADStudio::new_for_test();
+            let mut reopened = Tascad::new_for_test();
             let j = reopened.active_tab;
             reopened.tabs[j].scene.document = loaded;
             drag(&mut reopened, insert, id, 1, 20.);
@@ -794,7 +794,7 @@ fn synthetic_basepoint_stretch_grips_survive_finalized_open_and_continue() {
                 bytes,
             )
             .unwrap();
-            let mut reopened = OpenCADStudio::new_for_test();
+            let mut reopened = Tascad::new_for_test();
             let j = reopened.active_tab;
             reopened.tabs[j].scene.document = loaded;
             let actual = grip(&mut reopened, insert, id, 0).world;

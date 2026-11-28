@@ -3,10 +3,10 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::ui::title_bar::{DoubleClick, TitleBarMsg};
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn on_title_bar(&mut self, msg: TitleBarMsg) -> Task<Message> {
         let Some(id) = self.main_window else {
             return Task::none();
@@ -54,11 +54,11 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
     use crate::ui::title_bar::TitleBarMsg;
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.main_window = Some(iced::window::Id::unique());
         // As in the app, where the ribbon reads it from `title_bar::drawn`.
         app.ribbon.set_in_title_bar(app.draws_title_bar());

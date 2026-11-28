@@ -7,8 +7,8 @@ use document::entities::{EntityType, MText};
 use document::objects::{Dictionary, ObjectContextKind, ObjectType, Scale};
 use document::types::Vector3;
 use document::{Document, DxfVersion, Handle};
-use OpenCADStudio::io;
-use OpenCADStudio::scene::annotative;
+use Tascad::io;
+use Tascad::scene::annotative;
 
 #[test]
 fn empty_annotation_scales_is_not_annotative() {
@@ -242,7 +242,7 @@ fn object_scale_membership_add_remove_roundtrips() {
 fn dimension_context_fit_overrides_reach_the_drawn_dimension() {
     use document::entities::{Dimension, DimensionLinear};
     use document::xdata::XDataValue;
-    use OpenCADStudio::entities::dim_override as ov;
+    use Tascad::entities::dim_override as ov;
 
     let mut doc = Document::with_version(DxfVersion::AC1032);
     let dim = DimensionLinear::new(Vector3::new(0.0, 0.0, 0.0), Vector3::new(150.0, 0.0, 0.0));

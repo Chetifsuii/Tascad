@@ -1,6 +1,6 @@
 use super::*;
 
-fn prompt_of(app: &OpenCADStudio, i: usize) -> String {
+fn prompt_of(app: &Tascad, i: usize) -> String {
     app.tabs[i]
         .active_cmd
         .as_ref()
@@ -9,7 +9,7 @@ fn prompt_of(app: &OpenCADStudio, i: usize) -> String {
         .to_string()
 }
 
-fn options_of(app: &OpenCADStudio, i: usize) -> Vec<String> {
+fn options_of(app: &Tascad, i: usize) -> Vec<String> {
     app.tabs[i]
         .active_cmd
         .as_ref()
@@ -22,7 +22,7 @@ fn options_of(app: &OpenCADStudio, i: usize) -> Vec<String> {
 
 /// A definition carrying one Linear parameter, whose name is read back rather
 /// than assumed.
-fn linear_action_fixture() -> (OpenCADStudio, Handle, String) {
+fn linear_action_fixture() -> (Tascad, Handle, String) {
     let (mut app, reference) = fixture();
     begin(&mut app, reference);
     let _ = app.dispatch_command("BACTIONBARMODE 0");

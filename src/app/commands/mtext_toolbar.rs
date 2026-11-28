@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicI16, Ordering};
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 
 static MODE: AtomicI16 = AtomicI16::new(2);
 
@@ -21,7 +21,7 @@ pub(crate) fn set_mtext_toolbar(value: i16) {
     MODE.store(value.clamp(0, 2), Ordering::Relaxed);
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Whether the in-place editor shows its floating toolbar now.
     pub(in crate::app) fn mtext_toolbar_shown(&self) -> bool {
         match mtext_toolbar() {

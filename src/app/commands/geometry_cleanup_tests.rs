@@ -1,4 +1,4 @@
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::modules::manage::geometry_cleanup_settings::{CleanupSettings, SAMPLE_GCS};
 use crate::ui::dock::PanelId;
 use crate::ui::window::geometry_cleanup::{ErrorType, Finding, Fix, GeometryCleanupMsg};
@@ -8,20 +8,20 @@ use document::{EntityType, Handle};
 use ocs_geom::geom2d::cleanup::AngleErrorKind::{self, Absolute, Relative};
 use ocs_geom::geom2d::cleanup::EndErrorKind;
 
-fn app() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (Tascad, usize) {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
     (app, i)
 }
 
-fn add(app: &mut OpenCADStudio, entity: EntityType) -> Handle {
+fn add(app: &mut Tascad, entity: EntityType) -> Handle {
     let i = app.active_tab;
     app.tabs[i].scene.add_entity(entity)
 }
 
-fn line(app: &mut OpenCADStudio, a: [f64; 2], b: [f64; 2]) -> Handle {
+fn line(app: &mut Tascad, a: [f64; 2], b: [f64; 2]) -> Handle {
     add(
         app,
         EntityType::Line(Line::from_points(
@@ -31,7 +31,7 @@ fn line(app: &mut OpenCADStudio, a: [f64; 2], b: [f64; 2]) -> Handle {
     )
 }
 
-fn ends(app: &OpenCADStudio, handle: Handle) -> [[f64; 2]; 2] {
+fn ends(app: &Tascad, handle: Handle) -> [[f64; 2]; 2] {
     match app.tabs[app.active_tab].scene.document.get_entity(handle) {
         Some(EntityType::Line(line)) => [[line.start.x, line.start.y], [line.end.x, line.end.y]],
         other => panic!("expected a line, found {other:?}"),
@@ -43,13 +43,13 @@ fn near(a: [f64; 2], b: [f64; 2]) -> bool {
 }
 
 /// Scan `objects` as Select Objects does.
-fn scan(app: &mut OpenCADStudio, objects: &[Handle]) -> Vec<Finding> {
+fn scan(app: &mut Tascad, objects: &[Handle]) -> Vec<Finding> {
     let list: Vec<String> = objects.iter().map(|h| format!("{:X}", h.value())).collect();
     let _ = app.dispatch_command(&format!("_GEOMETRYCLEANUPSCAN {}", list.join(",")));
     findings(app)
 }
 
-fn findings(app: &OpenCADStudio) -> Vec<Finding> {
+fn findings(app: &Tascad) -> Vec<Finding> {
     app.geometry_cleanup
         .scan
         .as_ref()
@@ -57,7 +57,7 @@ fn findings(app: &OpenCADStudio) -> Vec<Finding> {
         .unwrap_or_default()
 }
 
-fn fix(app: &mut OpenCADStudio, kind: impl Into<ErrorType>, fix: Fix) {
+fn fix(app: &mut Tascad, kind: impl Into<ErrorType>, fix: Fix) {
     let kind = kind.into();
     let index = findings(app)
         .iter()
@@ -71,7 +71,7 @@ fn fix(app: &mut OpenCADStudio, kind: impl Into<ErrorType>, fix: Fix) {
 /// A wall (x = 10), a line 0.4 past it, a line 0.3 short of it, and two
 /// lines whose ends are 0.2 apart. The mean length is 51.98, so the
 /// proposed tolerance (1% of it) is 0.5198.
-fn errors_drawing(app: &mut OpenCADStudio) -> [Handle; 5] {
+fn errors_drawing(app: &mut Tascad) -> [Handle; 5] {
     let wall = line(app, [10.0, -100.0], [10.0, 100.0]);
     let over = line(app, [0.0, 50.0], [10.4, 50.0]);
     let under = line(app, [0.0, -50.0], [9.7, -50.0]);
@@ -311,13 +311,13 @@ fn picking_an_error_selects_its_objects() {
 }
 
 /// Open the palette and scan `objects` in it.
-fn open_and_scan(app: &mut OpenCADStudio, objects: &[Handle]) {
+fn open_and_scan(app: &mut Tascad, objects: &[Handle]) {
     let _ = app.dispatch_command("GEOMETRYCLEANUPOPEN");
     scan(app, objects);
 }
 
 /// Move a line by hand, outside the palette.
-fn shift(app: &mut OpenCADStudio, handle: Handle, dx: f64) {
+fn shift(app: &mut Tascad, handle: Handle, dx: f64) {
     let i = app.active_tab;
     if let Some(EntityType::Line(line)) = app.tabs[i].scene.document.get_entity_mut(handle) {
         line.start.x += dx;
@@ -393,13 +393,13 @@ fn a_closed_palette_does_not_scan_again() {
     assert_eq!(findings(&app), before);
 }
 
-fn picked(app: &OpenCADStudio) -> Option<Finding> {
+fn picked(app: &Tascad) -> Option<Finding> {
     app.geometry_cleanup
         .picked
         .map(|index| findings(app)[index])
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<Handle> {
+fn selected(app: &Tascad) -> Vec<Handle> {
     let mut handles: Vec<Handle> = app.tabs[app.active_tab]
         .scene
         .selected
@@ -476,7 +476,7 @@ fn opening_the_palette_scans_the_selected_objects_only_when_there_are_some() {
 #[test]
 fn folding_a_type_again_unfolds_it() {
     let (mut app, _) = app();
-    let fold = |app: &mut OpenCADStudio| {
+    let fold = |app: &mut Tascad| {
         let _ = app.update(Message::GeometryCleanup(GeometryCleanupMsg::Fold(
             ErrorType::Gap,
         )));
@@ -707,7 +707,7 @@ fn without_saved_settings_each_type_uses_the_proposed_tolerance() {
     assert_eq!(tolerances.gap, tolerances.undershoot);
 }
 
-fn settings_msg(app: &mut OpenCADStudio, m: GeometryCleanupMsg) {
+fn settings_msg(app: &mut Tascad, m: GeometryCleanupMsg) {
     let _ = app.update(Message::GeometryCleanup(m));
 }
 
@@ -718,7 +718,7 @@ fn scratch(name: &str) -> std::path::PathBuf {
     dir
 }
 
-fn shown_kinds(app: &OpenCADStudio) -> Vec<EndErrorKind> {
+fn shown_kinds(app: &Tascad) -> Vec<EndErrorKind> {
     let dialog = app.geometry_cleanup.dialog.as_ref().expect("the dialog");
     dialog.rows.iter().map(|(kind, _)| *kind).collect()
 }
@@ -821,7 +821,7 @@ fn the_proposed_tolerance_is_put_in_the_box_and_a_removed_type_can_be_added_back
         &mut app,
         GeometryCleanupMsg::SettingsUseProposed(EndErrorKind::Gap),
     );
-    let gap = |app: &OpenCADStudio| {
+    let gap = |app: &Tascad| {
         let dialog = app.geometry_cleanup.dialog.as_ref().unwrap();
         dialog.parsed().unwrap().tolerance(EndErrorKind::Gap)
     };
@@ -1005,13 +1005,13 @@ fn a_typed_tolerance_changes_only_its_own_type() {
 }
 
 /// A line from `from`, `length` long, at `degrees`.
-fn at(app: &mut OpenCADStudio, from: [f64; 2], degrees: f64, length: f64) -> Handle {
+fn at(app: &mut Tascad, from: [f64; 2], degrees: f64, length: f64) -> Handle {
     let (sin, cos) = degrees.to_radians().sin_cos();
     line(app, from, [from[0] + length * cos, from[1] + length * sin])
 }
 
 /// The direction of a line in degrees, and its length.
-fn direction(app: &OpenCADStudio, handle: Handle) -> (f64, f64) {
+fn direction(app: &Tascad, handle: Handle) -> (f64, f64) {
     let [a, b] = ends(app, handle);
     (
         (b[1] - a[1]).atan2(b[0] - a[0]).to_degrees(),
@@ -1019,7 +1019,7 @@ fn direction(app: &OpenCADStudio, handle: Handle) -> (f64, f64) {
     )
 }
 
-fn fixes_of(app: &OpenCADStudio, kind: ErrorType) -> Vec<Fix> {
+fn fixes_of(app: &Tascad, kind: ErrorType) -> Vec<Fix> {
     findings(app)
         .iter()
         .find(|f| f.kind == kind)
@@ -1067,7 +1067,7 @@ fn rotate_at_end_keeps_the_end_that_meets_a_wall_and_comes_first() {
 }
 
 /// Two lines that meet at 88.5°: 9.1 long at 23°, then 6.7 long at 111.5°.
-fn corner_drawing(app: &mut OpenCADStudio) -> [Handle; 2] {
+fn corner_drawing(app: &mut Tascad) -> [Handle; 2] {
     let long = at(app, [-4.3, 2.6], 23.0, 9.1);
     let meet = ends(app, long)[1];
     let short = at(app, meet, 111.5, 6.7);
@@ -1264,7 +1264,7 @@ fn the_title_bar_close_of_the_settings_dialog_drops_its_changes() {
 }
 
 /// The dialog's settings, which must be complete.
-fn dialog_settings(app: &OpenCADStudio) -> CleanupSettings {
+fn dialog_settings(app: &Tascad) -> CleanupSettings {
     app.geometry_cleanup
         .dialog
         .as_ref()
@@ -1474,14 +1474,14 @@ fn a_changed_angle_row_keeps_the_fields_that_ocs_does_not_know() {
 }
 
 /// A LWPOLYLINE through `points`.
-fn path(app: &mut OpenCADStudio, points: &[[f64; 2]], closed: bool) -> Handle {
+fn path(app: &mut Tascad, points: &[[f64; 2]], closed: bool) -> Handle {
     let mut polyline =
         LwPolyline::from_points(points.iter().map(|p| Vector2::new(p[0], p[1])).collect());
     polyline.is_closed = closed;
     add(app, EntityType::LwPolyline(polyline))
 }
 
-fn vertices(app: &OpenCADStudio, handle: Handle) -> Vec<[f64; 2]> {
+fn vertices(app: &Tascad, handle: Handle) -> Vec<[f64; 2]> {
     match app.tabs[app.active_tab].scene.document.get_entity(handle) {
         Some(EntityType::LwPolyline(polyline)) => polyline
             .vertices
@@ -1597,7 +1597,7 @@ fn the_closing_segment_of_a_closed_polyline_turns_both_its_vertices() {
 
 /// An elliptical arc on the ellipse with radii 10 (along X) and 5 at the
 /// origin.
-fn elliptical(app: &mut OpenCADStudio, start: f64, end: f64) -> Handle {
+fn elliptical(app: &mut Tascad, start: f64, end: f64) -> Handle {
     let mut ellipse = document::entities::Ellipse::from_center_axes(
         Vector3::new(0.0, 0.0, 0.0),
         Vector3::new(10.0, 0.0, 0.0),
@@ -1608,7 +1608,7 @@ fn elliptical(app: &mut OpenCADStudio, start: f64, end: f64) -> Handle {
     add(app, EntityType::Ellipse(ellipse))
 }
 
-fn parameters(app: &OpenCADStudio, handle: Handle) -> (f64, f64) {
+fn parameters(app: &Tascad, handle: Handle) -> (f64, f64) {
     match app.tabs[app.active_tab].scene.document.get_entity(handle) {
         Some(EntityType::Ellipse(ellipse)) => (ellipse.start_parameter, ellipse.end_parameter),
         other => panic!("{other:?}"),
@@ -1709,7 +1709,7 @@ fn a_whole_ellipse_is_not_read() {
 }
 
 /// A 2D POLYLINE through `points`.
-fn heavy(app: &mut OpenCADStudio, points: &[[f64; 2]], fit: bool) -> Handle {
+fn heavy(app: &mut Tascad, points: &[[f64; 2]], fit: bool) -> Handle {
     let mut polyline = document::entities::Polyline2D::new();
     for p in points {
         polyline.add_vertex(document::entities::Vertex2D::new(Vector3::new(
@@ -1722,7 +1722,7 @@ fn heavy(app: &mut OpenCADStudio, points: &[[f64; 2]], fit: bool) -> Handle {
     add(app, EntityType::Polyline2D(polyline))
 }
 
-fn heavy_vertices(app: &OpenCADStudio, handle: Handle) -> Vec<[f64; 2]> {
+fn heavy_vertices(app: &Tascad, handle: Handle) -> Vec<[f64; 2]> {
     match app.tabs[app.active_tab].scene.document.get_entity(handle) {
         Some(EntityType::Polyline2D(polyline)) => polyline
             .vertices
@@ -1771,11 +1771,11 @@ fn a_fit_2d_polyline_is_not_read() {
     ));
 }
 
-fn cleanup_msg(app: &mut OpenCADStudio, m: GeometryCleanupMsg) {
+fn cleanup_msg(app: &mut Tascad, m: GeometryCleanupMsg) {
     let _ = app.update(Message::GeometryCleanup(m));
 }
 
-fn kept(app: &OpenCADStudio) -> Vec<Finding> {
+fn kept(app: &Tascad) -> Vec<Finding> {
     app.geometry_cleanup
         .scan
         .as_ref()
@@ -1783,7 +1783,7 @@ fn kept(app: &OpenCADStudio) -> Vec<Finding> {
         .unwrap_or_default()
 }
 
-fn index_of(app: &OpenCADStudio, kind: ErrorType) -> usize {
+fn index_of(app: &Tascad, kind: ErrorType) -> usize {
     findings(app)
         .iter()
         .position(|finding| finding.kind == kind)
@@ -1999,7 +1999,7 @@ fn a_relative_angle_is_kept_for_its_own_pair_of_lines() {
         [80.0 - 50.0 * tilt.sin(), 50.0 * tilt.cos()],
     );
     let objects = [base, a, b];
-    let relative = |app: &OpenCADStudio| {
+    let relative = |app: &Tascad| {
         findings(app)
             .into_iter()
             .filter(|f| f.kind == ErrorType::RelativeAngle)
@@ -2014,7 +2014,7 @@ fn a_relative_angle_is_kept_for_its_own_pair_of_lines() {
 
 /// The errors drawing in the open palette, scanned, with the view zoomed
 /// to it.
-fn markers_drawing(app: &mut OpenCADStudio) -> [Handle; 5] {
+fn markers_drawing(app: &mut Tascad) -> [Handle; 5] {
     let objects = errors_drawing(app);
     let _ = app.dispatch_command("GEOMETRYCLEANUPOPEN");
     scan(app, &objects);
@@ -2025,7 +2025,7 @@ fn markers_drawing(app: &mut OpenCADStudio) -> [Handle; 5] {
     objects
 }
 
-fn marker_of(app: &OpenCADStudio, kind: ErrorType) -> (usize, iced::Point) {
+fn marker_of(app: &Tascad, kind: ErrorType) -> (usize, iced::Point) {
     let index = index_of(app, kind);
     let at = app
         .geometry_cleanup_markers(app.active_tab)
@@ -2271,7 +2271,7 @@ fn the_preview_of_a_repair_that_the_error_does_not_offer_shows_nothing() {
     assert!(scene.preview_wires.is_empty());
 }
 
-fn view_of(app: &OpenCADStudio) -> (f64, f64, f32) {
+fn view_of(app: &Tascad) -> (f64, f64, f32) {
     let camera = app.tabs[app.active_tab].scene.camera.borrow();
     (camera.target.x, camera.target.y, camera.ortho_size())
 }

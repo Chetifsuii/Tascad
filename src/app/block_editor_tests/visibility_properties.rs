@@ -41,7 +41,7 @@ fn batch_visibility_properties_isolate_copies_and_reject_stale_states() {
     app.tabs[i].scene.select_entity(first, true);
     app.tabs[i].scene.select_entity(second, false);
     app.refresh_properties();
-    let row = |app: &OpenCADStudio| {
+    let row = |app: &Tascad| {
         app.tabs[i]
             .properties
             .sections
@@ -58,14 +58,14 @@ fn batch_visibility_properties_isolate_copies_and_reject_stale_states() {
             .unwrap()
     };
     let read = |doc: &document::Document, insert| {
-        let row = OpenCADStudio::visibility_property(doc, insert)
+        let row = Tascad::visibility_property(doc, insert)
             .unwrap_or_else(|| panic!("missing Visibility property for {insert}"));
         let PropValue::ChoiceWithTooltip { selected, .. } = row.value else {
             panic!()
         };
         selected
     };
-    let choose = |app: &mut OpenCADStudio, key, index| {
+    let choose = |app: &mut Tascad, key, index| {
         let _ = app.update(Message::PropBlockChoice { key, index });
     };
     let (key, selected) = row(&app);
@@ -151,7 +151,7 @@ fn block_visibility_reference_description_survives_state_history_and_drawing_rel
         app.tabs[i].selected_handle = Some(insert);
         app.refresh_properties();
         let source_before = app.tabs[source].scene.document.clone();
-        let row = OpenCADStudio::visibility_property(&app.tabs[i].scene.document, insert).unwrap();
+        let row = Tascad::visibility_property(&app.tabs[i].scene.document, insert).unwrap();
         let PropValue::ChoiceWithTooltip {
             selected,
             options,
@@ -169,9 +169,9 @@ fn block_visibility_reference_description_survives_state_history_and_drawing_rel
         });
         app.finish_pending_history(i);
         app.refresh_properties();
-        let read = |app: &OpenCADStudio| {
+        let read = |app: &Tascad| {
             let row =
-                OpenCADStudio::visibility_property(&app.tabs[i].scene.document, insert).unwrap();
+                Tascad::visibility_property(&app.tabs[i].scene.document, insert).unwrap();
             let PropValue::ChoiceWithTooltip {
                 selected, tooltip, ..
             } = row.value
@@ -196,7 +196,7 @@ fn block_visibility_reference_description_survives_state_history_and_drawing_rel
             let loaded =
                 crate::io::load_bytes(&format!("visibility-description.{extension}"), bytes)
                     .unwrap();
-            let row = OpenCADStudio::visibility_property(&loaded, insert).unwrap();
+            let row = Tascad::visibility_property(&loaded, insert).unwrap();
             // The existing DXF codec retains paragraph escapes in plain metadata.
             let expected = if extension == "dxf" {
                 DESCRIPTION.replace('\n', "\\P")
@@ -245,11 +245,11 @@ fn block_visibility_reference_description_survives_state_history_and_drawing_rel
         )
         .unwrap();
         assert!(
-            matches!(OpenCADStudio::visibility_property(&app.tabs[i].scene.document, insert).unwrap().value,
+            matches!(Tascad::visibility_property(&app.tabs[i].scene.document, insert).unwrap().value,
             PropValue::ChoiceWithTooltip { tooltip, .. } if tooltip.is_empty())
         );
         metadata::set_visible(&mut app.tabs[i].scene.document, def, parameter, false).unwrap();
-        assert!(OpenCADStudio::visibility_property(&app.tabs[i].scene.document, insert).is_none());
+        assert!(Tascad::visibility_property(&app.tabs[i].scene.document, insert).is_none());
     }
 }
 
@@ -487,7 +487,7 @@ fn synthetic_dynamic_and_static_references_audit_properties_and_grips() {
         app.tabs[i].selected_handle = Some(handle);
         app.refresh_properties();
         let grips = app.tabs[i].selected_grips.clone();
-        let visibility = OpenCADStudio::indexed_visibility_property(&doc, 0, handle);
+        let visibility = Tascad::indexed_visibility_property(&doc, 0, handle);
         for prop in properties::properties(&doc, None, 0, handle)
             .into_iter()
             .chain(visibility)
@@ -528,7 +528,7 @@ fn synthetic_dynamic_and_static_references_audit_properties_and_grips() {
                     for next in (0..options.len()).filter(|&next| next != selected) {
                         controls += 1;
                         let result = if prop.field == "dyn_visibility" {
-                            OpenCADStudio::stage_visibility_property(&doc, key, next)
+                            Tascad::stage_visibility_property(&doc, key, next)
                         } else {
                             properties::evaluate(&doc, None, key, properties::Input::Choice(next))
                         };

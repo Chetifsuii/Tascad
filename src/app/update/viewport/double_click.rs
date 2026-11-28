@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl Tascad {
     /// What a double-click on an object opens: a table cell, a constraint
     /// value, a text editor, HATCHEDIT, the attribute editor, or BEDIT /
     /// REFEDIT for a block. `None` when nothing under the cursor has an

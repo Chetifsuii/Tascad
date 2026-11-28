@@ -5,7 +5,7 @@
 //! closing the window keeps them as one undo step. Modify, New and Override
 //! edit a draft that only OK writes back.
 
-use crate::app::{Message, ModalKind, OpenCADStudio, StyleKind};
+use crate::app::{Message, ModalKind, Tascad, StyleKind};
 use crate::scene::creation_style::{dim_style_extras, set_dim_style_extras, DimStyleExtras};
 use crate::entities::dim_override;
 use crate::tr;
@@ -426,7 +426,7 @@ fn preview_texts(style: &DimStyle) -> PreviewTexts {
     texts
 }
 
-impl OpenCADStudio {
+impl Tascad {
     fn ds_style(&self, name: &str) -> Option<&DimStyle> {
         self.tabs[self.active_tab]
             .scene

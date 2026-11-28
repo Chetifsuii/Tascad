@@ -6,8 +6,8 @@ use document::entities::Line;
 use document::types::Vector3;
 use document::Handle;
 
-fn drawing() -> (OpenCADStudio, Handle, Handle, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing() -> (Tascad, Handle, Handle, Handle) {
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut line = |a: [f64; 2], b: [f64; 2]| {
@@ -31,12 +31,12 @@ fn drawing() -> (OpenCADStudio, Handle, Handle, Handle) {
     (app, inside, crossing, away)
 }
 
-fn feed(app: &mut OpenCADStudio, text: &str) {
+fn feed(app: &mut Tascad, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandSubmit);
 }
 
-fn exists(app: &OpenCADStudio, h: Handle) -> bool {
+fn exists(app: &Tascad, h: Handle) -> bool {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -82,19 +82,19 @@ fn erase_fence_takes_what_the_line_cuts() {
 }
 
 /// A left click at a world point, as the mouse gives it.
-fn click(app: &mut OpenCADStudio, x: f64, y: f64) {
+fn click(app: &mut Tascad, x: f64, y: f64) {
     let s = screen(app, x, y);
     let _ = app.update(Message::ViewportLeftPressAt(s));
     let _ = app.update(Message::ViewportLeftRelease);
 }
 
 /// The cursor moved over a world point.
-fn hover(app: &mut OpenCADStudio, x: f64, y: f64) {
+fn hover(app: &mut Tascad, x: f64, y: f64) {
     let s = screen(app, x, y);
     let _ = app.update(Message::ViewportMove(s));
 }
 
-fn screen(app: &OpenCADStudio, x: f64, y: f64) -> iced::Point {
+fn screen(app: &Tascad, x: f64, y: f64) -> iced::Point {
     let scene = &app.tabs[app.active_tab].scene;
     let (w, h) = scene.selection.borrow().view.vp_size;
     let b = scene.active_model_tile_bounds(w, h);
@@ -114,7 +114,7 @@ fn screen(app: &OpenCADStudio, x: f64, y: f64) -> iced::Point {
     iced::Point::new(s.x + b.x, s.y + b.y)
 }
 
-fn history(app: &OpenCADStudio) -> String {
+fn history(app: &Tascad) -> String {
     app.command_line
         .history
         .iter()
@@ -123,13 +123,13 @@ fn history(app: &OpenCADStudio) -> String {
         .join("\n")
 }
 
-fn selected(app: &OpenCADStudio, h: Handle) -> bool {
+fn selected(app: &Tascad, h: Handle) -> bool {
     app.tabs[app.active_tab].scene.selected.contains(&h)
 }
 
 /// Click a box corner in empty space with no command running, type the
 /// keyword, click the other vertices, Enter.
-fn implied_path(keyword: &str) -> (OpenCADStudio, Handle, Handle, Handle) {
+fn implied_path(keyword: &str) -> (Tascad, Handle, Handle, Handle) {
     let (mut app, inside, crossing, away) = drawing();
     click(&mut app, 2.0, 2.0);
     assert!(
@@ -186,7 +186,7 @@ fn a_box_clicked_at_select_objects_turns_into_a_fence() {
     assert!(exists(&app, away));
 }
 
-fn highlighted(app: &OpenCADStudio, h: Handle) -> bool {
+fn highlighted(app: &Tascad, h: Handle) -> bool {
     app.tabs[app.active_tab]
         .scene
         .box_hover_highlights()
@@ -272,7 +272,7 @@ fn escape_drops_a_path_and_its_highlights() {
 
 const BOX_PROMPT: &str = "Specify opposite corner or [Fence/WPolygon/CPolygon]:";
 
-fn option_keywords(app: &OpenCADStudio) -> Vec<String> {
+fn option_keywords(app: &Tascad) -> Vec<String> {
     app.command_line
         .step_options()
         .iter()
@@ -280,7 +280,7 @@ fn option_keywords(app: &OpenCADStudio) -> Vec<String> {
         .collect()
 }
 
-fn pinned_prompt(app: &OpenCADStudio) -> Option<String> {
+fn pinned_prompt(app: &Tascad) -> Option<String> {
     app.command_line
         .history
         .iter()
@@ -291,7 +291,7 @@ fn pinned_prompt(app: &OpenCADStudio) -> Option<String> {
 
 /// Whether the line the command line keeps and hangs the option buttons on
 /// is the box prompt.
-fn box_prompt_pinned(app: &OpenCADStudio) -> bool {
+fn box_prompt_pinned(app: &Tascad) -> bool {
     pinned_prompt(app).is_some_and(|text| text.ends_with(BOX_PROMPT))
 }
 

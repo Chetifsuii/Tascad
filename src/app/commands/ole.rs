@@ -3,13 +3,13 @@
 //! object's size, scales and aspect lock; editing an embedded document in
 //! its own program.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::entities::ole2frame::{self, FrameState};
 use document::{EntityType, Handle};
 use iced::Task;
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl Tascad {
     /// A double-clicked OLE package: its file is unpacked and opened in the
     /// program for its type, then watched; each save there embeds it again.
     /// `None` for an object that packages no file.
@@ -127,7 +127,7 @@ fn integer_range(name: &str) -> Option<(i16, i16, &'static str)> {
     })
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_ole(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let (verb, rest) = cmd.split_once(char::is_whitespace).unwrap_or((cmd, ""));
         let verb = verb.trim_start_matches(['_', '.']).to_ascii_uppercase();

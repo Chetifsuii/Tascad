@@ -50,7 +50,7 @@ fn read_attach_file(_path: &str) -> AttachFileRead {
     (None, 0)
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// DWFATTACH / DGNATTACH on the command line: with a file, from its
     /// sheet / model prompt; without one, from the path prompt.
     pub(super) fn start_underlay_attach(
@@ -999,13 +999,13 @@ mod xref_attach_read_tests {
 
     /// An app with a saved source drawing (one line) and a new host drawing
     /// as the current tab; the source's path.
-    fn source_and_host(stem: &str) -> (OpenCADStudio, String) {
+    fn source_and_host(stem: &str) -> (Tascad, String) {
         let dir =
             std::env::temp_dir().join(format!("ocs-xattach-read-{stem}-{}", std::process::id()));
         let _ = std::fs::create_dir_all(&dir);
         let source = dir.join(format!("{stem}.dwg"));
         let path = source.display().to_string().replace('\\', "/");
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         let _ = app.automation_op(&format!(r#"{{"op":"save","path":"{path}"}}"#));
@@ -1031,7 +1031,7 @@ mod xref_attach_read_tests {
         (request, entity)
     }
 
-    fn references(app: &OpenCADStudio, i: usize) -> usize {
+    fn references(app: &Tascad, i: usize) -> usize {
         app.tabs[i]
             .scene
             .document
@@ -1041,7 +1041,7 @@ mod xref_attach_read_tests {
             .count()
     }
 
-    fn inserts(app: &OpenCADStudio, i: usize) -> usize {
+    fn inserts(app: &Tascad, i: usize) -> usize {
         app.tabs[i]
             .scene
             .document
@@ -1066,7 +1066,7 @@ mod xref_attach_read_tests {
             ("source.ifccad", json.bytes()),
             ("source.dxf", dxf.as_slice()),
         ] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = Tascad::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             let (request, entity) = attach(name);
@@ -1120,7 +1120,7 @@ mod xref_attach_read_tests {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn probe_ifc_attach(app: &mut OpenCADStudio, path: &std::path::Path, storey: usize) -> document::Handle {
+    fn probe_ifc_attach(app: &mut Tascad, path: &std::path::Path, storey: usize) -> document::Handle {
         use crate::ui::window::{ifc_plan::IfcPlanMsg, import_dialogs::ImportDialogMsg};
         let before = references(app, app.active_tab);
         let task = app.dispatch_xref_attach(&format!("XATTACH \"{}\"", path.display()), app.active_tab).unwrap();
@@ -1178,7 +1178,7 @@ mod xref_attach_read_tests {
         let scratch = tempfile::tempdir().unwrap();
         let ifc = scratch.path().join("two-walls.ifc");
         std::fs::write(&ifc, crate::ifc_plan::TWO_WALLS_FIXTURE).unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let target = app.active_tab;
         let _ = app.update(Message::TabNew);
         let other = app.active_tab;
@@ -1419,7 +1419,7 @@ mod xref_attach_read_tests {
     }
 
     /// The ghost that the active command shows with the cursor at (5, 5).
-    fn ghost(app: &mut OpenCADStudio, i: usize) -> usize {
+    fn ghost(app: &mut Tascad, i: usize) -> usize {
         app.tabs[i].active_cmd.as_mut().map_or(0, |command| {
             command.on_preview_wires(DVec3::new(5.0, 5.0, 0.0)).len()
         })
@@ -1455,7 +1455,7 @@ mod xref_attach_read_tests {
             .display()
             .to_string()
             .replace('\\', "/");
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"INSUNITS 6"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);

@@ -3,29 +3,29 @@
 </p>
 
 <p align="center"><img src="../../assets/logo.svg" width="112" alt="Open-CAD-Studio-Logo"></p>
-<h1 align="center">Open CAD Studio</h1>
+<h1 align="center">Tascad</h1>
 <p align="center">Quelloffenes 2D-Zeichnen und 3D-Modellieren für Desktop und Web, entwickelt mit Rust.</p>
 
 <p align="center">
-  <a href="https://github.com/HakanSeven12/OpenCADStudio/releases/latest"><img alt="Neueste Version" src="https://img.shields.io/github/v/release/HakanSeven12/OpenCADStudio"></a>
-  <a href="https://github.com/HakanSeven12/OpenCADStudio/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/HakanSeven12/OpenCADStudio/total"></a>
-  <a href="https://github.com/HakanSeven12/OpenCADStudio/stargazers"><img alt="GitHub-Sterne" src="https://img.shields.io/github/stars/HakanSeven12/OpenCADStudio"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0-Lizenz" src="https://img.shields.io/github/license/HakanSeven12/OpenCADStudio"></a>
+  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="Neueste Version" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
+  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub-Sterne" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0-Lizenz" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.opencadstudio.com"><strong>Web-App starten</strong></a> ·
-  <a href="https://github.com/HakanSeven12/OpenCADStudio/releases/latest"><strong>Desktop-App herunterladen</strong></a> ·
-  <a href="https://github.com/HakanSeven12/OpenCADStudio/discussions"><strong>An Diskussionen teilnehmen</strong></a>
+  <a href="https://www.tascad.com"><strong>Web-App starten</strong></a> ·
+  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>Desktop-App herunterladen</strong></a> ·
+  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>An Diskussionen teilnehmen</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Arbeitsbereich von Open CAD Studio" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Arbeitsbereich von Tascad" width="100%"></p>
 
 ## Überblick
 
-Open CAD Studio ist eine plattformübergreifende Anwendung für technische Zeichnungen, Layoutarbeit und Volumenmodellierung. DWG- und DXF-Zeichnungen werden nativ gelesen und geschrieben; Desktop- und Browserversion nutzen denselben Bearbeitungskern.
+Tascad ist eine plattformübergreifende Anwendung für technische Zeichnungen, Layoutarbeit und Volumenmodellierung. DWG- und DXF-Zeichnungen werden nativ gelesen und geschrieben; Desktop- und Browserversion nutzen denselben Bearbeitungskern.
 
-Das Projekt wird aktiv entwickelt. Bewahre Sicherungskopien wichtiger Produktionszeichnungen auf und melde reproduzierbare Probleme über [GitHub Issues](https://github.com/HakanSeven12/OpenCADStudio/issues).
+Das Projekt wird aktiv entwickelt. Bewahre Sicherungskopien wichtiger Produktionszeichnungen auf und melde reproduzierbare Probleme über [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
 
 ## Höhepunkte
 
@@ -36,7 +36,7 @@ Das Projekt wird aktiv entwickelt. Bewahre Sicherungskopien wichtiger Produktion
 - **GPU-Darstellung** — beschleunigte 2D- und 3D-Ansichten über `wgpu` mit orthografischen und perspektivischen Kameras.
 - **Erweiterbare Abläufe** — native Plugins, Befehlsskripte, Konvertierung ohne Oberfläche und zeilenbasierte JSON-Automatisierungs-API.
 
-<p align="center"><img src="../../site/modeling.png" alt="3D-Modell in Open CAD Studio" width="100%"></p>
+<p align="center"><img src="../../site/modeling.png" alt="3D-Modell in Tascad" width="100%"></p>
 
 ## Dateiabläufe
 
@@ -55,43 +55,43 @@ Das Projekt wird aktiv entwickelt. Bewahre Sicherungskopien wichtiger Produktion
 
 ## Desktop oder Web
 
-Nutze die [Web-App](https://www.opencadstudio.com) für sofortigen Zugriff ohne Installation. Zeichnungen werden im Browser ausgewählt und als lokale Downloads gespeichert.
+Nutze die [Web-App](https://www.tascad.com) für sofortigen Zugriff ohne Installation. Zeichnungen werden im Browser ausgewählt und als lokale Downloads gespeichert.
 
 Nutze die Desktop-Anwendung für native Dateizuordnungen, Vorschaubilder im Dateimanager, Systemdruck, PDF-Ausgabe, externe Plugins, Befehlsskripte und Automatisierung ohne Oberfläche. Veröffentlichungen sind für Windows, Linux und Apple-Silicon-macOS verfügbar.
 
 ## Installation
 
-Lade alle aktuellen Pakete von der [neuesten Version](https://github.com/HakanSeven12/OpenCADStudio/releases/latest) herunter.
+Lade alle aktuellen Pakete von der [neuesten Version](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest) herunter.
 
 ### Windows
 
 Wähle eines dieser signierten x86-64-Pakete:
 
-- `OpenCADStudio-*-windows-x86_64-installer.msi` — empfohlener Installer mit Startmenü-Verknüpfungen, DWG/DXF-Dateizuordnungen und Zeichnungsvorschauen.
-- `OpenCADStudio-*-windows-x86_64-portable.exe` — eigenständige Anwendung ohne Installation.
+- `Tascad-*-windows-x86_64-installer.msi` — empfohlener Installer mit Startmenü-Verknüpfungen, DWG/DXF-Dateizuordnungen und Zeichnungsvorschauen.
+- `Tascad-*-windows-x86_64-portable.exe` — eigenständige Anwendung ohne Installation.
 
 ### Linux
 
 Lade das x86-64-AppImage herunter, mache es ausführbar und starte es:
 
 ```bash
-chmod +x OpenCADStudio-*-linux-x86_64.AppImage
-./OpenCADStudio-*-linux-x86_64.AppImage
+chmod +x Tascad-*-linux-x86_64.AppImage
+./Tascad-*-linux-x86_64.AppImage
 ```
 
 ### macOS
 
 Das veröffentlichte macOS-Paket unterstützt Apple Silicon:
 
-1. `OpenCADStudio-*-macos-arm64.dmg` herunterladen.
-2. Image öffnen und `OpenCADStudio.app` nach **Applications** ziehen.
+1. `Tascad-*-macos-arm64.dmg` herunterladen.
+2. Image öffnen und `Tascad.app` nach **Applications** ziehen.
 3. Falls Gatekeeper den ersten Start blockiert, die App unter **System Settings → Privacy & Security** freigeben.
 
 Die Anwendung ist ad hoc signiert, wird derzeit aber nicht von Apple notarisiert.
 
 ## Sprachen
 
-Open CAD Studio kann der Systemsprache folgen oder eine dieser 23 Oberflächensprachen verwenden:
+Tascad kann der Systemsprache folgen oder eine dieser 23 Oberflächensprachen verwenden:
 
 > Arabisch · Brasilianisches Portugiesisch · Bulgarisch · Tschechisch · Niederländisch · Englisch · Finnisch · Französisch · Deutsch · Griechisch · Hindi · Ungarisch · Italienisch · Japanisch · Koreanisch · Laotisch · Polnisch · Russisch · Vereinfachtes Chinesisch · Spanisch · Traditionelles Chinesisch · Türkisch · Vietnamesisch
 
@@ -119,12 +119,12 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 Danach erstellen:
 
 ```bash
-git clone https://github.com/HakanSeven12/OpenCADStudio.git
-cd OpenCADStudio
-cargo build --release --bin OpenCADStudio
+git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+cd Tascad
+cargo build --release --bin Tascad
 ```
 
-Die erzeugte Binärdatei liegt unter `target/release/OpenCADStudio` (unter Windows `OpenCADStudio.exe`).
+Die erzeugte Binärdatei liegt unter `target/release/Tascad` (unter Windows `Tascad.exe`).
 
 ### Web
 
@@ -146,10 +146,10 @@ trunk serve
 Die Desktop-Binärdatei unterstützt einmalige Konvertierung und einen dauerhaften Server ohne Oberfläche:
 
 ```bash
-OpenCADStudio --export input.dwg output.dxf
-OpenCADStudio --serve
-OpenCADStudio --serve --port 4242
-OpenCADStudio --mcp
+Tascad --export input.dwg output.dxf
+Tascad --serve
+Tascad --serve --port 4242
+Tascad --mcp
 ```
 
 Der Server tauscht über Standardein-/ausgabe oder einen lokalen TCP-Socket je Zeile ein JSON-Objekt aus. Siehe [Automatisierungsanleitung](../automation/README.md).
@@ -173,24 +173,24 @@ Desktop-Plugins laufen in getrennten Prozessen und kommunizieren über die versi
 
 Fehlerberichte, fokussierte Pull Requests, Übersetzungen, Dokumentationsverbesserungen und Plugin-Beiträge sind willkommen.
 
-- Vor einem neuen Bericht bestehende [Issues](https://github.com/HakanSeven12/OpenCADStudio/issues) durchsuchen.
-- [Discussions](https://github.com/HakanSeven12/OpenCADStudio/discussions) für Fragen und Ideen verwenden.
+- Vor einem neuen Bericht bestehende [Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) durchsuchen.
+- [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) für Fragen und Ideen verwenden.
 - Schwachstellen gemäß der [Sicherheitsrichtlinie](../../SECURITY.md) vertraulich melden.
 
 ## Projektwachstum
 
-<a href="https://github.com/HakanSeven12/OpenCADStudio/stargazers">
+<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://www.opencadstudio.com/star-history-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://www.opencadstudio.com/star-history-light.svg">
-    <img alt="Sterne und Versionsdownloads von Open CAD Studio" src="https://www.opencadstudio.com/star-history-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
+    <img alt="Sterne und Versionsdownloads von Tascad" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
 ## Projekt unterstützen
 
-Wenn Open CAD Studio bei der Arbeit hilft, unterstütze die weitere Entwicklung über [GitHub Sponsors](https://github.com/sponsors/HakanSeven12) oder [Patreon](https://www.patreon.com/HakanSeven12).
+Wenn Tascad bei der Arbeit hilft, unterstütze die weitere Entwicklung über [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) oder [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER).
 
 ## Lizenz
 
-Open CAD Studio wird unter der [GNU General Public License v3.0](../../LICENSE) bereitgestellt.
+Tascad wird unter der [GNU General Public License v3.0](../../LICENSE) bereitgestellt.

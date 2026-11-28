@@ -1,4 +1,4 @@
-//! OpenCADStudio parametric constraint refresh benchmark suite.
+//! Tascad parametric constraint refresh benchmark suite.
 //!
 //! `Scene::refresh_parametric_constraints_with_initial_policy` is
 //! O(scopes × changes × constraints) on every edit batch.
@@ -38,10 +38,10 @@ use std::time::Instant;
 
 use document::entities::{EntityType, Line};
 use document::types::{Handle, Vector3};
-use OpenCADStudio::scene::parametric_constraints::{
+use Tascad::scene::parametric_constraints::{
     ConstraintKind, ParametricRef, ParametricScope,
 };
-use OpenCADStudio::scene::{ChangeKind, Scene};
+use Tascad::scene::{ChangeKind, Scene};
 
 const SCOPES: usize = 5;
 const LINES_PER_SCOPE: usize = 50;

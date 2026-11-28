@@ -71,5 +71,5 @@ of a failed input does not validate it as general IFCX or a valid BIM model.
 
 Viewing BIM as a reference, generating plans/sections/elevations, semantic source
 links and updating generated drawings are separate design work under
-[OCS #763](https://github.com/HakanSeven12/OpenCADStudio/issues/763). The current
+[OCS #763](https://github.com/TASCAD_GITHUB_USER/Tascad/issues/763). The current
 IFCCAD choice does not implement or promise those workflows.

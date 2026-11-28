@@ -7,8 +7,8 @@ use crate::app::ModalKind;
 use crate::ui::window::drafting_settings::DraftingSettingsTab;
 
 /// The dialog open as the app opens it: a tool window, with the keyboard.
-fn app_with_open_dialog() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_open_dialog() -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.snapper.grid_snap_on = false;
     app.show_grid = false;
@@ -20,14 +20,14 @@ fn app_with_open_dialog() -> OpenCADStudio {
     app
 }
 
-fn in_dialog(app: &mut OpenCADStudio, msg: Message) {
+fn in_dialog(app: &mut Tascad, msg: Message) {
     let _ = app.update_root(Message::ToolWindow(
         ModalKind::DraftingSettings,
         Box::new(msg),
     ));
 }
 
-fn checkboxes(app: &OpenCADStudio) -> (bool, bool) {
+fn checkboxes(app: &Tascad) -> (bool, bool) {
     let state = app.drafting_settings_state.as_ref().expect("the dialog");
     (state.grid_on, state.snap_on)
 }

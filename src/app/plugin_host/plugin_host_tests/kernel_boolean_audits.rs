@@ -236,7 +236,7 @@ fn audit_python_solid3d_lifecycle_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -585,7 +585,7 @@ fn audit_python_body_transform_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     // A Body entity carrying a kernel box; scripts cannot create one.
@@ -677,7 +677,7 @@ fn audit_python_region_lifecycle_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -955,7 +955,7 @@ fn audit_python_surface_lifecycle_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1347,7 +1347,7 @@ fn audit_python_boolean_lifecycle_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1671,7 +1671,7 @@ fn audit_python_boolean_kernel_refusal_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1782,7 +1782,7 @@ fn audit_python_section_symbol_references_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let object = |host: &mut HostSession<'_>, data: ClassObjectData| {

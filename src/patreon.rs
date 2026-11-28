@@ -35,7 +35,7 @@ pub fn merge_manual(mut patrons: Vec<(String, i64)>) -> Vec<(String, i64)> {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-const SUPPORTERS_URL: &str = "https://www.opencadstudio.com/app/supporters.json";
+const SUPPORTERS_URL: &str = "https://www.tascad.com/app/supporters.json";
 
 /// Fetch the published supporters list as `(display name, amount in USD
 /// cents)`. `Err` when the site cannot be reached or the file is malformed.
@@ -45,7 +45,7 @@ pub fn fetch_patrons() -> Result<Vec<(String, i64)>, String> {
         .get(SUPPORTERS_URL)
         .header(
             "User-Agent",
-            concat!("OpenCADStudio/", env!("OCS_APP_VERSION")),
+            concat!("Tascad/", env!("OCS_APP_VERSION")),
         )
         .call()
         .map_err(|e| e.to_string())?

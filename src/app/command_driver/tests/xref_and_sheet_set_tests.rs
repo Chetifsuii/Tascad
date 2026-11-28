@@ -1,13 +1,13 @@
 #[cfg(test)]
 mod xref_and_sheet_set_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn out_text(app: &OpenCADStudio) -> String {
+    fn out_text(app: &Tascad) -> String {
         app.command_line.history_plain_text().trim().to_string()
     }
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -120,7 +120,7 @@ mod xref_and_sheet_set_tests {
         use document::objects::{Dictionary, ObjectType};
         use serde_json::json;
 
-        fn request(app: &mut OpenCADStudio, mut req: serde_json::Value) -> serde_json::Value {
+        fn request(app: &mut Tascad, mut req: serde_json::Value) -> serde_json::Value {
             let state = app.control_state();
             req["protocol"] = json!(1);
             req["document_id"] = state["document_id"].clone();
@@ -142,7 +142,7 @@ mod xref_and_sheet_set_tests {
                 r
             }
         }
-        let sheet = |app: &mut OpenCADStudio, value: &str| {
+        let sheet = |app: &mut Tascad, value: &str| {
             request(app, json!({"op":"action","name":"sheet_set","value":value}))
         };
 
@@ -295,7 +295,7 @@ mod xref_and_sheet_set_tests {
 
     }
 
-    fn add_line(app: &mut OpenCADStudio, x1: f64, y1: f64, x2: f64, y2: f64) -> document::Handle {
+    fn add_line(app: &mut Tascad, x1: f64, y1: f64, x2: f64, y2: f64) -> document::Handle {
         use document::entities::Line;
         use document::types::Vector3;
         let i = app.active_tab;
@@ -304,7 +304,7 @@ mod xref_and_sheet_set_tests {
         doc.add_entity(document::EntityType::Line(line)).unwrap()
     }
 
-    fn reported_lines(app: &OpenCADStudio, before: usize) -> Vec<String> {
+    fn reported_lines(app: &Tascad, before: usize) -> Vec<String> {
         app.command_line.history[before..]
             .iter()
             .map(|entry| entry.text.trim().to_string())
@@ -405,7 +405,7 @@ mod xref_and_sheet_set_tests {
     /// A fresh tab as a host drawing referencing `source`; returns the tab
     /// index and the reference's block-record handle.
     fn host_with_xref(
-        app: &mut OpenCADStudio,
+        app: &mut Tascad,
         source: &std::path::Path,
     ) -> (usize, document::Handle) {
         app.tabs
@@ -433,7 +433,7 @@ mod xref_and_sheet_set_tests {
     }
 
     fn referenced_entity_count(
-        app: &OpenCADStudio,
+        app: &Tascad,
         tab: usize,
         record: document::Handle,
     ) -> usize {
@@ -632,7 +632,7 @@ mod xref_and_sheet_set_tests {
     }
 
     /// The live status of one reference as the automation surface reports it.
-    fn xref_status(app: &OpenCADStudio, name: &str) -> String {
+    fn xref_status(app: &Tascad, name: &str) -> String {
         app.control_state()["xrefs"]
             .as_array()
             .and_then(|xs| xs.iter().find(|x| x["name"].as_str() == Some(name)))
@@ -642,7 +642,7 @@ mod xref_and_sheet_set_tests {
     }
 
     /// The name of the host's external reference block record.
-    fn xref_name(app: &OpenCADStudio, tab: usize) -> String {
+    fn xref_name(app: &Tascad, tab: usize) -> String {
         app.tabs[tab]
             .scene
             .document
@@ -659,7 +659,7 @@ mod xref_and_sheet_set_tests {
     fn m074_host(
         stem: &str,
     ) -> (
-        OpenCADStudio,
+        Tascad,
         tempfile::TempDir,
         std::path::PathBuf,
         usize,
@@ -736,7 +736,7 @@ mod xref_and_sheet_set_tests {
 
     /// A Text hosting a whole-text FILENAME field, so its value is the
     /// drawing's file name. The drawing is named first so the field resolves.
-    fn file_name_field_text(app: &mut OpenCADStudio, name: &str) -> document::Handle {
+    fn file_name_field_text(app: &mut Tascad, name: &str) -> document::Handle {
         let i = app.active_tab;
         app.tabs[i].scene.document.source_path = Some(format!(r"C:\work\{name}.dwg"));
         let text = app.tabs[i]
@@ -748,7 +748,7 @@ mod xref_and_sheet_set_tests {
         text
     }
 
-    fn field_text_value(app: &OpenCADStudio, handle: document::Handle) -> String {
+    fn field_text_value(app: &Tascad, handle: document::Handle) -> String {
         match app.tabs[app.active_tab].scene.document.get_entity(handle) {
             Some(document::EntityType::Text(text)) => text.value.clone(),
             _ => panic!("the field host disappeared"),
@@ -871,7 +871,7 @@ mod xref_and_sheet_set_tests {
 
     /// A table with a title row merged across both columns. Columns are 20
     /// wide and rows 10 high; the insertion point is the world origin.
-    fn merged_title_table(app: &mut OpenCADStudio) -> document::Handle {
+    fn merged_title_table(app: &mut Tascad) -> document::Handle {
         use document::entities::table::CellRange;
         let mut table = document::entities::Table::new(document::types::Vector3::ZERO, 3, 2);
         for column in &mut table.columns {

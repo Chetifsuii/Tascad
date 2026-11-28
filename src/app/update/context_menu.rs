@@ -30,7 +30,7 @@ pub enum QuadOptionMsg {
     HoverDelay(u64),
 }
 
-use crate::app::{ArrowKey, ContextMenuNav, Message, OpenCADStudio};
+use crate::app::{ArrowKey, ContextMenuNav, Message, Tascad};
 use crate::command::StepInput;
 use crate::scene::pick::grip::GripEditMode;
 use crate::ui::popup::context_menu::{
@@ -41,7 +41,7 @@ use crate::ui::popup::quad_menu::{quad_panels_for_target, QuadMode, QuadMsg, Qua
 use document::Handle;
 use iced::{Point, Task};
 
-impl OpenCADStudio {
+impl Tascad {
     /// True while the viewport context menu is open on the active tab.
     pub(in crate::app) fn context_menu_open(&self) -> bool {
         self.tabs
@@ -729,14 +729,14 @@ impl OpenCADStudio {
 pub(in crate::app) const QUAD_DRIFT_PX: f32 = 8.0;
 
 /// Commands whose line starts with this are plugin quad actions; the pick
-/// router hands them to `OpenCADStudio::quad_plugin_action` (the pick path's
+/// router hands them to `Tascad::quad_plugin_action` (the pick path's
 /// own host dispatch) instead of the generic dispatcher — the scheme is the
 /// pick surface's own and impossible by typed/automation input. The literal
 /// lives in `crate::plugin` (the scheme's home); this alias keeps the
 /// router's name.
 pub(crate) const QUAD_PLUGIN_PREFIX: &str = crate::plugin::QUAD_PLUGIN_PREFIX;
 
-impl OpenCADStudio {
+impl Tascad {
     /// True while the quad cursor menu is open on the active tab.
     pub(in crate::app) fn quad_open(&self) -> bool {
         self.tabs
@@ -1387,36 +1387,36 @@ mod tests {
             .unwrap_or_else(|e| std::panic::resume_unwind(e));
     }
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.tabs[0].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
         let _ = app.update(Message::ViewportMove(Point::new(200.0, 150.0)));
         app
     }
 
-    fn start(app: &mut OpenCADStudio, cmd: &str, points: &[(f64, f64)]) {
+    fn start(app: &mut Tascad, cmd: &str, points: &[(f64, f64)]) {
         let _ = app.dispatch_command(cmd);
         for &(x, y) in points {
             let _ = app.feed_command(StepInput::Point(DVec3::new(x, y, 0.0)));
         }
     }
 
-    fn right_click(app: &mut OpenCADStudio) {
+    fn right_click(app: &mut Tascad) {
         let _ = app.update(Message::ViewportRightPress);
         let _ = app.update(Message::ViewportRightRelease);
     }
 
-    fn menu_open(app: &OpenCADStudio) -> bool {
+    fn menu_open(app: &Tascad) -> bool {
         app.tabs[0].scene.selection.borrow().menu.open_at.is_some()
     }
 
-    fn active(app: &OpenCADStudio) -> Option<&'static str> {
+    fn active(app: &Tascad) -> Option<&'static str> {
         app.tabs[0].active_cmd.as_ref().map(|c| c.name())
     }
 
-    fn mspace_zoom_app() -> (OpenCADStudio, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn mspace_zoom_app() -> (Tascad, Handle) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let scene = &mut app.tabs[0].scene;
         scene.document.add_layout("Zoom").unwrap();
@@ -1522,7 +1522,7 @@ mod tests {
         });
     }
 
-    fn menu_actions(app: &OpenCADStudio) -> Vec<MenuAction> {
+    fn menu_actions(app: &Tascad) -> Vec<MenuAction> {
         app.current_context_menu()
             .selectable()
             .into_iter()
@@ -1804,7 +1804,7 @@ mod tests {
     // ── Grip menu ─────────────────────────────────────────────────────
 
     /// A drawing with one line, selected, its start grip hot at the origin.
-    fn grip_app() -> (OpenCADStudio, Handle) {
+    fn grip_app() -> (Tascad, Handle) {
         use document::{entities::Line, types::Vector3, EntityType};
         let mut app = app();
         app.snapper.snap_enabled = false;
@@ -1829,7 +1829,7 @@ mod tests {
         (app, handle)
     }
 
-    fn move_cursor_to(app: &mut OpenCADStudio, world: DVec3) {
+    fn move_cursor_to(app: &mut Tascad, world: DVec3) {
         let cursor = app.tabs[0]
             .scene
             .camera
@@ -1842,7 +1842,7 @@ mod tests {
         let _ = app.on_viewport_move(Point::new(cursor.x, cursor.y));
     }
 
-    fn line_start(app: &OpenCADStudio, handle: Handle) -> (f64, f64) {
+    fn line_start(app: &Tascad, handle: Handle) -> (f64, f64) {
         match app.tabs[0].scene.document.get_entity(handle) {
             Some(document::EntityType::Line(l)) => (l.start.x, l.start.y),
             other => panic!("{other:?}"),
@@ -2005,8 +2005,8 @@ mod transparent_tests {
             .unwrap_or_else(|e| std::panic::resume_unwind(e));
     }
 
-    fn line_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn line_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.tabs[0].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
         let _ = app.dispatch_command("LINE");
@@ -2014,7 +2014,7 @@ mod transparent_tests {
         app
     }
 
-    fn active(app: &OpenCADStudio) -> Option<&'static str> {
+    fn active(app: &Tascad) -> Option<&'static str> {
         app.tabs[0].active_cmd.as_ref().map(|c| c.name())
     }
 
@@ -2195,8 +2195,8 @@ mod quad_tests {
 
     /// Idle drawing, one 2D line, quad switched on with the default
     /// display options (hover/sel/right-click on, launch off).
-    fn quadded_line_app() -> (OpenCADStudio, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn quadded_line_app() -> (Tascad, Handle) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.tabs[0].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
         let _ = app.update(Message::ViewportMove(Point::new(200.0, 150.0)));
@@ -2221,20 +2221,20 @@ mod quad_tests {
         (app, handle)
     }
 
-    fn right_click(app: &mut OpenCADStudio) {
+    fn right_click(app: &mut Tascad) {
         let _ = app.update(Message::ViewportRightPress);
         let _ = app.update(Message::ViewportRightRelease);
     }
 
-    fn quad_state(app: &OpenCADStudio) -> Option<QuadUi> {
+    fn quad_state(app: &Tascad) -> Option<QuadUi> {
         app.tabs[0].scene.selection.borrow().menu.quad.clone()
     }
 
-    fn menu_open(app: &OpenCADStudio) -> bool {
+    fn menu_open(app: &Tascad) -> bool {
         app.tabs[0].scene.selection.borrow().menu.open_at.is_some()
     }
 
-    fn active(app: &OpenCADStudio) -> Option<&'static str> {
+    fn active(app: &Tascad) -> Option<&'static str> {
         app.tabs[0].active_cmd.as_ref().map(|c| c.name())
     }
 

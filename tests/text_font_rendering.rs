@@ -2,9 +2,9 @@ use document::entities::{Insert, MText};
 use document::tables::{BlockRecord, TextStyle};
 use document::types::Vector3;
 use document::{Document, EntityType, Handle};
-use OpenCADStudio::scene::cache::block_cache::{expand_insert, BlockCache};
-use OpenCADStudio::scene::view::render::InheritStyle;
-use OpenCADStudio::scene::WireModel;
+use Tascad::scene::cache::block_cache::{expand_insert, BlockCache};
+use Tascad::scene::view::render::InheritStyle;
+use Tascad::scene::WireModel;
 
 fn drawable_point_count(wires: &[WireModel]) -> usize {
     // SDF text carries glyph quads on `text_verts` (no stroke points/fills), so
@@ -87,7 +87,7 @@ fn expand_block_mtext(
         // Annotation scale: 1.0 = no annotative scaling, matching the
         // `BlockCache::build(&doc, 1.0, ...)` call above.
         1.0,
-        OpenCADStudio::scene::BlockScalePolicy::FromInsert,
+        Tascad::scene::BlockScalePolicy::FromInsert,
         false,
         1.0,
     )

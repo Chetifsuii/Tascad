@@ -7,14 +7,14 @@ use crate::scene::{
     block_properties_table as tables,
 };
 
-fn table_fixture(testing: bool) -> (OpenCADStudio, usize, Handle, Handle, Handle, Handle) {
+fn table_fixture(testing: bool) -> (Tascad, usize, Handle, Handle, Handle, Handle) {
     table_fixture_with_limits(testing, false)
 }
 
 fn table_fixture_with_limits(
     testing: bool,
     limits: bool,
-) -> (OpenCADStudio, usize, Handle, Handle, Handle, Handle) {
+) -> (Tascad, usize, Handle, Handle, Handle, Handle) {
     let (mut app, reference) = fixture();
     let source = app.active_tab;
     let other = app.tabs[source]
@@ -106,7 +106,7 @@ fn table_fixture_with_limits(
     (app, source, def, insert, other, handle)
 }
 
-fn row(app: &OpenCADStudio) -> (BlockParameterKey, usize, Vec<String>) {
+fn row(app: &Tascad) -> (BlockParameterKey, usize, Vec<String>) {
     app.tabs[app.active_tab]
         .properties
         .sections
@@ -1055,7 +1055,7 @@ fn block_table_row_history_preserves_transported_linear_frames() {
             let (key, selected, _) = row(&app);
             assert_eq!(selected, 0);
             let depth = app.tabs[i].history.undo_stack.len();
-            let check = |app: &OpenCADStudio, selected: usize, offset: f64| {
+            let check = |app: &Tascad, selected: usize, offset: f64| {
                 let doc = &app.tabs[i].scene.document;
                 assert_eq!(row(app).1, selected);
                 let frame = actions::instance::frame(doc, insert, &target).unwrap();
@@ -1107,7 +1107,7 @@ fn drawing1_dxf_and_berb_dwg_stretch_grips_evaluate_without_error() {
             .unwrap()
             .read()
             .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         app.tabs[i].scene.document = doc.clone();
 
@@ -1147,7 +1147,7 @@ fn drawing1_dxf_and_berb_dwg_stretch_grips_evaluate_without_error() {
             .unwrap()
             .read()
             .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         app.tabs[i].scene.document = doc.clone();
 

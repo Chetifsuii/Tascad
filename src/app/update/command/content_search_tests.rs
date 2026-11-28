@@ -1,31 +1,31 @@
 //! Drawing names typed while no command runs: each kind does what its
 //! command does with the name.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::command::StepInput;
 use crate::ui::command_line::ContentKind;
 use glam::DVec3;
 
-fn fresh_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn fresh_app() -> Tascad {
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 /// Type `text` at the command line and press Enter.
-fn type_and_enter(app: &mut OpenCADStudio, text: &str) {
+fn type_and_enter(app: &mut Tascad, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandSubmit);
 }
 
-fn add_layer(app: &mut OpenCADStudio, name: &str) {
+fn add_layer(app: &mut Tascad, name: &str) {
     let i = app.active_tab;
     let mut layer = document::tables::Layer::new(name);
     layer.handle = app.tabs[i].scene.document.allocate_handle();
     let _ = app.tabs[i].scene.document.layers.add(layer);
 }
 
-fn define_block(app: &mut OpenCADStudio, name: &str) {
+fn define_block(app: &mut Tascad, name: &str) {
     let i = app.active_tab;
     let mut line = document::entities::Line::new();
     line.end = document::types::Vector3::new(10.0, 0.0, 0.0);
@@ -35,7 +35,7 @@ fn define_block(app: &mut OpenCADStudio, name: &str) {
         .unwrap();
 }
 
-fn active_command(app: &OpenCADStudio) -> Option<&'static str> {
+fn active_command(app: &Tascad) -> Option<&'static str> {
     app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
@@ -255,7 +255,7 @@ fn the_blocks_of_layouts_and_anonymous_blocks_are_not_suggested() {
     assert_eq!(blocks, ["Sheet unit"]);
 }
 
-fn add_text_style(app: &mut OpenCADStudio, name: &str, shape_file: bool) {
+fn add_text_style(app: &mut Tascad, name: &str, shape_file: bool) {
     let i = app.active_tab;
     let document = &mut app.tabs[i].scene.document;
     let mut style = document::tables::TextStyle::new(name);
@@ -264,7 +264,7 @@ fn add_text_style(app: &mut OpenCADStudio, name: &str, shape_file: bool) {
     let _ = document.text_styles.add(style);
 }
 
-fn add_dim_style(app: &mut OpenCADStudio, name: &str) -> document::types::Handle {
+fn add_dim_style(app: &mut Tascad, name: &str) -> document::types::Handle {
     let i = app.active_tab;
     let document = &mut app.tabs[i].scene.document;
     let mut style = document::tables::DimStyle::new(name);

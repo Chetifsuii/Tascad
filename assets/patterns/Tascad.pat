@@ -1,5 +1,5 @@
 ;;
-;; OpenCADStudio metric hatch pattern library
+;; Tascad metric hatch pattern library
 ;;
 
 *ANGLE,ANGLE

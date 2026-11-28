@@ -26,9 +26,9 @@ use document::entities::{Insert, Line};
 use document::types::{Color as AcadColor, Handle, Vector3};
 use document::EntityType;
 use rayon::prelude::*;
-use OpenCADStudio::scene::cache::block_cache::{expand_insert, BlockCache};
-use OpenCADStudio::scene::view::render::InheritStyle;
-use OpenCADStudio::scene::{BlockScalePolicy, Scene};
+use Tascad::scene::cache::block_cache::{expand_insert, BlockCache};
+use Tascad::scene::view::render::InheritStyle;
+use Tascad::scene::{BlockScalePolicy, Scene};
 
 const MODEL_LINES: usize = 100_000;
 const LEAF_BLOCKS: usize = 300;

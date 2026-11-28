@@ -1,14 +1,14 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use iced::time::Instant;
 use iced::Point;
 use std::time::Duration;
 
 /// A drawing-sized app. `gate` arms the coalescing gate the way a pass of
 /// that cost would have left it; `None` leaves it as a fresh app has it.
-fn app(gate: Option<Duration>) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app(gate: Option<Duration>) -> Tascad {
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);

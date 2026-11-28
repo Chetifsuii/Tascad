@@ -567,7 +567,7 @@ pub enum RecentView {
 }
 
 /// What the Space / Enter keys currently mean at the command line. One
-/// decision point (`OpenCADStudio::text_entry_mode`) for every keyboard
+/// decision point (`Tascad::text_entry_mode`) for every keyboard
 /// route that used to re-derive the answer from editor state.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum TextEntryMode {
@@ -615,7 +615,7 @@ pub(crate) struct VpMaxState {
     pub active_viewport: Option<document::Handle>,
 }
 
-pub(super) struct OpenCADStudio {
+pub(super) struct Tascad {
     start: Instant,
     control: control::State,
     tabs: Vec<DocumentTab>,
@@ -1834,7 +1834,7 @@ pub(super) struct OpenCADStudio {
     /// Startup load failures keyed by plugin id. The Plugin Manager uses these
     /// to distinguish an installed-but-failed package from one awaiting restart.
     plugin_load_errors: rustc_hash::FxHashMap<String, String>,
-    /// Curated plugin registry fetched from the OpenCADStudio repo.
+    /// Curated plugin registry fetched from the Tascad repo.
     plugin_registry: Vec<crate::plugin::external::RegistryEntry>,
     /// True while the curated registry request is in flight.
     plugin_registry_loading: bool,
@@ -2861,7 +2861,7 @@ pub enum SystemClipboardText {
     ConversionFailed,
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Install the Start-page video list, decoding each thumbnail's JPEG into
     /// an image Handle exactly once (a fresh Handle per view frame would
     /// re-upload the texture every frame).
@@ -4292,13 +4292,13 @@ impl OpenCADStudio {
             crate::io::host_bridge::install();
         }
         // A web host that intends to automate can opt in before the first
-        // control request by setting `opencadstudio.automation` to "1" in
+        // control request by setting `tascad.automation` to "1" in
         // localStorage (the same pre-load mechanism the settings use): the
         // startup donation prompt then never queues (#1349).
         if !embed_mode
             && web_sys::window()
                 .and_then(|window| window.local_storage().ok().flatten())
-                .and_then(|storage| storage.get_item("opencadstudio.automation").ok().flatten())
+                .and_then(|storage| storage.get_item("tascad.automation").ok().flatten())
                 == Some("1".to_string())
         {
             s.control.automation_seen = true;

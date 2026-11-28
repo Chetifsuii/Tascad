@@ -1,9 +1,9 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 
-fn app_with_test_table() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_test_table() -> Tascad {
+    let mut app = Tascad::new_for_test();
     let mut table = crate::io::plot_style::PlotStyleTable::identity("Test.ctb");
     table.aci_entries[1].screening = 65;
     app.plot_dialog.style_name = table.name.clone();

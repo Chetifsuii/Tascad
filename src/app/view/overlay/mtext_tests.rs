@@ -316,7 +316,7 @@ fn the_editor_keeps_its_minimum_size_inside_the_window() {
 
 #[test]
 fn escape_closes_an_open_menu_before_the_editor() {
-    let mut app = crate::app::OpenCADStudio::new_for_test();
+    let mut app = crate::app::Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -336,7 +336,7 @@ fn escape_closes_an_open_menu_before_the_editor() {
 
 #[test]
 fn a_menu_action_closes_the_menu_and_acts() {
-    let mut app = crate::app::OpenCADStudio::new_for_test();
+    let mut app = crate::app::Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -360,8 +360,8 @@ fn a_menu_action_closes_the_menu_and_acts() {
     );
 }
 
-fn app_with(raw: &str) -> crate::app::OpenCADStudio {
-    let mut app = crate::app::OpenCADStudio::new_for_test();
+fn app_with(raw: &str) -> crate::app::Tascad {
+    let mut app = crate::app::Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;

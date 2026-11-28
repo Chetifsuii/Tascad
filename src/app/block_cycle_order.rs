@@ -1,11 +1,11 @@
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, Tascad};
 use iced::Task;
 
 inventory::submit!(crate::command::CommandRegistration {
     names: &["BCYCLEORDER"]
 });
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn open_block_cycle_order(&mut self) -> Task<Message> {
         let tab = &self.tabs[self.active_tab];
         let Some(session) = tab.active_block_edit_session() else {

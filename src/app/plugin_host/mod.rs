@@ -9,7 +9,7 @@ use ocs_plugin_api::host::{
 };
 use ocs_plugin_api::shm::{DocumentSnapshotStore, DocumentViewData};
 
-use super::OpenCADStudio;
+use super::Tascad;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::plugin::v4_support;
 
@@ -17,7 +17,7 @@ use super::dock::PLUGIN_PALLET_MENU_MAX_ROWS;
 
 /// Session adapter: one active document tab, command line, undo.
 pub(crate) struct HostSession<'a> {
-    app: &'a mut OpenCADStudio,
+    app: &'a mut Tascad,
     tab: usize,
     doc_store: Option<DocumentSnapshotStore<DocumentViewData>>,
 }
@@ -94,7 +94,7 @@ use self::validation::resolve_toggle_panel_id;
 mod plugin_host_tests;
 
 impl<'a> HostSession<'a> {
-    pub(crate) fn new(app: &'a mut OpenCADStudio, tab: usize) -> Self {
+    pub(crate) fn new(app: &'a mut Tascad, tab: usize) -> Self {
         Self {
             app,
             tab,

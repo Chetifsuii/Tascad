@@ -1,7 +1,7 @@
 //! The `ATTDIA` insertion form: every attribute the placement would prompt for
 //! is answered at once, and the answers go back through the parked insert.
 //! With the switch off, the same placement still walks the command line.
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, Tascad};
 use crate::command::{CadCommand, CmdResult};
 use crate::modules::insert::insert_block::InsertBlockCommand;
 use crate::ui::window::insert_attr_dialog::InsertAttrMsg;
@@ -21,7 +21,7 @@ fn member_line() -> EntityType {
 }
 
 pub(super) fn define(
-    app: &mut OpenCADStudio,
+    app: &mut Tascad,
     tab: usize,
     name: &str,
     attdefs: Vec<AttributeDefinition>,
@@ -41,7 +41,7 @@ pub(super) fn define(
 
 /// Drive a placement up to the point where it needs the definition's
 /// attributes, then let the host resolve them.
-pub(super) fn park_insert(app: &mut OpenCADStudio, tab: usize, block: &str) {
+pub(super) fn park_insert(app: &mut Tascad, tab: usize, block: &str) {
     let mut cmd =
         InsertBlockCommand::classic_for_block(block.to_string(), Vec::new(), String::new());
     let _ = cmd.on_point(glam::DVec3::ZERO);
@@ -58,7 +58,7 @@ pub(super) fn park_insert(app: &mut OpenCADStudio, tab: usize, block: &str) {
 }
 
 pub(super) fn placed_attributes(
-    app: &OpenCADStudio,
+    app: &Tascad,
     tab: usize,
     block: &str,
 ) -> Vec<(String, String)> {
@@ -80,7 +80,7 @@ pub(super) fn placed_attributes(
 
 #[test]
 fn the_form_asks_every_attribute_at_once_and_the_answers_place_the_block() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     define(
@@ -138,7 +138,7 @@ fn the_form_asks_every_attribute_at_once_and_the_answers_place_the_block() {
 
 #[test]
 fn cancelling_the_form_drops_the_placement() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     define(
@@ -169,7 +169,7 @@ fn cancelling_the_form_drops_the_placement() {
 
 #[test]
 fn a_constant_attribute_keeps_its_place_outside_the_form() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut constant = askable("TAGC", "Tag constant", "42");
@@ -211,7 +211,7 @@ fn a_constant_attribute_keeps_its_place_outside_the_form() {
 
 #[test]
 fn with_the_form_off_the_placement_prompts_on_the_command_line() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.document.header.attribute_dialog = false;
@@ -287,7 +287,7 @@ fn the_form_shows_the_block_its_prompts_and_its_buttons() {
 
 #[test]
 fn with_nothing_asked_the_placement_takes_its_defaults_and_no_form_appears() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.document.header.attribute_request = false;
@@ -316,7 +316,7 @@ fn with_nothing_asked_the_placement_takes_its_defaults_and_no_form_appears() {
 
 #[test]
 fn an_attribute_without_a_prompt_is_asked_for_by_its_tag() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     define(
@@ -341,7 +341,7 @@ fn an_attribute_without_a_prompt_is_asked_for_by_its_tag() {
 
 #[test]
 fn closing_the_tab_behind_the_form_leaves_no_form_behind() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     define(
@@ -365,7 +365,7 @@ fn closing_the_tab_behind_the_form_leaves_no_form_behind() {
 
 #[test]
 fn a_verifiable_attribute_is_asked_again_on_the_command_line() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.document.header.attribute_dialog = false;
@@ -402,7 +402,7 @@ fn a_verifiable_attribute_is_asked_again_on_the_command_line() {
 
 #[test]
 fn the_attribute_form_settles_a_verifiable_attribute_in_one_pass() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut verified = askable("TAG1", "Tag one", "100");

@@ -16,10 +16,10 @@ fn staged_python_plugin_line_lifecycle_over_real_ipc() {
         plugin_path.display()
     );
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -162,9 +162,9 @@ fn staged_python_tolerance_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -359,7 +359,7 @@ fn staged_python_shape_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
 
     let shx_path = std::env::temp_dir().join(format!("ocs_host_shape_{}.shx", std::process::id()));
@@ -370,7 +370,7 @@ fn staged_python_shape_lifecycle_over_real_ipc() {
     shx.extend_from_slice(b"ARROW\0\x10\x14\0");
     std::fs::write(&shx_path, shx).unwrap();
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let style_handle = host.document_mut().allocate_handle();
@@ -568,10 +568,10 @@ fn staged_python_attribute_definition_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let next = host.document().next_handle();
@@ -844,9 +844,9 @@ fn staged_python_attribute_entity_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let next = host.document().next_handle();
@@ -1089,9 +1089,9 @@ fn staged_python_hatch_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1348,9 +1348,9 @@ fn staged_python_leader_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1699,9 +1699,9 @@ fn staged_python_mline_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2021,9 +2021,9 @@ fn staged_python_dimension_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2411,9 +2411,9 @@ fn staged_python_multileader_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2682,9 +2682,9 @@ fn staged_python_table_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(

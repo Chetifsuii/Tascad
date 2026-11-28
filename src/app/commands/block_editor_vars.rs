@@ -1,4 +1,4 @@
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use iced::Task;
 
 const NAMES: &[&str] = &[
@@ -30,7 +30,7 @@ pub(super) fn setvar_listing() -> String {
     format!("SETVAR (block editor): {}", NAMES.join(" "))
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn block_editor_session_variable(&self, name: &str, i: usize) -> Option<u8> {
         let tab = self.tabs.get(i)?;
         Some(match name {
@@ -148,8 +148,8 @@ mod tests {
     use super::*;
     use document::{entities::Insert, types::Vector3, EntityType, Handle};
 
-    fn fixture() -> (OpenCADStudio, Handle, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fixture() -> (Tascad, Handle, Handle) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i]
@@ -242,7 +242,7 @@ mod tests {
         let _ = app.run_command_line("BPARAMETER LOOKUP 3,3");
         let bounds =
             iced::Rectangle::new(iced::Point::new(0.0, 0.0), iced::Size::new(800.0, 600.0));
-        let last = |app: &OpenCADStudio| app.command_line.history.last().unwrap().text.clone();
+        let last = |app: &Tascad| app.command_line.history.last().unwrap().text.clone();
         assert!(
             !app.action_bar_layout(bounds).is_empty(),
             "a parameter that carries a bar shows it while the mode is on"
@@ -309,7 +309,7 @@ mod tests {
     #[test]
     fn the_authoring_palette_variable_reports_the_pane_the_screen_shows() {
         use crate::ui::dock::PanelId;
-        let mut bare = OpenCADStudio::new_for_test();
+        let mut bare = Tascad::new_for_test();
         bare.show_authoring_palettes = true;
         assert!(
             bare.tabs[bare.active_tab].is_start,
@@ -396,7 +396,7 @@ mod tests {
         assert_eq!(saved["block_editor"]["locked"], true);
         assert!(saved["block_editor"].get("BLOCKEDITOR").is_none());
         let loaded = serde_json::from_value(saved).unwrap();
-        let mut restored = OpenCADStudio::new_for_test();
+        let mut restored = Tascad::new_for_test();
         restored.apply_settings(&loaded);
         assert!(restored.block_editor_preferences.locked);
         let defaults: crate::app::settings::UserSettings = serde_json::from_str("{}").unwrap();
@@ -453,7 +453,7 @@ mod tests {
             assert_eq!(app.block_editor_preferences, valid, "{command}");
         }
         let saved = serde_json::to_value(app.current_settings()).unwrap();
-        let mut restored = OpenCADStudio::new_for_test();
+        let mut restored = Tascad::new_for_test();
         restored.apply_settings(&serde_json::from_value(saved).unwrap());
         assert_eq!(restored.block_editor_preferences, valid);
         assert_eq!(app.tabs[i].scene.document, before);

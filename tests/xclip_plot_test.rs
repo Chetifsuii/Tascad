@@ -3,13 +3,13 @@ use document::objects::{Dictionary, DictionaryWithDefault, ObjectType, SpatialFi
 use document::tables::BlockRecord;
 use document::types::{Matrix4, Vector2, Vector3};
 use document::EntityType;
-use OpenCADStudio::scene::pick::xclip::{insert_spatial_filter, world_clip_polygon_for_transform};
-use OpenCADStudio::scene::Scene;
+use Tascad::scene::pick::xclip::{insert_spatial_filter, world_clip_polygon_for_transform};
+use Tascad::scene::Scene;
 
 #[test]
 fn xclip_in_paper_and_viewport() {
     let mut scene = Scene::new();
-    scene.document = OpenCADStudio::io::load_bytes(
+    scene.document = Tascad::io::load_bytes(
         "embedded-image-print.dxf",
         include_bytes!("fixtures/embedded-image-print.dxf").to_vec(),
     )

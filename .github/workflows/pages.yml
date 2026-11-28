@@ -156,7 +156,7 @@ jobs:
           RELEASE_TAG: ${{ steps.source.outputs.tag }}
           HOTFIX: ${{ github.event_name == 'workflow_dispatch' && inputs.build_main }}
         run: |
-          ASSET="OpenCADStudio-$RELEASE_TAG-web.zip"
+          ASSET="Tascad-$RELEASE_TAG-web.zip"
           if [ "$HOTFIX" = "true" ] && gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
               --json assets --jq '.assets[].name' | grep -qxF "$ASSET"; then
             echo "The release already has $ASSET; a hotfix leaves it as released."
@@ -194,7 +194,7 @@ jobs:
 
           headers = {
               "Authorization": f"Bearer {token}",
-              "User-Agent": "OpenCADStudio-supporters",
+              "User-Agent": "Tascad-supporters",
           }
 
           def fetch_json(url, authenticated=True):

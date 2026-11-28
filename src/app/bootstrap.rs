@@ -9,16 +9,16 @@ pub fn run() -> iced::Result {
     crate::sys::ui_font::apply(crate::sys::ui_font::detect().as_ref());
     crate::sys::startup_times::mark("run: ui_font applied");
     iced::daemon(
-        OpenCADStudio::boot,
-        OpenCADStudio::update_root,
-        OpenCADStudio::view,
+        Tascad::boot,
+        Tascad::update_root,
+        Tascad::view,
     )
     .settings(iced::Settings {
         power_preference: iced::backend::PowerPreference::HighPerformance,
         ..iced::Settings::default()
     })
-    .subscription(OpenCADStudio::subscription)
-    .scale_factor(|state: &OpenCADStudio, _| {
+    .subscription(Tascad::subscription)
+    .scale_factor(|state: &Tascad, _| {
         let scale = f32::from(state.ui_scale_percent) / 100.0;
         // Icons fit their art to the physical pixels iced draws at: the
         // window's scale times this one. Noted where iced reads it, so the
@@ -28,7 +28,7 @@ pub fn run() -> iced::Result {
         crate::ui::title_bar::windows::set_ui_scale(scale);
         scale
     })
-    .title(|state: &OpenCADStudio, window_id: window::Id| {
+    .title(|state: &Tascad, window_id: window::Id| {
         // A tool dialog or pallet in a window of its own carries its name.
         if let Some(title) = state.os_window_title(window_id) {
             return title;
@@ -37,16 +37,16 @@ pub fn run() -> iced::Result {
             let dot = if tab.dirty { "● " } else { "" };
             let name = tab.tab_display_name();
             format!(
-                "{}Open CAD Studio {} - {}",
+                "{}Tascad {} - {}",
                 dot,
                 env!("OCS_APP_VERSION"),
                 name
             )
         } else {
-            concat!("Open CAD Studio ", env!("OCS_APP_VERSION")).to_string()
+            concat!("Tascad ", env!("OCS_APP_VERSION")).to_string()
         }
     })
-    .theme(|state: &OpenCADStudio, _| state.active_theme.clone())
+    .theme(|state: &Tascad, _| state.active_theme.clone())
     .font(iced_aw::ICED_AW_FONT_BYTES)
     .run()
     .inspect(|()| {
@@ -66,7 +66,7 @@ pub fn run() -> iced::Result {
 pub(crate) static RESTART_AFTER_EXIT: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
-impl Drop for OpenCADStudio {
+impl Drop for Tascad {
     fn drop(&mut self) {
         #[cfg(target_arch = "wasm32")]
         crate::io::host_bridge::report_unsaved_changes(false);
@@ -100,15 +100,15 @@ pub fn run_web() -> iced::Result {
         });
     }
     iced::application(
-        OpenCADStudio::boot_web,
-        OpenCADStudio::update_root,
-        OpenCADStudio::view_main,
+        Tascad::boot_web,
+        Tascad::update_root,
+        Tascad::view_main,
     )
-    .subscription(OpenCADStudio::subscription)
-    .title(|_state: &OpenCADStudio| {
-        concat!("Open CAD Studio ", env!("OCS_APP_VERSION")).to_string()
+    .subscription(Tascad::subscription)
+    .title(|_state: &Tascad| {
+        concat!("Tascad ", env!("OCS_APP_VERSION")).to_string()
     })
-    .theme(|state: &OpenCADStudio| state.active_theme.clone())
+    .theme(|state: &Tascad| state.active_theme.clone())
     .backend(iced::Backend::Hardware(iced::backend::Api::OpenGL))
     // No MSAA for canvas geometry: WebGL resolves the multisampled target with
     // the last draw's scissor still on, so only that rectangle came through.

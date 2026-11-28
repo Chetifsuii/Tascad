@@ -1,12 +1,12 @@
 //! Background mask and drawing direction, through the editor.
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use document::types::Color;
 use document::DxfVersion;
 
 /// An existing MTEXT opened in the editor.
-fn existing(mt: MText) -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn existing(mt: MText) -> (Tascad, Handle) {
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -20,13 +20,13 @@ fn existing(mt: MText) -> (OpenCADStudio, Handle) {
     app.open_mtext_editor(DVec3::ZERO, Some(h), &value, height, None);
     (app, h)
 }
-fn stored(app: &OpenCADStudio, h: Handle) -> MText {
+fn stored(app: &Tascad, h: Handle) -> MText {
     match app.tabs[1].scene.document.get_entity(h) {
         Some(EntityType::MText(t)) => (**t).clone(),
         _ => panic!("MTEXT"),
     }
 }
-fn ed(app: &OpenCADStudio) -> &MTextEditorState {
+fn ed(app: &Tascad) -> &MTextEditorState {
     app.mtext_editor.as_ref().unwrap()
 }
 fn text(value: &str) -> MText {
@@ -99,7 +99,7 @@ fn drawing_background_keeps_the_stored_colour_and_undo_steps_back() {
 
 #[test]
 fn the_mask_is_drawn_once_switched_on() {
-    let wires = |app: &OpenCADStudio, h: Handle| {
+    let wires = |app: &Tascad, h: Handle| {
         let scene = &app.tabs[1].scene;
         let entity = scene.document.get_entity(h).unwrap().clone();
         crate::scene::convert::tessellate::tessellate(
@@ -179,7 +179,7 @@ fn a_mask_survives_dwg_2004_and_later_and_dxf() {
 
 #[test]
 fn multileader_text_has_neither_option() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;

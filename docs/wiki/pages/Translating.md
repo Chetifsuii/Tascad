@@ -1,11 +1,11 @@
 # Translating
 
-Open CAD Studio's interface texts are kept in [Fluent](https://projectfluent.org/) (`.ftl`) files, one per language, under [`locales/`](https://github.com/HakanSeven12/OpenCADStudio/tree/main/locales) in the repository:
+Tascad's interface texts are kept in [Fluent](https://projectfluent.org/) (`.ftl`) files, one per language, under [`locales/`](https://github.com/TASCAD_GITHUB_USER/Tascad/tree/main/locales) in the repository:
 
 ```text
-locales/en-US/opencadstudio.ftl   the source catalog, in English
-locales/de-DE/opencadstudio.ftl   German
-locales/tr-TR/opencadstudio.ftl   Turkish
+locales/en-US/tascad.ftl   the source catalog, in English
+locales/de-DE/tascad.ftl   German
+locales/tr-TR/tascad.ftl   Turkish
 ...
 ```
 
@@ -33,14 +33,14 @@ text-panel = Text
 ## Fixing or improving an existing language
 
 1. Fork the repository on GitHub.
-2. Edit `locales/<language>/opencadstudio.ftl`, for example `locales/fr-FR/opencadstudio.ftl`. Search for the English text in `locales/en-US/opencadstudio.ftl` to find its key, then the same key in your language's file.
+2. Edit `locales/<language>/tascad.ftl`, for example `locales/fr-FR/tascad.ftl`. Search for the English text in `locales/en-US/tascad.ftl` to find its key, then the same key in your language's file.
 3. Open a pull request. Small pull requests (one area of the interface at a time) are reviewed fastest.
 
 To see your change, build and run the app as described in the repository's README and choose the language under **Options › General**.
 
 ## Adding a new language
 
-1. Copy `locales/en-US/` to `locales/<tag>/`, where `<tag>` is the language tag, such as `sv-SE` or `uk-UA`, and translate `opencadstudio.ftl`. Text you have not translated yet can stay in English, but every key must be there.
+1. Copy `locales/en-US/` to `locales/<tag>/`, where `<tag>` is the language tag, such as `sv-SE` or `uk-UA`, and translate `tascad.ftl`. Text you have not translated yet can stay in English, but every key must be there.
 2. In `src/i18n.rs`, add the language to `Language` (its tag in `#[serde(rename = "...")]`), to `Language::ALL`, to `requested()` and to `label()`.
 3. Add the language's name to the `language` message (for example `.swedish = Svenska`) in **every** catalog, so it appears in the language list in all languages.
 

@@ -4,10 +4,10 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::ui::properties::FieldKey;
 
-impl OpenCADStudio {
+impl Tascad {
     /// Apply what was typed into `key`, as Enter on that field would. A field
     /// with nothing typed changes nothing.
     pub(super) fn commit_prop_field(&mut self, key: FieldKey) -> Task<Message> {
@@ -66,12 +66,12 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
     use crate::ui::properties::FieldKey;
 
     /// A drawing with one line (0,0)–(10,0) selected and shown in the panel.
-    fn line_selected() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn line_selected() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.show_properties = true;
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
@@ -85,18 +85,18 @@ mod tests {
         app
     }
 
-    fn start_x(app: &mut OpenCADStudio) -> f64 {
+    fn start_x(app: &mut Tascad) -> f64 {
         let q = app.automation_op(r#"{"op":"query","type":"Line","detail":"geometry"}"#);
         q["entities"][0]["start"][0].as_f64().expect("start x")
     }
 
-    fn undo_len(app: &mut OpenCADStudio) -> usize {
+    fn undo_len(app: &mut Tascad) -> usize {
         app.finish_all_pending_history();
         app.tabs[app.active_tab].history.undo_stack.len()
     }
 
     /// Focus lands on `field` and `value` is typed into it.
-    fn type_into(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+    fn type_into(app: &mut Tascad, field: &'static str, value: &str) {
         let key = FieldKey::Geom(field);
         let _ = app.update(Message::PropSyncActive(Some(key.widget_id())));
         assert_eq!(app.tabs[app.active_tab].properties.active_field, Some(key));

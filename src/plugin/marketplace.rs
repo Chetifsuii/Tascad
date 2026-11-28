@@ -15,9 +15,9 @@ use std::path::{Path, PathBuf};
 use super::external;
 use super::external::{RegistryEntry, ReleaseInfo};
 
-/// The curated registry, read from the OpenCADStudio repo's `main` branch.
+/// The curated registry, read from the Tascad repo's `main` branch.
 pub(crate) const REGISTRY_URL: &str =
-    "https://raw.githubusercontent.com/HakanSeven12/OpenCADStudio/main/plugins/registry.json";
+    "https://raw.githubusercontent.com/TASCAD_GITHUB_USER/Tascad/main/plugins/registry.json";
 
 const MAX_METADATA_BYTES: u64 = 4 * 1024 * 1024;
 const MAX_PACKAGE_BYTES: u64 = 128 * 1024 * 1024;
@@ -188,7 +188,7 @@ fn agent() -> ureq::Agent {
     crate::network::agent(std::time::Duration::from_secs(15))
 }
 
-const UA: &str = concat!("OpenCADStudio/", env!("OCS_APP_VERSION"));
+const UA: &str = concat!("Tascad/", env!("OCS_APP_VERSION"));
 
 /// Fetch releases without consuming GitHub API quota. The public Atom feed
 /// supplies tags and the expanded-assets endpoint supplies download links.

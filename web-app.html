@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#1e1e1e" />
-    <title>Open CAD Studio Web App</title>
+    <title>Tascad Web App</title>
     <script id="openaec-analytics-loader" src="https://open-aec.com/shared/analytics.js?v=20261026" defer></script>
     <link data-trunk rel="icon" href="assets/logo.svg" />
     <style>
@@ -40,7 +40,7 @@
       }
       @keyframes ocs-spin { to { transform: rotate(360deg); } }
     </style>
-    <link data-trunk rel="rust" data-bin="OpenCADStudio" />
+    <link data-trunk rel="rust" data-bin="Tascad" />
     <link data-trunk rel="copy-dir" href="web/fonts" />
     <link data-trunk rel="copy-file" href="web/ocs-parse-worker.js" />
     <link data-trunk rel="copy-file" href="web/discussions.json" />
@@ -85,7 +85,7 @@
         fetch("locale-labels.json").then(response => response.json()).then(labels => {
           let saved;
           try {
-            saved = JSON.parse(localStorage.getItem("opencadstudio.settings"))?.settings?.language;
+            saved = JSON.parse(localStorage.getItem("tascad.settings"))?.settings?.language;
           } catch {}
           const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
           const requested = typeof saved === "string" && saved !== "system" ? [saved, ...preferred] : preferred;

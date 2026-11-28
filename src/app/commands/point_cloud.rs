@@ -113,7 +113,7 @@ fn ensure_definition(
     (handle, min, max)
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The end of POINTCLOUDATTACH: the file is read off the UI thread,
     /// and [`Self::finish_point_cloud_attach`] places the cloud when the
     /// read ends. A panic in the reader becomes an error on the command
@@ -409,8 +409,8 @@ impl OpenCADStudio {
 mod test_support {
     use super::*;
 
-    pub(super) fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    pub(super) fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -433,7 +433,7 @@ mod attach_read_tests {
         }
     }
 
-    fn clouds(app: &OpenCADStudio, i: usize) -> usize {
+    fn clouds(app: &Tascad, i: usize) -> usize {
         app.tabs[i]
             .scene
             .document
@@ -451,7 +451,7 @@ mod attach_read_tests {
             .count()
     }
 
-    fn history(app: &OpenCADStudio) -> String {
+    fn history(app: &Tascad) -> String {
         app.command_line
             .history
             .iter()
@@ -586,7 +586,7 @@ mod prompt_read_tests {
     use crate::command::StepInput;
     use crate::scene::model::point_cloud::test_scan_file;
 
-    fn history(app: &OpenCADStudio) -> String {
+    fn history(app: &Tascad) -> String {
         app.command_line
             .history
             .iter()
@@ -595,7 +595,7 @@ mod prompt_read_tests {
             .join("\n")
     }
 
-    fn command(app: &OpenCADStudio) -> Option<&'static str> {
+    fn command(app: &Tascad) -> Option<&'static str> {
         app.tabs[app.active_tab]
             .active_cmd
             .as_ref()
@@ -782,7 +782,7 @@ mod display_read_tests {
 
     /// A drawing with an attached cloud of a new scan file of `points`
     /// points, and that file.
-    fn attached(app: &mut OpenCADStudio, tag: &str, points: u32) -> std::path::PathBuf {
+    fn attached(app: &mut Tascad, tag: &str, points: u32) -> std::path::PathBuf {
         let i = app.active_tab;
         let path = test_scan_file(tag, points);
         let placement = PointCloudPlacement {
@@ -796,7 +796,7 @@ mod display_read_tests {
         path
     }
 
-    fn cloud_data(app: &OpenCADStudio) -> document::entities::PointCloudExData {
+    fn cloud_data(app: &Tascad) -> document::entities::PointCloudExData {
         let document = &app.tabs[app.active_tab].scene.document;
         document
             .entities()
@@ -867,7 +867,7 @@ mod display_read_tests {
             .open(&path)
             .and_then(|file| file.set_modified(later))
             .expect("touch the scan");
-        let scans = |app: &OpenCADStudio| {
+        let scans = |app: &Tascad| {
             crate::ui::window::pc_manager::clouds(&app.tabs[app.active_tab].scene.document, &[])
                 .iter()
                 .map(|cloud| cloud.scans.len())

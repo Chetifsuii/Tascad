@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build, sign, notarize and package OpenCADStudio.app + .dmg for macOS arm64.
+# Build, sign, notarize and package Tascad.app + .dmg for macOS arm64.
 #
 # Mirrors the `build-macos` job in .github/workflows/release.yml, then goes
 # further: instead of the CI's ad-hoc signature it produces a Developer ID
@@ -15,7 +15,7 @@
 #   NOTARY_PROFILE  notarytool keychain profile. Unset → skip notarization.
 #   VERSION         Bundle version. Default: version from Cargo.toml.
 #
-# Output: dist/OpenCADStudio.app and dist/OpenCADStudio-v<VERSION>-macos-arm64.dmg
+# Output: dist/Tascad.app and dist/Tascad-v<VERSION>-macos-arm64.dmg
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -40,7 +40,7 @@ cargo build --release --target "$TARGET" --bin ocs_launcher
 
 echo "==> icons"
 rm -rf "$DIST" && mkdir -p "$DIST"
-ICONSET="$DIST/OpenCADStudio.iconset"
+ICONSET="$DIST/Tascad.iconset"
 mkdir -p "$ICONSET"
 for SIZE in 16 32 64 128 256 512 1024; do
     rsvg-convert -w $SIZE -h $SIZE assets/logo.svg -o "$ICONSET/icon_${SIZE}x${SIZE}.png"
@@ -81,12 +81,12 @@ swiftc \
 sed "s/__VERSION__/$VERSION/g" crates/dwg-thumbnailer/macos/Info.plist > "$EXT/Contents/Info.plist"
 
 echo "==> assemble .app"
-APP="$DIST/OpenCADStudio.app"
+APP="$DIST/Tascad.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/PlugIns"
-cp "target/$TARGET/release/ocs_launcher" "$APP/Contents/MacOS/OpenCADStudio"
-cp "target/$TARGET/release/OpenCADStudio" "$APP/Contents/MacOS/OpenCADStudio-App"
-chmod +x "$APP/Contents/MacOS/OpenCADStudio" "$APP/Contents/MacOS/OpenCADStudio-App"
+cp "target/$TARGET/release/ocs_launcher" "$APP/Contents/MacOS/Tascad"
+cp "target/$TARGET/release/Tascad" "$APP/Contents/MacOS/Tascad-App"
+chmod +x "$APP/Contents/MacOS/Tascad" "$APP/Contents/MacOS/Tascad-App"
 cp "$DIST/AppIcon.icns" "$DIST/DWG.icns" "$DIST/DXF.icns" "$APP/Contents/Resources/"
 cp -R "$EXT" "$APP/Contents/PlugIns/"
 bash plugins/opencad-python/tools/stage-bundled.sh \
@@ -98,7 +98,7 @@ if [ "$DEVELOPER_ID" = "-" ]; then
     # Sign inside out so the extension retains its sandbox entitlement.
     # Ad-hoc signing cannot be notarized.
     codesign --force --sign - --timestamp=none \
-        "$APP/Contents/MacOS/OpenCADStudio-App"
+        "$APP/Contents/MacOS/Tascad-App"
     codesign --force --sign - --timestamp=none \
         "$APP/Contents/Resources/plugins/opencad.python/libopencad_python.dylib"
     codesign --force --sign - --timestamp=none \
@@ -110,7 +110,7 @@ else
     # required for the QuickLook extension. Use hardened runtime
     # and a secure timestamp on every layer for notarization.
     codesign --force --timestamp --options runtime \
-        -s "$DEVELOPER_ID" "$APP/Contents/MacOS/OpenCADStudio-App"
+        -s "$DEVELOPER_ID" "$APP/Contents/MacOS/Tascad-App"
     codesign --force --timestamp --options runtime \
         -s "$DEVELOPER_ID" \
         "$APP/Contents/Resources/plugins/opencad.python/libopencad_python.dylib"
@@ -125,7 +125,7 @@ codesign -d --entitlements - --xml "$APP/Contents/PlugIns/DWGThumbnail.appex" \
     | python3 -c 'import io, plistlib, sys; assert plistlib.load(io.BytesIO(sys.stdin.buffer.read())).get("com.apple.security.app-sandbox") is True'
 
 echo "==> dmg"
-DMG="$DIST/OpenCADStudio-v$VERSION-macos-arm64.dmg"
+DMG="$DIST/Tascad-v$VERSION-macos-arm64.dmg"
 rm -f "$DMG"
 
 # Stage the app next to the install-location shortcut (#769).
@@ -136,7 +136,7 @@ cp -R "$APP" "$STAGING/"
 ln -s /Applications "$STAGING/Applications"
 
 for i in 1 2 3 4 5; do
-    if hdiutil create -volname "Open CAD Studio" -srcfolder "$STAGING" -ov -format UDZO "$DMG"; then
+    if hdiutil create -volname "Tascad" -srcfolder "$STAGING" -ov -format UDZO "$DMG"; then
         break
     fi
     rm -f "$DMG"

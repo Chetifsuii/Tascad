@@ -8,7 +8,7 @@ mod mission_m025_tests {
 
     #[test]
     fn annotation_and_hatch_variables_read_and_write_through_setvar() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         let _ = app.run_command_line("SETVAR CANNOSCALE 1:75");
@@ -41,7 +41,7 @@ mod mission_m025_tests {
 
     #[test]
     fn annotation_variables_reject_out_of_range_values_with_a_typed_error() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         let _ = app.run_command_line("SETVAR ANNOAUTOSCALE 9");
@@ -62,7 +62,7 @@ mod mission_m027_tests {
 
     #[test]
     fn annoupdate_gathers_a_selection_instead_of_refusing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         app.tabs[tab]
@@ -85,7 +85,7 @@ mod mission_m027_tests {
 
     #[test]
     fn annoupdate_all_explains_when_nothing_is_annotative() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         app.tabs[tab]
@@ -101,7 +101,7 @@ mod mission_m027_tests {
 
     #[test]
     fn annoupdate_on_a_preselected_non_annotative_object_is_a_no_op_with_reason() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         let line = app.tabs[tab]
@@ -130,7 +130,7 @@ mod mission_m029_tests {
 
     #[test]
     fn scale_list_reports_ratio_and_in_use_count() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("SCALELISTEDIT ADD 1:75");
         let _ = app.run_command_line("CANNOSCALE 1:75");
@@ -145,7 +145,7 @@ mod mission_m029_tests {
     /// the ratio alone still names the scale after itself.
     #[test]
     fn scale_list_add_takes_a_name_before_the_ratio() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("SCALELISTEDIT ADD Site_plan 1:500");
         let _ = app.run_command_line("SCALELISTEDIT ADD 1:75");
@@ -166,7 +166,7 @@ mod mission_m029_tests {
 
     #[test]
     fn deleting_the_current_scale_is_refused() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("SCALELISTEDIT ADD 1:75");
         let _ = app.run_command_line("CANNOSCALE 1:75");
@@ -185,7 +185,7 @@ mod mission_m029_tests {
 
     #[test]
     fn an_unused_scale_can_be_deleted_and_disappears_from_the_list() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("SCALELISTEDIT ADD 1:75");
         let _ = app.run_command_line("SCALELISTEDIT DELETE 1:75");
@@ -203,7 +203,7 @@ mod mission_m051_tests {
     use document::entities::{Line, Text};
     use document::types::Vector3;
 
-    fn add_note(app: &mut OpenCADStudio) -> (document::Handle, document::Handle) {
+    fn add_note(app: &mut Tascad) -> (document::Handle, document::Handle) {
         let i = app.active_tab;
         let mut text = Text::with_value("NOTE", Vector3::ZERO);
         text.height = 2.0;
@@ -219,7 +219,7 @@ mod mission_m051_tests {
         (text, line)
     }
 
-    fn masks(app: &OpenCADStudio) -> Vec<document::Handle> {
+    fn masks(app: &Tascad) -> Vec<document::Handle> {
         app.tabs[app.active_tab]
             .scene
             .document
@@ -229,7 +229,7 @@ mod mission_m051_tests {
             .collect()
     }
 
-    fn bounds(app: &OpenCADStudio, handle: document::Handle) -> ([f32; 3], [f32; 3]) {
+    fn bounds(app: &Tascad, handle: document::Handle) -> ([f32; 3], [f32; 3]) {
         let (mut min, mut max) = ([f32::MAX; 3], [f32::MIN; 3]);
         for wire in app.tabs[app.active_tab].scene.wire_models_for(&[handle]) {
             for point in &wire.points {
@@ -242,14 +242,14 @@ mod mission_m051_tests {
         (min, max)
     }
 
-    fn mask_selection(app: &mut OpenCADStudio) {
+    fn mask_selection(app: &mut Tascad) {
         let _ = app.run_command_line("TEXTMASK");
         let _ = app.feed_command(crate::command::StepInput::Enter);
     }
 
     #[test]
     fn masking_text_adds_a_wipeout_and_off_removes_it_again() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let (text, _line) = add_note(&mut app);
         let i = app.active_tab;
@@ -276,7 +276,7 @@ mod mission_m051_tests {
 
     #[test]
     fn a_larger_offset_grows_the_masked_area() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let (text, _line) = add_note(&mut app);
         let i = app.active_tab;
@@ -314,7 +314,7 @@ mod mission_m051_tests {
 
     #[test]
     fn off_without_a_selection_clears_every_mask_in_the_drawing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let (text, _line) = add_note(&mut app);
         let i = app.active_tab;
@@ -345,7 +345,7 @@ mod mission_m062_tests {
 
     #[test]
     fn exporting_the_current_layout_writes_a_real_pdf_and_reports_it() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i]
@@ -372,7 +372,7 @@ mod mission_m062_tests {
 
     #[test]
     fn exporting_all_layouts_reports_the_page_count() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i]
@@ -406,7 +406,7 @@ mod mission_m062_tests {
 
     #[test]
     fn a_missing_output_path_is_refused_with_usage_text() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("EXPORTPDF ");
         assert!(all_output(&app).contains("Usage: EXPORTPDF"));
@@ -420,7 +420,7 @@ mod mission_m062_tests {
     #[test]
     fn exporting_the_current_layout_to_dwf_writes_it_as_a_sheet() {
         use crate::scene::model::underlay_vector::dwf as reader;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i]
@@ -451,7 +451,7 @@ mod mission_m062_tests {
     #[test]
     fn exporting_all_layouts_to_dwf_names_a_sheet_after_each() {
         use crate::scene::model::underlay_vector::dwf as reader;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i]
@@ -485,7 +485,7 @@ mod mission_m062_tests {
 
     #[test]
     fn a_missing_dwf_path_is_refused_with_usage_text() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("EXPORTDWF ");
         assert!(all_output(&app).contains("Usage: EXPORTDWF"));
@@ -503,7 +503,7 @@ mod mission_m060_tests {
         (dir, path)
     }
 
-    fn paper_layouts(app: &mut OpenCADStudio) -> Vec<String> {
+    fn paper_layouts(app: &mut Tascad) -> Vec<String> {
         let i = app.active_tab;
         let names: Vec<String> = app.tabs[i]
             .scene
@@ -519,7 +519,7 @@ mod mission_m060_tests {
 
     #[test]
     fn publishing_three_layouts_writes_one_pdf_with_three_pages() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.add_layout("Sheet1").unwrap();
@@ -546,7 +546,7 @@ mod mission_m060_tests {
 
     #[test]
     fn choosing_two_sheets_publishes_two_pages() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.add_layout("Sheet2").unwrap();
@@ -573,7 +573,7 @@ mod mission_m060_tests {
 
     #[test]
     fn an_unknown_sheet_name_is_refused_before_writing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         paper_layouts(&mut app);
         let (_path_guard, path) = temp_pdf("unknown");
@@ -599,7 +599,7 @@ mod mission_m042_tests {
     use document::entities::Text;
     use document::types::Vector3;
 
-    fn add_text(app: &mut OpenCADStudio) -> document::Handle {
+    fn add_text(app: &mut Tascad) -> document::Handle {
         let i = app.active_tab;
         let text = app.tabs[i]
             .scene
@@ -610,7 +610,7 @@ mod mission_m042_tests {
         text
     }
 
-    fn text_value(app: &OpenCADStudio, handle: document::Handle) -> String {
+    fn text_value(app: &Tascad, handle: document::Handle) -> String {
         match app.tabs[app.active_tab].scene.document.get_entity(handle) {
             Some(document::EntityType::Text(text)) => text.value.clone(),
             Some(document::EntityType::MText(text)) => text.value.clone(),
@@ -620,7 +620,7 @@ mod mission_m042_tests {
 
     #[test]
     fn a_filename_field_is_inserted_and_follows_the_drawing_name() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.document.source_path = Some(r"C:\work\TITLEBLOCK.dwg".to_string());
@@ -647,7 +647,7 @@ mod mission_m042_tests {
 
     #[test]
     fn a_date_field_uses_the_requested_format() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let text = add_text(&mut app);
 
@@ -668,7 +668,7 @@ mod mission_m042_tests {
 
     #[test]
     fn the_expression_can_be_read_back_without_changing_it() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let text = add_text(&mut app);
         let _ = app.run_command_line(&format!("-FIELD {:X} FILENAME", text.value()));
@@ -688,7 +688,7 @@ mod mission_m055_tests {
     use super::super::super::*;
     use super::all_output;
 
-    fn enter_layout(app: &mut OpenCADStudio) {
+    fn enter_layout(app: &mut Tascad) {
         let i = app.active_tab;
         let name = app.tabs[i]
             .scene
@@ -700,7 +700,7 @@ mod mission_m055_tests {
         app.tabs[i].scene.load_current_layout_state();
     }
 
-    fn viewport_rects(app: &OpenCADStudio) -> Vec<(i64, i64, i64, i64)> {
+    fn viewport_rects(app: &Tascad) -> Vec<(i64, i64, i64, i64)> {
         let i = app.active_tab;
         let layout_block = app.tabs[i].scene.current_layout_block_handle_pub();
         let mut rects: Vec<(i64, i64, i64, i64)> = app.tabs[i]
@@ -727,7 +727,7 @@ mod mission_m055_tests {
 
     #[test]
     fn four_viewports_can_be_saved_and_restored_after_deleting_two() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         enter_layout(&mut app);
 
@@ -768,7 +768,7 @@ mod mission_m055_tests {
 
     #[test]
     fn saved_configurations_are_listed_and_can_be_deleted() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         enter_layout(&mut app);
         let _ = app.run_command_line("VPORTS 2V");
@@ -801,7 +801,7 @@ mod mission_m055_tests {
 
     #[test]
     fn restoring_an_unknown_configuration_names_the_missing_one() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         enter_layout(&mut app);
 
@@ -816,7 +816,7 @@ mod mission_m058_tests {
     use super::super::super::*;
     use super::all_output;
 
-    fn enter_layout(app: &mut OpenCADStudio) {
+    fn enter_layout(app: &mut Tascad) {
         let i = app.active_tab;
         let name = app.tabs[i]
             .scene
@@ -828,7 +828,7 @@ mod mission_m058_tests {
         app.tabs[i].scene.load_current_layout_state();
     }
 
-    fn viewports(app: &OpenCADStudio) -> Vec<document::Handle> {
+    fn viewports(app: &Tascad) -> Vec<document::Handle> {
         let i = app.active_tab;
         let layout_block = app.tabs[i].scene.current_layout_block_handle_pub();
         app.tabs[i]
@@ -846,7 +846,7 @@ mod mission_m058_tests {
             .collect()
     }
 
-    fn vp(app: &OpenCADStudio, handle: document::Handle) -> &document::entities::Viewport {
+    fn vp(app: &Tascad, handle: document::Handle) -> &document::entities::Viewport {
         match app.tabs[app.active_tab].scene.document.get_entity(handle) {
             Some(document::EntityType::Viewport(vp)) => vp,
             _ => panic!("viewport missing"),
@@ -855,7 +855,7 @@ mod mission_m058_tests {
 
     #[test]
     fn maximizing_keeps_the_scale_and_restoring_puts_the_viewport_back() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         enter_layout(&mut app);
         let _ = app.run_command_line("VPORTS 2H");
@@ -922,7 +922,7 @@ mod mission_m058_tests {
 
     #[test]
     fn restoring_without_maximizing_is_refused() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         enter_layout(&mut app);
         let _ = app.run_command_line("VPORTS SINGLE");
@@ -935,7 +935,7 @@ mod mission_m058_tests {
 
     #[test]
     fn maximizing_in_model_space_is_refused() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         let _ = app.run_command_line("VPMAX");
@@ -949,13 +949,13 @@ mod mission_m059_tests {
     use super::super::super::*;
     use super::all_output;
 
-    fn open_layout(app: &mut OpenCADStudio, name: &str) {
+    fn open_layout(app: &mut Tascad, name: &str) {
         let i = app.active_tab;
         app.tabs[i].scene.set_current_layout(name.to_string());
         app.tabs[i].scene.load_current_layout_state();
     }
 
-    fn set_sheet(app: &mut OpenCADStudio, width: f64, height: f64, style: &str) {
+    fn set_sheet(app: &mut Tascad, width: f64, height: f64, style: &str) {
         let i = app.active_tab;
         let layout = app.tabs[i].scene.current_layout.clone();
         let mut ps = app.tabs[i]
@@ -971,7 +971,7 @@ mod mission_m059_tests {
 
     #[test]
     fn two_named_setups_can_be_saved_listed_and_applied() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let first = app.tabs[i]
@@ -1012,7 +1012,7 @@ mod mission_m059_tests {
 
     #[test]
     fn a_setup_can_be_renamed_and_deleted() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let first = app.tabs[i]
@@ -1039,7 +1039,7 @@ mod mission_m059_tests {
 
     #[test]
     fn applying_an_unknown_setup_is_refused() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let first = app.tabs[i]
@@ -1069,7 +1069,7 @@ mod mission_m061_tests {
         (dir, path)
     }
 
-    fn add_diagonal(app: &mut OpenCADStudio) {
+    fn add_diagonal(app: &mut Tascad) {
         let i = app.active_tab;
         app.tabs[i]
             .scene
@@ -1093,7 +1093,7 @@ mod mission_m061_tests {
 
     #[test]
     fn preview_writes_a_real_svg_with_the_layout_paper_aspect() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         add_diagonal(&mut app);
         let (_path_guard, path) = temp_svg("model");
@@ -1113,7 +1113,7 @@ mod mission_m061_tests {
 
     #[test]
     fn preview_follows_the_layout_page_setup() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         add_diagonal(&mut app);
@@ -1145,7 +1145,7 @@ mod mission_m061_tests {
 
     #[test]
     fn a_preview_of_empty_space_is_refused() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let (_path_guard, path) = temp_svg("empty");
 
@@ -1198,7 +1198,7 @@ mod mission_m070_tests {
         std::fs::write(dir.join("plan.dwg"), bytes).unwrap();
     }
 
-    fn attach(app: &mut OpenCADStudio, dir: &std::path::Path) -> u64 {
+    fn attach(app: &mut Tascad, dir: &std::path::Path) -> u64 {
         let i = app.active_tab;
         app.tabs[i].current_path = Some(dir.join("host.dwg"));
         let mut record = document::tables::BlockRecord::new("PLAN");
@@ -1217,7 +1217,7 @@ mod mission_m070_tests {
 
     #[test]
     fn a_layer_and_a_block_can_be_bound_from_the_command_line() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let (_dir_guard, dir) = fixture_dir("cmd");
         write_source(&dir);
@@ -1287,7 +1287,7 @@ mod mission_m070_tests {
 
     #[test]
     fn an_unknown_reference_is_refused_and_nothing_is_copied() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let (_dir_guard, dir) = fixture_dir("missingref");
         write_source(&dir);
@@ -1314,14 +1314,14 @@ mod mission_m076_tests {
 
     /// A layer state keys each row by layer handle, so a test layer needs a
     /// real one — exactly what the LAYER command does when it creates a row.
-    fn add_layer(app: &mut OpenCADStudio, name: &str) {
+    fn add_layer(app: &mut Tascad, name: &str) {
         let i = app.active_tab;
         let mut layer = document::tables::Layer::new(name);
         layer.handle = app.tabs[i].scene.document.allocate_handle();
         app.tabs[i].scene.document.layers.add(layer).unwrap();
     }
 
-    fn layer_off(app: &OpenCADStudio, name: &str) -> bool {
+    fn layer_off(app: &Tascad, name: &str) -> bool {
         app.tabs[app.active_tab]
             .scene
             .document
@@ -1332,7 +1332,7 @@ mod mission_m076_tests {
             .off
     }
 
-    fn set_off(app: &mut OpenCADStudio, name: &str, off: bool) {
+    fn set_off(app: &mut Tascad, name: &str, off: bool) {
         let i = app.active_tab;
         app.tabs[i]
             .scene
@@ -1344,7 +1344,7 @@ mod mission_m076_tests {
             .off = off;
     }
 
-    fn set_color(app: &mut OpenCADStudio, name: &str, index: u8) {
+    fn set_color(app: &mut Tascad, name: &str, index: u8) {
         let i = app.active_tab;
         app.tabs[i]
             .scene
@@ -1355,7 +1355,7 @@ mod mission_m076_tests {
             .color = document::types::Color::Index(index);
     }
 
-    fn layer_color(app: &OpenCADStudio, name: &str) -> document::types::Color {
+    fn layer_color(app: &Tascad, name: &str) -> document::types::Color {
         app.tabs[app.active_tab]
             .scene
             .document
@@ -1373,7 +1373,7 @@ mod mission_m076_tests {
 
     #[test]
     fn three_layers_turned_off_come_back_on() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         for name in ["WALLS", "DOORS", "WINDOWS"] {
             add_layer(&mut app, name);
@@ -1400,7 +1400,7 @@ mod mission_m076_tests {
 
     #[test]
     fn a_restore_filter_touches_only_the_named_properties() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         add_layer(&mut app, "WALLS");
         set_color(&mut app, "WALLS", 1);
@@ -1423,7 +1423,7 @@ mod mission_m076_tests {
 
     #[test]
     fn a_state_can_be_renamed_and_round_tripped_through_a_las_file() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         add_layer(&mut app, "WALLS");
         set_off(&mut app, "WALLS", true);
@@ -1483,14 +1483,14 @@ mod mission_m078_tests {
     }
 
     /// A layer a translation can act on needs a real handle.
-    fn add_layer(app: &mut OpenCADStudio, name: &str) {
+    fn add_layer(app: &mut Tascad, name: &str) {
         let i = app.active_tab;
         let mut layer = document::tables::Layer::new(name);
         layer.handle = app.tabs[i].scene.document.allocate_handle();
         app.tabs[i].scene.document.layers.add(layer).unwrap();
     }
 
-    fn add_line(app: &mut OpenCADStudio, layer: &str) {
+    fn add_line(app: &mut Tascad, layer: &str) {
         let i = app.active_tab;
         let mut line = document::entities::Line::new();
         line.common.layer = layer.to_string();
@@ -1499,7 +1499,7 @@ mod mission_m078_tests {
             .add_entity(document::EntityType::Line(line));
     }
 
-    fn line_layers(app: &OpenCADStudio) -> Vec<String> {
+    fn line_layers(app: &Tascad) -> Vec<String> {
         app.tabs[app.active_tab]
             .scene
             .document
@@ -1528,7 +1528,7 @@ mod mission_m078_tests {
 
     #[test]
     fn a_mapping_moves_objects_and_purges_the_source() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{ "op": "new" }"#);
         let (_dir_guard, dir) = temp_dir("apply");
         let standards = write_standards(&dir, &["WALLS"]);
@@ -1567,7 +1567,7 @@ mod mission_m078_tests {
 
     #[test]
     fn a_saved_mapping_list_can_be_reused_on_another_drawing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{ "op": "new" }"#);
         let (_dir_guard, dir) = temp_dir("reuse");
         let standards = write_standards(&dir, &["WALLS", "DOORS"]);
@@ -1614,7 +1614,7 @@ mod mission_m078_tests {
 
     #[test]
     fn a_target_the_standards_do_not_define_is_reported_and_nothing_moves() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{ "op": "new" }"#);
         let (_dir_guard, dir) = temp_dir("missing");
         let standards = write_standards(&dir, &["WALLS"]);

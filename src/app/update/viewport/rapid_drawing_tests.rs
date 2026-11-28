@@ -18,8 +18,8 @@ fn discrete_snap_preview_is_rate_limited_to_60_hz() {
     assert!(dwell.discrete_preview_due_at(last + std::time::Duration::from_millis(16)));
 }
 
-fn drawing_app(command: &str) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing_app(command: &str) -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.tabs[app.active_tab]
         .scene
@@ -43,12 +43,12 @@ fn drawing_app(command: &str) -> OpenCADStudio {
 /// more (common on a loaded CI runner) arms the coalescing gate, which
 /// would withhold the next move; these tests are about what each move
 /// does, not about the gate, whose own tests arm it explicitly.
-fn move_to(app: &mut OpenCADStudio, at: Point) {
+fn move_to(app: &mut Tascad, at: Point) {
     app.move_pass_due = None;
     let _ = app.update(Message::ViewportMove(at));
 }
 
-fn screen(app: &OpenCADStudio, point: glam::DVec3) -> Point {
+fn screen(app: &Tascad, point: glam::DVec3) -> Point {
     let p = app.tabs[app.active_tab]
         .scene
         .camera
@@ -227,7 +227,7 @@ fn ortho_in_a_3d_view_runs_up_the_z_axis_and_keeps_that_level() {
     let mut app = drawing_app("LINE");
     let _ = app.apply_view_preset("SWISO");
     app.ortho_mode = true;
-    let click = |app: &mut OpenCADStudio, aim: glam::DVec3| {
+    let click = |app: &mut Tascad, aim: glam::DVec3| {
         let at = screen(app, aim);
         move_to(app, at);
         let _ = app.update(Message::ViewportLeftPressAt(at));
@@ -346,7 +346,7 @@ fn drawing_preview_keeps_the_new_object_colour_on_full_and_fast_passes() {
             .creation_preview_color(i)
             .unwrap_or_else(|| panic!("{command} draws a new object"));
         assert_ne!(want, WireModel::CYAN, "{command}");
-        let colours = |app: &OpenCADStudio| -> Vec<[f32; 4]> {
+        let colours = |app: &Tascad| -> Vec<[f32; 4]> {
             app.tabs[i]
                 .scene
                 .preview_wires
@@ -396,7 +396,7 @@ fn a_move_during_a_command_asks_for_the_interaction_index() {
     use crate::modules::draw::layers::layoff::LayerOffCommand;
     use document::{entities::Line, types::Vector3, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -426,7 +426,7 @@ fn stretch_cursor_move_keeps_live_lines_visible_even_during_fast_pointer_updates
     use crate::modules::draw::modify::stretch::StretchCommand;
     use document::{entities::Line, types::Vector3, EntityType};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -452,7 +452,7 @@ fn stretch_cursor_move_keeps_live_lines_visible_even_during_fast_pointer_updates
     assert!(matches!(cmd.on_point(base), CmdResult::NeedPoint));
     app.tabs[i].active_cmd = Some(Box::new(cmd));
 
-    let preview_has_endpoint = |app: &OpenCADStudio, x: f32, y: f32| {
+    let preview_has_endpoint = |app: &Tascad, x: f32, y: f32| {
         app.tabs[i].scene.preview_wires.iter().any(|wire| {
             wire.points
                 .iter()
@@ -855,7 +855,7 @@ fn dynamic_input_guide_anchor_follows_a_wheel_zoom() {
     );
 }
 
-fn rubber_band_drawn(app: &OpenCADStudio) -> bool {
+fn rubber_band_drawn(app: &Tascad) -> bool {
     let (segment, wires) = app.tabs[app.active_tab].scene.shown_rubber_band();
     segment.is_some() || !wires.is_empty()
 }

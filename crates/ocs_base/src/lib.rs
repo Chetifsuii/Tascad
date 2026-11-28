@@ -1,4 +1,4 @@
-//! Open CAD Studio's foundations: localisation, configuration, platform
+//! Tascad's foundations: localisation, configuration, platform
 //! glue and small helpers that know nothing about CAD.
 
 pub mod config;

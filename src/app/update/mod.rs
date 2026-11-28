@@ -1,4 +1,4 @@
-use super::{ArrowKey, Message, OpenCADStudio, TextEntryMode};
+use super::{ArrowKey, Message, Tascad, TextEntryMode};
 use crate::command::CadCommand;
 use crate::io::plot_style::PlotStyleTableExt as _;
 use crate::scene::VIEWCUBE_DRAW_PX;
@@ -11,7 +11,7 @@ use iced::Task;
 /// keyboard can't reach the main window (command line, F-key toggles, edit
 /// shortcuts) while a dialog is up. `CommandEscape` is handled separately (it
 /// closes the modal); a modal's own text fields emit their own messages, which
-/// are not in this set. See [`OpenCADStudio::update`] and #126. The grid and
+/// are not in this set. See [`Tascad::update`] and #126. The grid and
 /// grid-snap toggles are not in it: F7 and F9 reach them only through
 /// `ShortcutPressed`, so what is left is a click on their controls.
 pub(crate) fn is_modal_blocked_key_msg(msg: &Message) -> bool {
@@ -204,7 +204,7 @@ pub(in crate::app) mod viewport_snap;
 #[cfg(test)]
 mod xref_manager_preview_tests;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn reset_modal_geometry(&mut self) {
         self.modal_offset = iced::Vector::ZERO;
         self.modal_resize = iced::Vector::ZERO;
@@ -1430,7 +1430,7 @@ impl OpenCADStudio {
 
 mod dispatch;
 
-impl OpenCADStudio {
+impl Tascad {
 
     /// The colour the Select Color panel shows as "Current", and whether the
     /// selection it edits has mixed colours. A mixed selection starts from the
@@ -1813,19 +1813,19 @@ fn mcp_client_setup() -> (String, String) {
     } else {
         let exe = std::env::current_exe()
             .map(|p| p.to_string_lossy().into_owned())
-            .unwrap_or_else(|_| "OpenCADStudio".into());
+            .unwrap_or_else(|_| "Tascad".into());
         (exe, Vec::new())
     };
     args.push("--mcp".into());
     let config = serde_json::json!({
-        "mcpServers": { "opencadstudio": { "command": command, "args": args } }
+        "mcpServers": { "tascad": { "command": command, "args": args } }
     });
     let config = serde_json::to_string_pretty(&config).unwrap_or_default();
     let quoted: Vec<String> = std::iter::once(&command)
         .chain(&args)
         .map(|a| if a.contains(' ') { format!("\"{a}\"") } else { a.clone() })
         .collect();
-    let add_line = format!("claude mcp add opencadstudio -- {}", quoted.join(" "));
+    let add_line = format!("claude mcp add tascad -- {}", quoted.join(" "));
     (config, add_line)
 }
 

@@ -5,7 +5,7 @@ use super::util::*;
 use super::{format_size, VIEWCUBE_HIT_SIZE};
 use crate::app::helpers::{parse_coord, ucs_rotate_vec, ucs_to_wcs, ucs_z_axis, CoordKind};
 use crate::app::TextEntryMode;
-use crate::app::{Message, OpenCADStudio, POLY_START_DELAY_MS};
+use crate::app::{Message, Tascad, POLY_START_DELAY_MS};
 use crate::modules::ModuleEvent;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::plugin::v4_support;
@@ -44,7 +44,7 @@ pub(crate) use self::clipboard::*;
 pub(crate) use self::qselect_cmd::*;
 pub(crate) use self::properties::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn on_command_append_char(&mut self, s: String) -> Task<Message> {
         if let Some(task) = self.shift_glyph(&s) {
             return task;

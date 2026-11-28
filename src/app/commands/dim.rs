@@ -78,7 +78,7 @@ fn apply_xplode_overrides(piece: &mut document::EntityType, overrides: &XplodeOv
     }
 }
 
-fn selected_edge_body(app: &OpenCADStudio, tab: usize) -> Option<document::Handle> {
+fn selected_edge_body(app: &Tascad, tab: usize) -> Option<document::Handle> {
     let scene = &app.tabs.get(tab)?.scene;
     let selected = scene.selected_handles_in_order();
     let [handle] = selected.as_slice() else {
@@ -96,7 +96,7 @@ fn selected_edge_body(app: &OpenCADStudio, tab: usize) -> Option<document::Handl
 }
 
 fn solid_edge_sources(
-    app: &mut OpenCADStudio,
+    app: &mut Tascad,
     tab: usize,
 ) -> Vec<(document::Handle, ocs_solid::model::Brep)> {
     let handles = app.tabs[tab]
@@ -125,7 +125,7 @@ fn solid_edge_sources(
         .collect()
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_dim(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         match cmd {
             "DIMALIGNED" => {
@@ -2216,7 +2216,7 @@ fn title_case(s: &str) -> String {
         .join(" ")
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// TXT2MTXT on the selection (in selection order), as one undo step.
     fn apply_txt2mtxt(&mut self, i: usize) {
         let scene = &self.tabs[i].scene;

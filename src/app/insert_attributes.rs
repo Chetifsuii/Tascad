@@ -1,13 +1,13 @@
 //! The insertion-time attribute form: `ATTDIA` answers the whole attribute list
 //! at once, and the answers go back through the parked insert command.
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, Tascad};
 use crate::ui::window::insert_attr_dialog::{
     AttrFormEdit, InsertAttrMsg, InsertAttrRow, InsertAttrState,
 };
 use document::entities::AttributeDefinition;
 use iced::Task;
 
-impl OpenCADStudio {
+impl Tascad {
     /// Ask for every attribute the operator has to answer, prefilled with the
     /// defaults the prompt chain would have offered.
     pub(super) fn open_insert_attr_dialog(

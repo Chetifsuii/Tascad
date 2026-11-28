@@ -12,7 +12,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::ui::window::anno_scale_prompt::{AnnoScaleMsg, AnnoScalePrompt};
 
 /// The question is asked (the user's setting).
@@ -30,7 +30,7 @@ pub(crate) fn set_annotation_scale_prompt(on: bool) {
     ON.store(on, Ordering::Relaxed);
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The command just started makes an annotative object with the current
     /// style: ask for the annotation scale, once per session.
     pub(super) fn ask_annotation_scale_if_first(&mut self) {

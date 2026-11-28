@@ -1,9 +1,9 @@
 #[cfg(test)]
 mod layer_filter_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn app_with_layers() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_layers() -> Tascad {
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         for (name, color) in [("DIMS-A", 1), ("DIMS-B", 7), ("WALLS", 1)] {
             let _ = app.run_command_line(&format!("-LAYER NEW {name}"));
@@ -12,7 +12,7 @@ mod layer_filter_tests {
         app
     }
 
-    fn matching(app: &OpenCADStudio, filter: &str) -> Vec<String> {
+    fn matching(app: &Tascad, filter: &str) -> Vec<String> {
         let filter = app
             .layer_filters
             .iter()

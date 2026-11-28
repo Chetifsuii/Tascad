@@ -1,11 +1,11 @@
-# OpenCADStudio Community Fonts
+# Tascad Community Fonts
 
-Thư mục này là **kho font cộng đồng** của OpenCADStudio. Khi mở một bản vẽ
+Thư mục này là **kho font cộng đồng** của Tascad. Khi mở một bản vẽ
 DWG/DXF tham chiếu font (`.shx`) không có trên máy, ứng dụng sẽ hỏi người dùng
 và tự động tải font từ thư mục này, thay vì vẽ chữ bằng font thay thế bị lệch/vỡ.
 
 When a drawing references an `.shx` font that is missing on the machine,
-OpenCADStudio offers to download it from this folder automatically instead of
+Tascad offers to download it from this folder automatically instead of
 rendering with a mismatched substitute font.
 
 ## Cách đóng góp / How to contribute
@@ -23,7 +23,7 @@ rendering with a mismatched substitute font.
    source and license below.
 
 Ứng dụng tải font về thư mục cài đặt người dùng
-(`%APPDATA%/OpenCADStudio/fonts` trên Windows) và dùng lại cho các lần mở sau.
+(`%APPDATA%/Tascad/fonts` trên Windows) và dùng lại cho các lần mở sau.
 
 ## Danh mục font / Font catalog
 

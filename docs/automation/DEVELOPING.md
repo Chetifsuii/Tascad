@@ -6,8 +6,8 @@ contributors iterating on the bridge itself: the stdio JSON-RPC layer in
 
 ## Fast iteration: no version bumps needed
 
-- Run the bridge straight from a local build: `target/debug/OpenCADStudio --mcp`
-  for speed, `target/release/OpenCADStudio --mcp` when close to shipping.
+- Run the bridge straight from a local build: `target/debug/Tascad --mcp`
+  for speed, `target/release/Tascad --mcp` when close to shipping.
   Both report the same handshake; only the `build_profile` field differs.
 - Tool-surface changes need no version-number change. `serverInfo` carries a
   content `tool_schema` digest plus the `build_rev` revision hash, so staleness

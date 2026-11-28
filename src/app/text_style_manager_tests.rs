@@ -18,8 +18,8 @@ fn exact_style(name: &str) -> TextStyle {
 }
 
 /// A clean drawing with the style "Exact", a TEXT and an MTEXT using it.
-fn app_with_exact_style() -> (OpenCADStudio, Handle, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_exact_style() -> (Tascad, Handle, Handle) {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let doc = &mut app.tabs[i].scene.document;
@@ -41,7 +41,7 @@ pub(super) fn pick(choice: FontChoice) -> Message {
     Message::TextStyleFont(FontPickerEvent::Pick(choice))
 }
 
-fn stored(app: &OpenCADStudio, name: &str) -> Option<TextStyle> {
+fn stored(app: &Tascad, name: &str) -> Option<TextStyle> {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -50,7 +50,7 @@ fn stored(app: &OpenCADStudio, name: &str) -> Option<TextStyle> {
         .cloned()
 }
 
-fn style_of(app: &OpenCADStudio, handle: Handle) -> String {
+fn style_of(app: &Tascad, handle: Handle) -> String {
     match app.tabs[app.active_tab].scene.document.get_entity(handle) {
         Some(EntityType::Text(text)) => text.style.clone(),
         Some(EntityType::MText(text)) => text.style.clone(),
@@ -58,12 +58,12 @@ fn style_of(app: &OpenCADStudio, handle: Handle) -> String {
     }
 }
 
-fn open_on(app: &mut OpenCADStudio, name: &str) {
+fn open_on(app: &mut Tascad, name: &str) {
     let _ = app.update(Message::TextStyleDialogOpen);
     let _ = app.update(Message::TextStyleDialogSelect(name.to_string()));
 }
 
-fn rename(app: &mut OpenCADStudio, old: &str, new: &str) {
+fn rename(app: &mut Tascad, old: &str, new: &str) {
     let _ = app.update(Message::StyleRenameStart(StyleKind::Text, old.to_string()));
     let _ = app.update(Message::StyleRenameEdit(new.to_string()));
     let _ = app.update(Message::StyleRenameCommit(StyleKind::Text));
@@ -321,7 +321,7 @@ fn the_window_names_the_field_to_fix_and_why() {
 /// The style of every text a rename has to follow: the TEXT and MTEXT, an
 /// attribute definition and a TEXT in a block definition, and an INSERT's
 /// attribute.
-fn styles_of(app: &OpenCADStudio, handles: &[Handle]) -> Vec<String> {
+fn styles_of(app: &Tascad, handles: &[Handle]) -> Vec<String> {
     let doc = &app.tabs[app.active_tab].scene.document;
     handles
         .iter()

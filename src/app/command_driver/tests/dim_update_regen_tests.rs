@@ -1,14 +1,14 @@
 #[cfg(test)]
 mod dim_update_regen_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::entities::dimension::as_dimension;
     use document::entities::Dimension;
     use document::entities::Line;
     use document::types::Vector3;
 
     /// A line with a linear dimension associated to its two ends.
-    fn app_with_associative_dimension() -> (OpenCADStudio, document::Handle, document::Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_associative_dimension() -> (Tascad, document::Handle, document::Handle) {
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let line = app.tabs[i]
@@ -32,7 +32,7 @@ mod dim_update_regen_tests {
         (app, line, dimension)
     }
 
-    fn last_output(app: &OpenCADStudio) -> String {
+    fn last_output(app: &Tascad) -> String {
         app.command_line
             .history
             .iter()
@@ -42,7 +42,7 @@ mod dim_update_regen_tests {
             .unwrap_or_default()
     }
 
-    fn all_output(app: &OpenCADStudio) -> String {
+    fn all_output(app: &Tascad) -> String {
         app.command_line
             .history
             .iter()

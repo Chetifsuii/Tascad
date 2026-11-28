@@ -1,6 +1,6 @@
-# OpenCADStudio Changelog
+# Tascad Changelog
 
-> **Summary:** OpenCADStudio follows a weekly release cycle (Sunday 12:00 UTC) with versioning formatted as `v<Year>.<Week>` (e.g. `v2026.41`). This master changelog indexes all releases with an executive summary and links to dedicated per-release changelog documents located in [`changelogs/`](changelogs/).
+> **Summary:** Tascad follows a weekly release cycle (Sunday 12:00 UTC) with versioning formatted as `v<Year>.<Week>` (e.g. `v2026.41`). This master changelog indexes all releases with an executive summary and links to dedicated per-release changelog documents located in [`changelogs/`](changelogs/).
 
 ---
 
@@ -52,10 +52,10 @@
 
 ### 🌟 Key Highlights
 * **Dynamic Block Authoring:** Added the Block Editor workflow for native parameters and actions, including Move, Scale, Rotate, Flip, Stretch, Polar Stretch, Array, Visibility, Lookup tables, and Block Properties Tables. Evaluated references respond to definition and parameter changes. *(Contributed by [@KarimJerbi](https://github.com/KarimJerbi))*
-* **Import and Conversion:** Added `IMPORT`/`DGNIMPORT` workflows for DGN, 3D Studio, SAT/ACIS, STEP, IGES, and WMF, plus PDF geometry import and SHX text recognition. Improved STEP/IGES surfaces and colors, DGN cells and text, and reader hardening. *(Contributed by [@ramox81](https://github.com/ramox81), [@HakanSeven12](https://github.com/HakanSeven12), and [@sclMAX](https://github.com/sclMAX))*
+* **Import and Conversion:** Added `IMPORT`/`DGNIMPORT` workflows for DGN, 3D Studio, SAT/ACIS, STEP, IGES, and WMF, plus PDF geometry import and SHX text recognition. Improved STEP/IGES surfaces and colors, DGN cells and text, and reader hardening. *(Contributed by [@ramox81](https://github.com/ramox81), [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER), and [@sclMAX](https://github.com/sclMAX))*
 * **Workspace and Graphic Attributes:** Added dockable/floating palette groups, vertical icon rails, auto-hide behavior, draggable tabs, and a Graphic Attributes palette. *(Docking workspace and Graphic Attributes palette contributed by [@MarcelP102](https://github.com/MarcelP102))*
 * **Web and File Workflows:** Added in-place browser saving, PWA offline use and recovery, worker-routed file operations, web plot preview, and expanded image handling. *(Contributed by [@afonsop](https://github.com/afonsop))*
-* **Drafting and Layout:** Added `-VIEW` presets, `DVIEW` twist, `MVSETUP`, `PUBLISH`, `TXT2MTXT`, `ATTMAN`, richer `REFEDIT`, layout viewport creation and copying, and improvements to selection, snapping, `STRETCH`, `TRIM`/`EXTEND`, and measurements. *(Contributed by [@ramox81](https://github.com/ramox81), [@HakanSeven12](https://github.com/HakanSeven12), and [@gianlucafiore](https://github.com/gianlucafiore))*
+* **Drafting and Layout:** Added `-VIEW` presets, `DVIEW` twist, `MVSETUP`, `PUBLISH`, `TXT2MTXT`, `ATTMAN`, richer `REFEDIT`, layout viewport creation and copying, and improvements to selection, snapping, `STRETCH`, `TRIM`/`EXTEND`, and measurements. *(Contributed by [@ramox81](https://github.com/ramox81), [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER), and [@gianlucafiore](https://github.com/gianlucafiore))*
 * **Automation and Plugins:** Extended MCP preflight, dynamic entity schemas, batch bindings and specialist guides; added plugin reference-only entities and plugin-defined entity labels. *(Contributed by [@KarimJerbi](https://github.com/KarimJerbi), [@YsDirector](https://github.com/YsDirector), and [@schoeller](https://github.com/schoeller))*
 
 ---
@@ -65,9 +65,9 @@
 > **Summary:** Major feature milestone introducing the Sheet Set Manager (`SHEETSET`) with `.dst` project support; the automated entity `COUNT` command and palette with dynamic table generation; network-integrated associative swept surfaces (`SWEEP`); complete right-to-left (RTL) text layout in `MTEXT`; independent dimension style per-end arrowheads (`DIMBLK1`/`DIMBLK2`); table cell style overrides; GPU hardware selection options (Metal/OpenGL); MCP differential capture payload optimizations; and extensive drafting, plotting, spatial indexing, and memory fixes.
 
 ### 🌟 Key Highlights
-* **Sheet Set Manager (`SHEETSET`):** Complete Sheet Set Manager palette, `.dst` project wizard, cross-drawing sheet fields, drawing lock-file coordination, and background sheet opening. *(Contributed by [@ramox81](https://github.com/ramox81) and [@HakanSeven12](https://github.com/HakanSeven12))*
-* **Automated Entity Counting (`COUNT`):** Interactive block counting across model space or designated boundaries, collision diagnostics, and live evaluated count table insertion. *(Contributed by [@ramox81](https://github.com/ramox81) and [@HakanSeven12](https://github.com/HakanSeven12))*
-* **Associative Swept Surfaces & 3D Modeling:** Network-tracked associative swept surfaces (`SWEEP`) with path-relative base points, miter corner history, B-rep `MASSPROP`, and curved offset/fillets. *(Contributed by [@ramox81](https://github.com/ramox81) and [@HakanSeven12](https://github.com/HakanSeven12))*
+* **Sheet Set Manager (`SHEETSET`):** Complete Sheet Set Manager palette, `.dst` project wizard, cross-drawing sheet fields, drawing lock-file coordination, and background sheet opening. *(Contributed by [@ramox81](https://github.com/ramox81) and [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER))*
+* **Automated Entity Counting (`COUNT`):** Interactive block counting across model space or designated boundaries, collision diagnostics, and live evaluated count table insertion. *(Contributed by [@ramox81](https://github.com/ramox81) and [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER))*
+* **Associative Swept Surfaces & 3D Modeling:** Network-tracked associative swept surfaces (`SWEEP`) with path-relative base points, miter corner history, B-rep `MASSPROP`, and curved offset/fillets. *(Contributed by [@ramox81](https://github.com/ramox81) and [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER))*
 * **Advanced Typography & Table Overrides:** Fully compliant right-to-left (RTL) text rendering in `MTEXT`, exact bounding boxes for shaped/rotated text fields, and in-place table cell style overrides with automated formula updates. *(Contributed by [@ramox81](https://github.com/ramox81))*
 * **Dimension Style Independent Arrowheads (`DIMBLK1`/`DIMBLK2`):** Supported independent arrowhead configurations for start and end leaders with real-time preview synchronization. *(Contributed by [@KarimJerbi](https://github.com/KarimJerbi))*
 * **GPU Platform Routing & Hardware Info:** Hardware-aware backend routing (Metal on macOS, OpenGL fallback for legacy hardware), hardware info in About dialog, and dedicated Graphics options tab. *(Contributed by [@KarimJerbi](https://github.com/KarimJerbi))*
@@ -79,7 +79,7 @@
 > **Summary:** Major release for release week 2026.40 (replacing the pulled `v2026.40` release). Introduces the interactive `FIELD` evaluation command and dialog, full `ATTDEF` attribute definition workflow parity, a redesigned tabbed Blocks palette with drag-and-drop insertion, multiscale pyramidal DeepZoom tiling & Set-of-Marks visual ID stamping for MCP vision tools, DWF/DGN and point cloud underlay support, dynamic input control (`DYNMODE`), script engine upgrades (`.scr`), TrueType embedded font PDF export, and smooth exponential zoom navigation. Incorporates immediate stability hotfixes for instant layer visibility toggling without CPU re-tessellation, 3D cylinder height input validation, load-time `BLOCK`/`ENDBLK` sentinel recovery, and MCP server request lifecycle & cancellation hardening.
 
 ### 🌟 Key Highlights
-* **Instant Layer Visibility Toggling:** Toggle visibility states directly on GPU batches without triggering CPU re-tessellation passes. *(Contributed by [@HakanSeven12](https://github.com/HakanSeven12))*
+* **Instant Layer Visibility Toggling:** Toggle visibility states directly on GPU batches without triggering CPU re-tessellation passes. *(Contributed by [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER))*
 * **`FIELD` Evaluation System & Dialog:** Real-time text/MText field evaluation, table formulas, block placeholders, and plot-time updates. *(Contributed by [@ramox81](https://github.com/ramox81))*
 * **Attribute Definition (`ATTDEF`) Parity:** Complete `ATTDEF`/`-ATTDEF` dialogs, tag visibility management, and ribbon integration. *(Contributed by [@ramox81](https://github.com/ramox81))*
 * **Blocks Palette Overhaul:** Redesigned Blocks palette with categorized tabs (Current Drawing, Recent, Favorites) and drag-and-drop insertion. *(Contributed by [@ramox81](https://github.com/ramox81))*
@@ -117,7 +117,7 @@
 * **Geometric Parametric Constraints Engine:** 2D constraint engine with `AUTOCONSTRAIN` and the interactive `CONSTRAINTBAR`. *(Contributed by [@ramox81](https://github.com/ramox81))*
 * **Polyline Arc & Offset Grip Editing:** Interactive radius grip editing for LWPOLYLINE arcs and parallel segment offset grips preserving connected geometry. *(Contributed by [@MarcelP102](https://github.com/MarcelP102))*
 * **Fusion Themes & UCS Face/Object Alignment:** Fusion Black and Fusion White visual themes, interactive sketch mode, and direct UCS alignment to solid 3D faces (`UCS FACE`). *(Contributed by [@dasmatus](https://github.com/dasmatus))*
-* **Associative Viewport Dimensions:** Associative dimensioning in layout viewports dynamically tied to 3D model geometry. *(Contributed by [@HakanSeven12](https://github.com/HakanSeven12), [@CiberNin](https://github.com/CiberNin), and [@kevin9327](https://github.com/kevin9327))*
-* **3Dconnexion SpaceMouse Support:** Native 6-DOF controller navigation support on Windows. *(Contributed by [@HakanSeven12](https://github.com/HakanSeven12))*
-* **Windows Plotting & Printing Subsystem:** Reliable DEVMODE queries, custom paper routing, and lenient CTB loading. *(Contributed by [@HakanSeven12](https://github.com/HakanSeven12) and [@CiberNin](https://github.com/CiberNin))*
+* **Associative Viewport Dimensions:** Associative dimensioning in layout viewports dynamically tied to 3D model geometry. *(Contributed by [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER), [@CiberNin](https://github.com/CiberNin), and [@kevin9327](https://github.com/kevin9327))*
+* **3Dconnexion SpaceMouse Support:** Native 6-DOF controller navigation support on Windows. *(Contributed by [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER))*
+* **Windows Plotting & Printing Subsystem:** Reliable DEVMODE queries, custom paper routing, and lenient CTB loading. *(Contributed by [@TASCAD_GITHUB_USER](https://github.com/TASCAD_GITHUB_USER) and [@CiberNin](https://github.com/CiberNin))*
 

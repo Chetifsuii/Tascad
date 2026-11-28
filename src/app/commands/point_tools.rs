@@ -9,7 +9,7 @@ use document::objects::ObjectType;
 use document::Handle;
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::modules::civil::point_group_query::{self as pq, Bad, Point};
 use crate::ui::window::point_group::{GroupRow, PgTab, PointGroupMsg, PointGroupWindow};
 use crate::ui::window::point_tools::{CorridorPointsWindow, DuplicatePointWindow, PointBlocksWindow, PointToolMsg, Resolution, Spatial};
@@ -116,7 +116,7 @@ pub fn point_groups(doc: &document::Document) -> Vec<(String, String, Vec<u32>, 
     out
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// CREATEPOINTGROUP: the Point Group Properties window of a new group.
     pub(in crate::app) fn open_point_group_window(&mut self) {
         let i = self.active_tab;
@@ -691,7 +691,7 @@ pub struct BlockJob {
     pub answer: Option<bool>,
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The next "Point Group - (n)" of the drawing in tab `i` holding
     /// `groups` point groups (the counter runs on through cancelled
     /// windows: measured).

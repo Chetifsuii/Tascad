@@ -95,7 +95,7 @@ fn polyline_vertex_count(entity: &AcadEntityType) -> Option<usize> {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn grip_ctrl_one_shot(
         &self,
         i: usize,

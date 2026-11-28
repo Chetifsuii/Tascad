@@ -3,10 +3,10 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::ui::ribbon::{KeyTipInput, KeyTipStep};
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn on_keytip(&mut self, input: KeyTipInput) -> Task<Message> {
         match input {
             KeyTipInput::AltTap if self.ribbon.keytips_active() => self.hide_keytips(),
@@ -93,12 +93,12 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::ui::ribbon::KeyTipInput;
 
     #[test]
     fn no_key_tips_on_the_start_tab() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         assert!(app.tabs[app.active_tab].is_start);
         let _ = app.on_keytip(KeyTipInput::AltTap);
         let _ = app.on_keytip(KeyTipInput::Open { refocus: false });

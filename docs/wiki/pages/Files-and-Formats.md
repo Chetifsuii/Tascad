@@ -1,6 +1,6 @@
 # Files and Formats
 
-Open CAD Studio reads and writes DWG and DXF itself, with no conversion service in between. Drawings you save open in other programs that read these formats, and theirs open here.
+Tascad reads and writes DWG and DXF itself, with no conversion service in between. Drawings you save open in other programs that read these formats, and theirs open here.
 
 ## Opening drawings
 
@@ -82,15 +82,15 @@ If a drawing cannot be read cleanly, the program offers to open it in **recovery
 
 ### IFCCAD (experimental)
 
-**Save As › IFCCAD** writes the drawing to the experimental IFCCAD profile of IFCX (`.ifccad`). This is for testing only: later versions may not read these files back. Keep your DWG or DXF original. The [IFCCAD guide](https://github.com/HakanSeven12/OpenCADStudio/blob/main/docs/ifccad.md) explains what is kept and what is not.
+**Save As › IFCCAD** writes the drawing to the experimental IFCCAD profile of IFCX (`.ifccad`). This is for testing only: later versions may not read these files back. Keep your DWG or DXF original. The [IFCCAD guide](https://github.com/TASCAD_GITHUB_USER/Tascad/blob/main/docs/ifccad.md) explains what is kept and what is not.
 
 ## Converting from the command line
 
 The desktop program can convert drawings without opening a window:
 
 ```bash
-OpenCADStudio --export input.dwg output.dxf
-OpenCADStudio --export old.dxf new.dwg --target-version R14
+Tascad --export input.dwg output.dxf
+Tascad --export old.dxf new.dwg --target-version R14
 ```
 
 See [Automation and Plugins](Automation-and-Plugins).

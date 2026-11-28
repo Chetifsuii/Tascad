@@ -1,5 +1,5 @@
 use super::helpers::{entity_type_key, entity_type_label, title_case_word};
-use super::{OpenCADStudio, VARIES_LABEL};
+use super::{Tascad, VARIES_LABEL};
 use crate::io::linetypes;
 use crate::scene::model::object::{GripDef, PropValue};
 use crate::scene::view::dispatch;
@@ -79,7 +79,7 @@ fn visual_style_properties_text(style: &document::objects::VisualStyle) -> Strin
         .join("\n")
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Rebuild the PropertiesPanel from the current entity selection.
     /// Preserves UI state (open pickers, edit buffer) across refreshes.
     /// Sections and title of the Properties panel's single-object page for
@@ -5107,7 +5107,7 @@ impl crate::scene::model::object::PropSection {
     /// `pub` so the external `cargo bench` harness
     /// (`benches/properties_selection_aggregation.rs`, a separate crate) can
     /// time the real selection-rebuild aggregation entry. The
-    /// `app::properties` module is private and `OpenCADStudio` itself is
+    /// `app::properties` module is private and `Tascad` itself is
     /// `pub(super)`, so neither the free `aggregate_sections` function nor an
     /// inherent app method is reachable externally; this bridge rides on the
     /// publicly reachable `PropSection` type instead (`#[doc(hidden)]` so it
@@ -6199,9 +6199,9 @@ mod asym_scale_tests {
     // #47: the uniform-scale opt-out must be per-tab. Fresh documents restart
     // handle numbering (seed 1), so two tabs hand out identical handles — an
     // app-global set leaks one tab's opt-out into the other.
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn tab_with_insert(app: &mut OpenCADStudio) -> (usize, document::Handle) {
+    fn tab_with_insert(app: &mut Tascad) -> (usize, document::Handle) {
         app.tab_counter += 1;
         let n = app.tab_counter;
         app.tabs
@@ -6217,7 +6217,7 @@ mod asym_scale_tests {
 
     #[test]
     fn asym_scale_opt_out_does_not_leak_across_tabs() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let (a, ha) = tab_with_insert(&mut app);
         let (b, hb) = tab_with_insert(&mut app);
         assert_eq!(
@@ -6351,7 +6351,7 @@ mod insert_unit_scale_tests {
 
 #[cfg(test)]
 mod apply_property_op_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use document::entities::Line;
     use document::types::{Color, Vector3};
 
@@ -6394,7 +6394,7 @@ mod apply_property_op_tests {
         }
     }
 
-    fn line_handle(app: &mut OpenCADStudio) -> document::Handle {
+    fn line_handle(app: &mut Tascad) -> document::Handle {
         let mut line = Line::new();
         line.start = Vector3::ZERO;
         line.end = Vector3::new(1.0, 0.0, 0.0);
@@ -6404,7 +6404,7 @@ mod apply_property_op_tests {
 
     #[test]
     fn empty_handles_does_not_invoke_or_dirty() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         let before = app.tabs[i].dirty;
         let called = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -6421,7 +6421,7 @@ mod apply_property_op_tests {
 
     #[test]
     fn applies_to_each_handle_sets_dirty_and_mutates() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         let h1 = line_handle(&mut app);
         let h2 = line_handle(&mut app);
@@ -6450,7 +6450,7 @@ mod apply_property_op_tests {
 
     #[test]
     fn missing_entity_does_not_abort_loop() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         let h1 = line_handle(&mut app);
         // A freshly allocated handle has no entity yet.
@@ -6491,11 +6491,11 @@ mod apply_property_op_tests {
 
 #[cfg(test)]
 mod chprop_integration_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
     use document::entities::Line;
     use document::types::{Color, LineWeight, Vector3};
 
-    fn line_handle(app: &mut OpenCADStudio) -> document::Handle {
+    fn line_handle(app: &mut Tascad) -> document::Handle {
         let mut line = Line::new();
         line.start = Vector3::ZERO;
         line.end = Vector3::new(1.0, 0.0, 0.0);
@@ -6515,7 +6515,7 @@ mod chprop_integration_tests {
     /// assertions deliberately check entity state only.
     #[test]
     fn prop_color_change_multiple_entities_undo_redo() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         let h1 = line_handle(&mut app);
         let h2 = line_handle(&mut app);
@@ -6604,7 +6604,7 @@ mod chprop_integration_tests {
 
     #[test]
     fn property_target_resolvers_discard_stale_handles() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         let existing = line_handle(&mut app);
         let stale = app.tabs[i].scene.document.allocate_handle();
@@ -6641,7 +6641,7 @@ mod chprop_integration_tests {
     /// to end and asserts that undo actually restores the prior colour.
     #[test]
     fn cli_chprop_undo_restores_previous_state() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         // The command line refuses a command while no drawing is open.
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
@@ -6690,7 +6690,7 @@ mod chprop_integration_tests {
     /// only the entity-level invariant.
     #[test]
     fn prop_change_on_locked_layer_is_ignored() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         let h = line_handle(&mut app);
 
@@ -6739,7 +6739,7 @@ mod chprop_integration_tests {
     /// branch sets it after `apply_property_op`).
     #[test]
     fn ribbon_lineweight_updates_after_change() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _h = line_handle(&mut app);
         let _ = app.automation_op(r#"{"op":"select","type":"Line"}"#);
 
@@ -6885,7 +6885,7 @@ mod grip_limit_tests {
         use document::types::Vector3;
 
         let select_n = |n: usize, limit: Option<i32>| -> usize {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = Tascad::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             if let Some(limit) = limit {
                 app.grip_object_limit = limit;
@@ -6933,14 +6933,14 @@ mod grip_limit_tests {
     /// round-trip test catches and a person does not.
     #[test]
     fn the_view_toggles_survive_a_save_and_load() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.show_viewcube = false;
         app.show_ucs_icon = false;
         app.ucs_icon_at_origin = false;
         app.selection_cycling = 2;
 
         let saved = app.current_settings();
-        let mut restored = OpenCADStudio::new_for_test();
+        let mut restored = Tascad::new_for_test();
         restored.apply_settings(&saved);
 
         assert!(!restored.show_viewcube, "the ViewCube must stay off");
@@ -6955,7 +6955,7 @@ mod grip_limit_tests {
     /// missed one.
     #[test]
     fn the_selection_settings_survive_a_save_and_load() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.pick_add = false;
         app.pick_drag_mode = 1;
         app.pick_auto = 1;
@@ -6963,7 +6963,7 @@ mod grip_limit_tests {
         app.grip_object_limit = 0;
 
         let saved = app.current_settings();
-        let mut restored = OpenCADStudio::new_for_test();
+        let mut restored = Tascad::new_for_test();
         restored.apply_settings(&saved);
 
         assert!(!restored.pick_add);
@@ -6984,7 +6984,7 @@ mod grip_limit_tests {
         use document::entities::{EntityType, Line};
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.grip_object_limit = 0;
         let i = app.active_tab;
@@ -7076,7 +7076,7 @@ mod aggregation_tests {
     // showing the current layer (0) as if both were on it.
     #[test]
     fn a_selection_on_two_layers_shows_varies_in_the_toolbar_layer_combo() {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         assert!(!app.tabs[i].is_start);
@@ -7101,7 +7101,7 @@ mod aggregation_tests {
 
 #[cfg(test)]
 mod arrow_tip_grips_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use document::{
         entities::{Dimension, DimensionLinear},
         types::Vector3,
@@ -7111,7 +7111,7 @@ mod arrow_tip_grips_tests {
 
     #[test]
     fn automatic_text_correction_preserves_arrow_tips() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         let mut d = DimensionLinear::horizontal(
             Vector3::new(10.0, 10.0, 0.0),
@@ -7157,11 +7157,11 @@ mod custom_class_title_tests {
     // "<Label> (<Native>)" form itself is covered by
     // plugin::entity_labels::display_type_title, and the live-manager
     // filtering by plugin::process::manager tests.
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
     #[test]
     fn single_entity_title_stays_native_without_a_loaded_plugin() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let i = app.active_tab;
         let mut entity = document::EntityType::Line(document::entities::Line::from_points(
             document::types::Vector3::ZERO,

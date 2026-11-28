@@ -1,7 +1,7 @@
 //! The RENAME dialog's state and messages; the renaming itself is
 //! `rename_named_object`, shared with the command-line form.
 
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, Tascad};
 use crate::ui::window::rename::{RenameMsg, State, KINDS};
 use document::TableEntry;
 use iced::Task;
@@ -50,7 +50,7 @@ fn items(doc: &document::Document, kind: &str) -> Vec<String> {
     names
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn open_rename_dialog(&mut self) {
         let doc = &self.tabs[self.active_tab].scene.document;
         let kind = KINDS.iter().position(|kind| *kind == "LAYER").unwrap_or(0);

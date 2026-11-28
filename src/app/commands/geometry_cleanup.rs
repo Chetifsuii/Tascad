@@ -1,7 +1,7 @@
 //! GEOMETRYCLEANUPOPEN, GEOMETRYCLEANUPCLOSE and the Geometry Cleanup
 //! palette: the scan of the selected objects and the repair of one error.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::modules::manage::geometry_cleanup as cleanup;
 use crate::modules::manage::geometry_cleanup_settings::{
     clean_tolerance, CleanupSettings, MIN_TOLERANCE,
@@ -27,7 +27,7 @@ const SYSVARS: &[&str] = &["GEOMETRYCLEANUPSTATE", "GEOMETRYCLEANUPZOOMPAN"];
 /// The colour index of the picked error's objects in review mode (red).
 const REVIEW_COLOR: i16 = 1;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_geometry_cleanup(
         &mut self,
         cmd: &str,

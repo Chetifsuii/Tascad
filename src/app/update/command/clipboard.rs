@@ -93,7 +93,7 @@ fn save_pasted_png(
     Ok(path)
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn on_paste_shortcut(&mut self) -> Task<Message> {
         if self.mtext_editor.is_some() {
             // Web reads via the browser's async Clipboard API (iced's

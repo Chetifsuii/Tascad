@@ -1,6 +1,6 @@
 //! Read-only object sampling for the selection-filter dialog.
 
-use crate::app::{OpenCADStudio, QSelectCondition, QSelectState};
+use crate::app::{Tascad, QSelectCondition, QSelectState};
 use crate::command::{CadCommand, CmdResult};
 use document::Handle;
 use glam::DVec3;
@@ -78,7 +78,7 @@ fn append_unique_conditions(target: &mut Vec<QSelectCondition>, incoming: Vec<QS
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn on_qselect_pick_object(&mut self) -> Task<crate::app::Message> {
         // Finish or cancel a condition edit first. Sampling only appends rows.
         if self
@@ -317,7 +317,7 @@ mod tests {
     fn sample_round_trip_keeps_selection_and_dialog_geometry() {
         use document::entities::Line;
         use document::types::Vector3;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let first = app.tabs[i]
@@ -400,10 +400,10 @@ mod tests {
         use crate::app::{Message, QSelectResult};
         use document::entities::{Circle, Line};
         use document::types::Vector3;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
-        let line = |app: &mut OpenCADStudio| {
+        let line = |app: &mut Tascad| {
             app.tabs[i]
                 .scene
                 .add_entity(document::EntityType::Line(Line::from_points(

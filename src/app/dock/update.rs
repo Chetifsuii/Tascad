@@ -1,13 +1,13 @@
 //! Dock state changes: drags, hover, open / close, and the queries the view
 //! and drop targeting share.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 
 /// Pointer travel (px) before pressing a title bar or icon becomes a drag,
 /// so a plain click never moves anything.
 const DOCK_DRAG_THRESHOLD: f32 = 5.0;
 
-impl OpenCADStudio {
+impl Tascad {
     /// Dock chrome interaction (grab / pin / resize / hover / move) applied to
     /// whichever panel the message names.
     pub(crate) fn on_dock(&mut self, m: crate::ui::dock::DockMsg) -> iced::Task<Message> {
@@ -1325,12 +1325,12 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod ui_state_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
 
     /// #2616: the Layer Manager and the file tabs come back as they were left.
     #[test]
     fn layers_pallet_and_file_tabs_survive_a_restart() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.open_layers_pallet();
         app.open_blocks_palette(None);
@@ -1340,7 +1340,7 @@ mod ui_state_tests {
         assert!(saved.show_block_palette);
         assert!(!saved.show_file_tabs);
 
-        let mut again = OpenCADStudio::new_for_test();
+        let mut again = Tascad::new_for_test();
         again.apply_config(saved);
         assert!(again.show_layers);
         assert!(again.show_block_palette);
@@ -1352,7 +1352,7 @@ mod ui_state_tests {
     #[test]
     fn external_references_pallet_survives_a_restart() {
         use crate::ui::dock::PanelId;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update(Message::ToggleXrefManager);
         assert!(app.dock_panel_visible(PanelId::ExternalReferences));
@@ -1360,7 +1360,7 @@ mod ui_state_tests {
         let saved = app.current_config();
         assert!(saved.show_external_references);
 
-        let mut again = OpenCADStudio::new_for_test();
+        let mut again = Tascad::new_for_test();
         again.apply_config(saved);
         again.automation_op(r#"{"op":"new"}"#);
         assert!(again.show_external_references);

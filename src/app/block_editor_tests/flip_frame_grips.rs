@@ -79,7 +79,7 @@ fn transported_flip_grip_uses_reference_frame_in_drawing_and_test_block() {
         app.tabs[i].scene.selected.insert(insert);
         app.tabs[i].selected_handle = Some(insert);
         app.refresh_properties();
-        let grip = |app: &OpenCADStudio| {
+        let grip = |app: &Tascad| {
             app.tabs[i]
                 .selected_grips
                 .iter()
@@ -199,12 +199,12 @@ fn flipped_linear_grip_and_properties_follow_the_reflected_axis_with_history() {
             .block_test
             .as_ref()
             .map_or(reference, |test| test.insert);
-        let select = |app: &mut OpenCADStudio| {
+        let select = |app: &mut Tascad| {
             app.tabs[i].scene.selected.insert(insert);
             app.tabs[i].selected_handle = Some(insert);
             app.refresh_properties();
         };
-        let grip = |app: &OpenCADStudio, node| {
+        let grip = |app: &Tascad, node| {
             app.tabs[i]
                 .selected_grips
                 .iter()
@@ -278,7 +278,7 @@ fn flipped_linear_grip_and_properties_follow_the_reflected_axis_with_history() {
                 _ => None,
             })
             .expect("Linear distance in reference Properties");
-        let set_distance = |app: &mut OpenCADStudio| {
+        let set_distance = |app: &mut Tascad| {
             let _ = app.update(Message::PropBlockInput {
                 key,
                 value: "20".into(),
@@ -293,7 +293,7 @@ fn flipped_linear_grip_and_properties_follow_the_reflected_axis_with_history() {
             app.command_line.last_error
         );
         assert_eq!(app.tabs[i].history.undo_stack.len(), depth + 1);
-        let check = |app: &OpenCADStudio, distance: f64| {
+        let check = |app: &Tascad, distance: f64| {
             let doc = &app.tabs[i].scene.document;
             let frame = actions::instance::frame(doc, insert, &parameter).unwrap();
             assert_eq!(frame.base, before.base);
@@ -419,12 +419,12 @@ fn moving_flip_axis_updates_linked_grips_with_undo_and_redo() {
             .unwrap();
             app.tabs[i].scene.document = changed;
             app.tabs[i].scene.bump_geometry();
-            let select = |app: &mut OpenCADStudio| {
+            let select = |app: &mut Tascad| {
                 app.tabs[i].scene.selected.insert(insert);
                 app.tabs[i].selected_handle = Some(insert);
                 app.refresh_properties();
             };
-            let grip = |app: &OpenCADStudio, node| {
+            let grip = |app: &Tascad, node| {
                 app.tabs[i]
                     .selected_grips
                     .iter()
@@ -481,7 +481,7 @@ fn moving_flip_axis_updates_linked_grips_with_undo_and_redo() {
     }
 }
 
-fn click_flip(app: &mut OpenCADStudio, grip: &crate::scene::model::object::GripDef) {
+fn click_flip(app: &mut Tascad, grip: &crate::scene::model::object::GripDef) {
     let scene = &app.tabs[app.active_tab].scene;
     let size = iced::Size::new(1600., 900.);
     let radius = DVec3::new(10., 10., 0.);
@@ -590,10 +590,10 @@ fn coupled_flip_viewport_click_all_masks_and_orders_recover_refresh_and_reset() 
             if (mask == 1 || mask == 2) && reverse {
                 continue;
             }
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = Tascad::new_for_test();
             let i = app.active_tab;
             app.tabs[i].scene.document = doc.clone();
-            let select = |app: &mut OpenCADStudio| {
+            let select = |app: &mut Tascad| {
                 app.tabs[i].scene.selected.insert(insert);
                 app.tabs[i].selected_handle = Some(insert);
                 app.refresh_properties();
@@ -720,7 +720,7 @@ fn coupled_flip_viewport_click_all_masks_and_orders_recover_refresh_and_reset() 
                     actions::instance::frame(&saved, insert, &p).unwrap(),
                     changed
                 );
-                let mut reopened = OpenCADStudio::new_for_test();
+                let mut reopened = Tascad::new_for_test();
                 let j = reopened.active_tab;
                 reopened.tabs[j].scene.document = saved.clone();
                 for flip in order.iter().rev() {

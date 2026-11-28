@@ -1,9 +1,9 @@
 
     use super::Message;
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn app_with_three_tabs() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_three_tabs() -> Tascad {
+        let mut app = Tascad::new_for_test();
         for _ in 0..3 {
             let _ = app.update(Message::TabNew);
         }

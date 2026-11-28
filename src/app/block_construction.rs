@@ -1,9 +1,9 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use crate::command::{CadCommand, CmdResult};
 use crate::modules::block_editor::construction::{ConstructionCommand, Operation};
 use iced::Task;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn start_block_construction(&mut self, args: &str) -> Task<Message> {
         let i = self.active_tab;
         let Some(definition) = self.tabs[i]

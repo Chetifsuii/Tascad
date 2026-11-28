@@ -154,7 +154,7 @@ fn route(path: &str, format: Option<usize>) -> Result<Route, String> {
             .find(|f| f.extensions.iter().any(|e| e.eq_ignore_ascii_case(&ext)));
         match named.and_then(|f| unsupported_reason(f.support).map(|r| (f, r))) {
             Some((f, reason)) => format!("{}: {reason}", f.name),
-            None => crate::t!("OpenCAD Studio has no importer for this format.").into_owned(),
+            None => crate::t!("Tascad has no importer for this format.").into_owned(),
         }
     };
     // Whether the file is a DGN model is found by a read on a worker.
@@ -164,7 +164,7 @@ fn route(path: &str, format: Option<usize>) -> Result<Route, String> {
     Err(not_dgn)
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// IMPORT, DGNIMPORT and -DGNIMPORT; `None` defers to the other
     /// families.
     pub(super) fn dispatch_import(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
@@ -1514,7 +1514,7 @@ mod dgn_dialog_tests {
             existing_reference: crate::modules::insert::dgn_import::ExistingReference::Prompt,
             code_page: Some(1250),
         });
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.import_dialogs.dgn = Some(stub_dialog());
 
         let _ = app.update_import_dialog(ImportDialogMsg::DgnCodePage(
@@ -1530,7 +1530,7 @@ mod dgn_dialog_tests {
         let _ = app.update_import_dialog(ImportDialogMsg::DgnOk);
         assert_eq!(dgn_import::settings().code_page, None);
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.import_dialogs.dgn = Some(stub_dialog());
         let _ = app.update_import_dialog(ImportDialogMsg::DgnCodePage(
             crate::modules::insert::dgn_import::code_page_label(Some(1250)),
@@ -1556,8 +1556,8 @@ mod dgn_worker_tests {
     use super::*;
     use crate::modules::insert::dgn_import::{test_files, ExistingReference, PreparedImport};
 
-    fn app_with_new_drawing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_new_drawing() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -1595,7 +1595,7 @@ mod dgn_worker_tests {
         }
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &Tascad) -> String {
         app.command_line
             .history
             .last()
@@ -1603,7 +1603,7 @@ mod dgn_worker_tests {
             .unwrap_or_default()
     }
 
-    fn lines(app: &OpenCADStudio, i: usize) -> usize {
+    fn lines(app: &Tascad, i: usize) -> usize {
         app.tabs[i]
             .scene
             .document
@@ -1917,7 +1917,7 @@ mod dgn_worker_tests {
         assert_eq!(lines(&app, app.active_tab), 1);
     }
 
-    fn window(app: &mut OpenCADStudio, path: &str) {
+    fn window(app: &mut Tascad, path: &str) {
         let task = app.read_dgn_for_dialog(path, DgnReadFrom::DgnImport);
         app.drive_headless_task(task).expect("the read task");
         assert!(app.import_dialogs.dgn.is_some());
@@ -2044,7 +2044,7 @@ mod dgn_worker_tests {
     }
 
     /// The layers that a reference brought into the drawing.
-    fn reference_layers(app: &OpenCADStudio, i: usize) -> usize {
+    fn reference_layers(app: &Tascad, i: usize) -> usize {
         app.tabs[i]
             .scene
             .document
@@ -2067,7 +2067,7 @@ mod dgn_worker_tests {
         let mut translate = request(&v7_file("written"), true);
         translate.references = ReferenceMode::Translate;
         let task = app.run_dgn_import_with(i, translate, with_a_reference);
-        let message = OpenCADStudio::first_task_message(task);
+        let message = Tascad::first_task_message(task);
         let written = folder.join("site-Default.dwg");
         let on_worker = written.is_file();
         let _ = std::fs::remove_dir_all(&folder);
@@ -2120,8 +2120,8 @@ mod dgn_prompt_read_tests {
     use crate::command::StepInput;
     use crate::modules::insert::dgn_import::test_files;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -2139,7 +2139,7 @@ mod dgn_prompt_read_tests {
         path
     }
 
-    fn prompt(app: &OpenCADStudio, i: usize) -> String {
+    fn prompt(app: &Tascad, i: usize) -> String {
         app.tabs[i]
             .active_cmd
             .as_ref()
@@ -2147,7 +2147,7 @@ mod dgn_prompt_read_tests {
             .unwrap_or_default()
     }
 
-    fn history(app: &OpenCADStudio) -> String {
+    fn history(app: &Tascad) -> String {
         app.command_line
             .history
             .iter()
@@ -2156,7 +2156,7 @@ mod dgn_prompt_read_tests {
             .join("\n")
     }
 
-    fn at_file_name(app: &mut OpenCADStudio) {
+    fn at_file_name(app: &mut Tascad) {
         let _ = app.update(Message::Command("-DGNIMPORT".to_string()));
         assert_eq!(
             prompt(app, app.active_tab),

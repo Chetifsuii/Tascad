@@ -11,8 +11,8 @@ use document::types::{Handle, Vector3};
 use iced_test::Simulator;
 
 /// A clean drawing with the styles `names`, each height 2.5 and width 1.
-fn drawing(names: &[&str]) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing(names: &[&str]) -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let doc = &mut app.tabs[app.active_tab].scene.document;
     for name in names {
@@ -24,7 +24,7 @@ fn drawing(names: &[&str]) -> OpenCADStudio {
     app
 }
 
-fn add_text(app: &mut OpenCADStudio, style: &str, height: f64, width: f64) -> Handle {
+fn add_text(app: &mut Tascad, style: &str, height: f64, width: f64) -> Handle {
     let mut text = Text::with_value("A", Vector3::ZERO);
     text.style = style.to_string();
     text.height = height;
@@ -33,7 +33,7 @@ fn add_text(app: &mut OpenCADStudio, style: &str, height: f64, width: f64) -> Ha
     doc.add_entity(EntityType::Text(text)).unwrap()
 }
 
-fn add_mtext(app: &mut OpenCADStudio, style: &str, value: &str) -> Handle {
+fn add_mtext(app: &mut Tascad, style: &str, value: &str) -> Handle {
     let mut mtext = MText::with_value(value, Vector3::ZERO);
     mtext.style = style.to_string();
     mtext.height = 2.5;
@@ -41,15 +41,15 @@ fn add_mtext(app: &mut OpenCADStudio, style: &str, value: &str) -> Handle {
     doc.add_entity(EntityType::MText(Box::new(mtext))).unwrap()
 }
 
-fn open(app: &mut OpenCADStudio) {
+fn open(app: &mut Tascad) {
     let _ = app.update(Message::TextStyleDialogOpen);
 }
 
-fn select(app: &mut OpenCADStudio, name: &str) {
+fn select(app: &mut Tascad, name: &str) {
     let _ = app.update(Message::TextStyleDialogSelect(name.to_string()));
 }
 
-fn edit(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+fn edit(app: &mut Tascad, field: &'static str, value: &str) {
     let _ = app.update(Message::TextStyleEdit {
         field,
         value: value.to_string(),
@@ -57,11 +57,11 @@ fn edit(app: &mut OpenCADStudio, field: &'static str, value: &str) {
 }
 
 /// Answer the window's "save your changes?" question.
-fn answer(app: &mut OpenCADStudio, yes: bool) {
+fn answer(app: &mut Tascad, yes: bool) {
     let _ = app.update(Message::TextStyleCard(CardMsg::ModifiedAnswer(yes)));
 }
 
-fn pending(app: &OpenCADStudio) -> Vec<StyleChange> {
+fn pending(app: &Tascad) -> Vec<StyleChange> {
     app.textstyle_pending_changes()
 }
 
@@ -73,7 +73,7 @@ fn lines(change: &StyleChange) -> Vec<String> {
     super::text_style_users::summary_lines(change)
 }
 
-fn style<'a>(app: &'a OpenCADStudio, name: &str) -> &'a TextStyle {
+fn style<'a>(app: &'a Tascad, name: &str) -> &'a TextStyle {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -82,14 +82,14 @@ fn style<'a>(app: &'a OpenCADStudio, name: &str) -> &'a TextStyle {
         .unwrap()
 }
 
-fn text(app: &OpenCADStudio, handle: Handle) -> (f64, f64) {
+fn text(app: &Tascad, handle: Handle) -> (f64, f64) {
     match app.tabs[app.active_tab].scene.document.get_entity(handle) {
         Some(EntityType::Text(t)) => (t.height, t.width_factor),
         other => panic!("not a text: {other:?}"),
     }
 }
 
-fn window(app: &OpenCADStudio, width: f32, height: f32) -> Simulator<'_, Message> {
+fn window(app: &Tascad, width: f32, height: f32) -> Simulator<'_, Message> {
     Simulator::with_size(
         iced::Settings::default(),
         iced::Size::new(width, height),

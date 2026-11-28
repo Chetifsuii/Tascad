@@ -1,4 +1,4 @@
-//! OpenCADStudio-style object snap (OSNAP) engine.
+//! Tascad-style object snap (OSNAP) engine.
 //!
 //! Implemented modes:
 //!   Endpoint, Midpoint, Center, Node, Quadrant, Intersection,
@@ -82,7 +82,7 @@ pub enum TrackingKind {
     PlusZ,
     MinusZ,
 }
-/// Every OSNAP mode — mirrors the OpenCADStudio list.
+/// Every OSNAP mode — mirrors the Tascad list.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum SnapType {
     Endpoint,

@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use crate::scene::block_parameter_properties::{self as native, Input};
 use crate::scene::model::object::{
     BlockParameterComponent, BlockParameterKey, PropSection, PropValue,
@@ -20,7 +20,7 @@ pub(crate) fn parse_value(raw: &str) -> Option<f64> {
         .filter(|value| value.is_finite())
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn nested_block_property_session(&self, i: usize, insert: Handle) -> Option<u64> {
         let tab = &self.tabs[i];
         let session = tab.active_block_edit_session()?;

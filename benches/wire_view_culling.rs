@@ -15,11 +15,11 @@ use std::hint::black_box;
 use std::time::Instant;
 
 use glam::{DVec3, Mat4, Quat};
-use OpenCADStudio::scene::pipeline::wire_arena::{
+use Tascad::scene::pipeline::wire_arena::{
     visible_wire_ranges, wire_run_bounds, WireCullSlab,
 };
-use OpenCADStudio::scene::view::camera::{Camera, Projection};
-use OpenCADStudio::scene::WireModel;
+use Tascad::scene::view::camera::{Camera, Projection};
+use Tascad::scene::WireModel;
 
 const ENTITIES: usize = 20_000;
 const SEGMENTS: usize = 40;
@@ -73,9 +73,9 @@ fn wire_models() -> Vec<WireModel> {
                 .collect();
             WireModel {
                 name: format!("line{i}"),
-                geom: std::sync::Arc::new(OpenCADStudio::scene::WireGeom {
+                geom: std::sync::Arc::new(Tascad::scene::WireGeom {
                     points,
-                    ..OpenCADStudio::scene::WireGeom::default()
+                    ..Tascad::scene::WireGeom::default()
                 }),
                 aabb: [x, y, x + 30.0, y + 30.0],
                 world_width: 0.5,

@@ -2,7 +2,7 @@
 //! from, what its controls change and what OK writes into the text.
 
 use super::*;
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, Tascad};
 use crate::ui::window::mtext_dialogs::{
     Align, ColumnKind, ColumnsDraft, FindDraft, LineMode, MTextDialog, MTextDialogMsg, MaskDraft,
     ParagraphDraft, TabKind,
@@ -23,7 +23,7 @@ fn parse(value: &str) -> Option<f64> {
     value.trim().parse::<f64>().ok().filter(|v| v.is_finite())
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Open the Paragraph, Column Settings, Background Mask or Find and
     /// Replace window (`PARAGRAPH`, `COLUMNSETTINGS`, `MASK`, `FIND`) on the
     /// open editor.

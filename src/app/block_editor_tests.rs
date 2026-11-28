@@ -1,5 +1,5 @@
 use super::block_editor::block_reference_count;
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, Tascad};
 use document::entities::{Insert, Line};
 use document::types::Vector3;
 use document::{EntityType, Handle};
@@ -18,8 +18,8 @@ mod table_properties;
 mod visibility_properties;
 mod window_scale;
 
-fn fixture() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (Tascad, Handle) {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.define_block_raw(
@@ -39,18 +39,18 @@ fn fixture() -> (OpenCADStudio, Handle) {
     (app, reference)
 }
 
-fn begin(app: &mut OpenCADStudio, reference: Handle) {
+fn begin(app: &mut Tascad, reference: Handle) {
     let _ = app.dispatch_command(&format!("BEDIT_BEGIN:{}", reference.value()));
     assert!(app.tabs[app.active_tab].active_block_edit.is_some());
 }
 
-fn circle(app: &mut OpenCADStudio, x: f64) {
+fn circle(app: &mut Tascad, x: f64) {
     let result = app.automation_op(&format!(r#"{{"op":"run","cmd":"CIRCLE {x},0 2"}}"#));
     assert_eq!(result["ok"], true, "{result}");
     app.finish_pending_history(app.active_tab);
 }
 
-fn members(app: &OpenCADStudio) -> Vec<Handle> {
+fn members(app: &Tascad) -> Vec<Handle> {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -61,7 +61,7 @@ fn members(app: &OpenCADStudio) -> Vec<Handle> {
         .clone()
 }
 
-fn assert_block_ends_after_its_body(app: &OpenCADStudio, name: &str) {
+fn assert_block_ends_after_its_body(app: &Tascad, name: &str) {
     let document = &app.tabs[app.active_tab].scene.document;
     let record = document
         .block_records
@@ -91,7 +91,7 @@ fn assert_block_ends_after_its_body(app: &OpenCADStudio, name: &str) {
     );
 }
 
-fn main_depth(app: &OpenCADStudio) -> usize {
+fn main_depth(app: &Tascad) -> usize {
     let tab = &app.tabs[app.active_tab];
     tab.block_edit_history
         .as_ref()
@@ -99,7 +99,7 @@ fn main_depth(app: &OpenCADStudio) -> usize {
         .unwrap_or(tab.history.undo_stack.len())
 }
 
-fn feed(app: &mut OpenCADStudio, text: &str) {
+fn feed(app: &mut Tascad, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandSubmit);
 }
@@ -111,7 +111,7 @@ fn feed(app: &mut OpenCADStudio, text: &str) {
 /// starts from the defaults a fresh drawing has and puts that state back as it
 /// found it; otherwise whichever test ran last would write the prompts this
 /// one answers.
-fn author_attribute(app: &mut OpenCADStudio, tag: &str) {
+fn author_attribute(app: &mut Tascad, tag: &str) {
     use crate::modules::draw::draw::attdef::{session, AttdefSession, AFLAG_LOCK};
     let remembered = {
         let mut live = session();
@@ -145,7 +145,7 @@ fn author_attribute(app: &mut OpenCADStudio, tag: &str) {
     *session() = remembered;
 }
 
-fn definition_is_attributed(app: &OpenCADStudio) -> Option<bool> {
+fn definition_is_attributed(app: &Tascad) -> Option<bool> {
     app.tabs[app.active_tab]
         .scene
         .document
@@ -155,7 +155,7 @@ fn definition_is_attributed(app: &OpenCADStudio) -> Option<bool> {
 }
 
 /// What the written file says about the edited definition, read back from it.
-fn written_attribute_marker(app: &OpenCADStudio, extension: &str) -> Option<bool> {
+fn written_attribute_marker(app: &Tascad, extension: &str) -> Option<bool> {
     let document = &app.tabs[app.active_tab].scene.document;
     let bytes = crate::io::save_to_bytes(document, extension, document.version)
         .unwrap_or_else(|error| panic!("save {extension}: {error}"));
@@ -229,7 +229,7 @@ fn saving_after_the_authored_attribute_is_erased_unmarks_the_definition() {
     let _ = app.dispatch_command("BCLOSE");
 }
 
-fn edit_action_set(app: &mut OpenCADStudio, action: Handle, mode: &str, targets: Vec<Handle>) {
+fn edit_action_set(app: &mut Tascad, action: Handle, mode: &str, targets: Vec<Handle>) {
     let _ = app.dispatch_command("BACTIONBARMODE 0");
     app.tabs[app.active_tab].selected_authoring = Some(action);
     let _ = app.dispatch_command("BACTIONSET");
@@ -380,7 +380,7 @@ fn block_actions_mouse_selection_waits_for_enter_for_move_and_scale() {
                 1600. / 900.,
             );
         let _ = app.dispatch_command(command);
-        let click = |app: &mut OpenCADStudio, point: [f64; 3], modifiers: &str| {
+        let click = |app: &mut Tascad, point: [f64; 3], modifiers: &str| {
             let scene = &app.tabs[app.active_tab].scene;
             let (vw, vh) = scene.selection.borrow().view.vp_size;
             let tile = scene.active_model_tile_bounds(vw, vh);
@@ -1142,7 +1142,7 @@ fn block_actions_test_reference_transform_visibility_and_noop_history() {
     assert_eq!(app.tabs[i].scene.document, before);
 }
 
-fn authored_points(app: &OpenCADStudio) -> Vec<document::objects::BlockPointParameter> {
+fn authored_points(app: &Tascad) -> Vec<document::objects::BlockPointParameter> {
     let tab = &app.tabs[app.active_tab];
     let definition = tab
         .scene
@@ -1157,7 +1157,7 @@ fn authored_points(app: &OpenCADStudio) -> Vec<document::objects::BlockPointPara
         .collect()
 }
 
-fn distance_parameter_count(app: &OpenCADStudio) -> usize {
+fn distance_parameter_count(app: &Tascad) -> usize {
     let tab = &app.tabs[app.active_tab];
     let definition = tab
         .scene
@@ -1169,7 +1169,7 @@ fn distance_parameter_count(app: &OpenCADStudio) -> usize {
     crate::scene::block_distance_parameter::parameters(&tab.scene.document, definition).len()
 }
 
-fn orientation_parameter_count(app: &OpenCADStudio) -> usize {
+fn orientation_parameter_count(app: &Tascad) -> usize {
     let tab = &app.tabs[app.active_tab];
     let definition = tab
         .scene
@@ -1302,7 +1302,7 @@ fn the_basepoint_caption_appears_only_with_a_basepoint_parameter() {
     );
 }
 
-fn lookup_editor_fixture() -> (OpenCADStudio, Handle, Handle) {
+fn lookup_editor_fixture() -> (Tascad, Handle, Handle) {
     let (mut app, reference) = fixture();
     begin(&mut app, reference);
     let _ = app.dispatch_command("BACTIONBARMODE 0");
@@ -1314,7 +1314,7 @@ fn lookup_editor_fixture() -> (OpenCADStudio, Handle, Handle) {
         crate::scene::block_lookup::parameters(&app.tabs[i].scene.document, definition)[0].0;
     (app, definition, parameter)
 }
-fn edit_lookup(app: &mut OpenCADStudio) {
+fn edit_lookup(app: &mut Tascad) {
     use crate::ui::window::block_lookup::Action as A;
     let _ = app.update(Message::BlockLookup(A::Property(0)));
     let _ = app.update(Message::BlockLookup(A::AddProperty));
@@ -1333,7 +1333,7 @@ mod orientation_parameters;
 
 mod distance_xy_point_parameters;
 
-fn visibility_editor() -> (OpenCADStudio, crate::ui::window::block_visibility::Target) {
+fn visibility_editor() -> (Tascad, crate::ui::window::block_visibility::Target) {
     let (mut app, reference) = fixture();
     begin(&mut app, reference);
     let _ = app.run_command_line("BPARAMETER VISIBILITY 0,0");
@@ -1344,7 +1344,7 @@ fn visibility_editor() -> (OpenCADStudio, crate::ui::window::block_visibility::T
     (app, target)
 }
 
-fn visibility_action(app: &mut OpenCADStudio, action: crate::ui::window::block_visibility::Action) {
+fn visibility_action(app: &mut Tascad, action: crate::ui::window::block_visibility::Action) {
     let _ = app.update(Message::BlockVisibility(action));
 }
 
@@ -1595,7 +1595,7 @@ fn visibility_mode_dims_the_hidden_members_it_reveals() {
             .invisible,
         "the Hidden state hid the member"
     );
-    let wire_color = |app: &OpenCADStudio| {
+    let wire_color = |app: &Tascad| {
         app.tabs[i]
             .scene
             .model_tile_wires_arc(
@@ -1696,7 +1696,7 @@ fn visibility_ribbon_mode_and_make_visible_cancel_do_not_change_saved_flags() {
     let before = app.tabs[i].scene.document.clone();
     let depth = app.tabs[i].history.undo_stack.len();
     let dirty = app.tabs[i].dirty;
-    let wires = |app: &OpenCADStudio| {
+    let wires = |app: &Tascad| {
         app.tabs[i]
             .scene
             .entity_wires()
@@ -2501,7 +2501,7 @@ fn block_action_self_grip_selection_edits_keep_native_links_and_reference_histor
         let original = app.tabs[source].scene.document.objects[&action].clone();
         edit_action_set(&mut app, action, "Add", targets[1..].to_vec());
         edit_action_set(&mut app, action, "Remove", targets[..1].to_vec());
-        let deps = |app: &OpenCADStudio| {
+        let deps = |app: &Tascad| {
             actions::actions(&app.tabs[source].scene.document, definition)
                 .into_iter()
                 .find(|(h, ..)| *h == action)
@@ -2773,7 +2773,7 @@ fn block_runtime_native_roles_drag_cancel_undo_redo_and_preserve_relocated_grips
                 DVec3::new(120., 280., 0.),
                 1.25,
             );
-            let click = |app: &mut OpenCADStudio, point: DVec3| {
+            let click = |app: &mut Tascad, point: DVec3| {
                 let scene = &app.tabs[i].scene;
                 let tile = scene.active_model_tile_bounds(1000., 800.);
                 let at = scene
@@ -2788,7 +2788,7 @@ fn block_runtime_native_roles_drag_cancel_undo_redo_and_preserve_relocated_grips
                 let _ = app.update(Message::ViewportLeftPressAt(point));
                 let _ = app.update(Message::ViewportLeftRelease);
             };
-            let select = |app: &mut OpenCADStudio| {
+            let select = |app: &mut Tascad| {
                 app.tabs[i].scene.select_entity(insert, true);
                 app.tabs[i].selected_handle = Some(insert);
                 app.tabs[i].selected_grips.clear();
@@ -2847,7 +2847,7 @@ fn block_runtime_native_roles_drag_cancel_undo_redo_and_preserve_relocated_grips
             click(&mut app, world);
             let frame = actions::instance::frame(&app.tabs[i].scene.document, insert, &p).unwrap();
             let changed = app.tabs[i].scene.document.clone();
-            let check = |app: &OpenCADStudio, delta: DVec3| {
+            let check = |app: &Tascad, delta: DVec3| {
                 let EntityType::Insert(reference) =
                     app.tabs[i].scene.document.get_entity(insert).unwrap()
                 else {
@@ -3343,7 +3343,7 @@ fn block_visibility_metadata_flag_hides_property_preserving_native_grips_and_sta
         .flat_map(|section| &section.props)
         .any(|prop| prop.field == "authoring_show_properties"));
     assert_eq!(
-        OpenCADStudio::visibility_property(&app.tabs[i].scene.document, reference)
+        Tascad::visibility_property(&app.tabs[i].scene.document, reference)
             .unwrap()
             .label,
         "Display choice"
@@ -3361,7 +3361,7 @@ fn block_visibility_metadata_flag_hides_property_preserving_native_grips_and_sta
     let depth = app.tabs[i].history.undo_stack.len();
     let _ = app.update(Message::PropBoolToggle("authoring_show_properties"));
     assert_eq!(app.tabs[i].history.undo_stack.len(), depth + 1);
-    assert!(OpenCADStudio::visibility_property(&app.tabs[i].scene.document, reference).is_none());
+    assert!(Tascad::visibility_property(&app.tabs[i].scene.document, reference).is_none());
     assert_eq!(
         block_grips::config::locations(&app.tabs[i].scene.document, def, handle)
             .unwrap()
@@ -3378,9 +3378,9 @@ fn block_visibility_metadata_flag_hides_property_preserving_native_grips_and_sta
     );
     app.undo_steps(1);
     assert_eq!(app.tabs[i].scene.document, before);
-    assert!(OpenCADStudio::visibility_property(&app.tabs[i].scene.document, reference).is_some());
+    assert!(Tascad::visibility_property(&app.tabs[i].scene.document, reference).is_some());
     app.redo_steps(1);
-    assert!(OpenCADStudio::visibility_property(&app.tabs[i].scene.document, reference).is_none());
+    assert!(Tascad::visibility_property(&app.tabs[i].scene.document, reference).is_none());
 }
 
 #[test]

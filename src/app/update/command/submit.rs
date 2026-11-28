@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn on_command_submit(&mut self) -> Task<Message> {
         if self.table_cell_editor.is_some() {
             if self.field_dialog.is_some() && self.tabs[self.active_tab].active_cmd.is_some() {

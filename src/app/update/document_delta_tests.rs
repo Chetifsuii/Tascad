@@ -52,19 +52,19 @@ use document::types::{Handle, Vector3};
 use document::EntityType;
 use ocs_plugin_api::host::DocumentDeltaSnapshot;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 
-fn app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn tab(app: &OpenCADStudio) -> usize {
+fn tab(app: &Tascad) -> usize {
     app.active_tab
 }
 
-fn add(app: &mut OpenCADStudio, entity: EntityType) -> Handle {
+fn add(app: &mut Tascad, entity: EntityType) -> Handle {
     let i = tab(app);
     let mut host = crate::app::plugin_host::HostSession::new(app, i);
     host.add_entity(entity)

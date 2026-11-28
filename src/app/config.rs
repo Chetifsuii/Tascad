@@ -1,5 +1,5 @@
 //! Consolidated user configuration. Native builds use one grouped JSON file
-//! (`<config>/OpenCADStudio/settings.json`); web builds keep the same JSON in
+//! (`<config>/Tascad/settings.json`); web builds keep the same JSON in
 //! `localStorage`. It holds every app preference except the command aliases,
 //! which use native `ocad.pgp` or a separate web storage key. Serialized via
 //! serde so the data is structured and grouped, replacing the former scattered
@@ -158,7 +158,7 @@ pub struct UiThemeConfig {
 
 impl Default for UiThemeConfig {
     fn default() -> Self {
-        let theme = iced::Theme::Oxocarbon;
+        let theme = crate::ui::style::studio_theme::tascad_light();
         Self {
             name: theme.to_string(),
             palette: UiThemePalette::from_iced(theme.seed()),
@@ -173,7 +173,7 @@ impl UiThemeConfig {
         } else if self.name.eq_ignore_ascii_case("System") {
             resolve_system_theme()
         } else {
-            builtin_theme(&self.name).unwrap_or(iced::Theme::Oxocarbon)
+            builtin_theme(&self.name).unwrap_or_else(crate::ui::style::studio_theme::tascad_light)
         }
     }
 }
@@ -194,11 +194,8 @@ pub fn resolve_system_theme() -> iced::Theme {
                 .flatten()
                 .is_some_and(|query| query.matches())
         });
-        if light {
-            iced::Theme::Light
-        } else {
-            iced::Theme::Dark
-        }
+        let _ = light;
+        crate::ui::style::studio_theme::tascad_light()
     }
     #[cfg(all(not(target_arch = "wasm32"), target_os = "windows"))]
     {
@@ -229,15 +226,12 @@ pub fn resolve_system_theme() -> iced::Theme {
             ) == 0
                 && data == 1
         };
-        if light {
-            iced::Theme::Light
-        } else {
-            iced::Theme::Dark
-        }
+        let _ = light;
+        crate::ui::style::studio_theme::tascad_light()
     }
     #[cfg(not(any(target_arch = "wasm32", target_os = "windows")))]
     {
-        iced::Theme::Dark
+        crate::ui::style::studio_theme::tascad_light()
     }
 }
 
@@ -619,6 +613,7 @@ pub fn parse_theme_name(s: &str) -> Option<iced::Theme> {
         "FUSIONBLACK" => Some(crate::ui::style::fusion_theme::fusion_black()),
         "FUSIONWHITE" => Some(crate::ui::style::fusion_theme::fusion_white()),
         "STUDIODARK" => Some(crate::ui::style::studio_theme::studio_dark()),
+        "TASCADLIGHT" => Some(crate::ui::style::studio_theme::tascad_light()),
         _ => None,
     }
 }
@@ -758,7 +753,7 @@ where
 }
 
 #[cfg(target_arch = "wasm32")]
-const WEB_CONFIG_KEY: &str = "opencadstudio.settings";
+const WEB_CONFIG_KEY: &str = "tascad.settings";
 
 #[cfg(not(target_arch = "wasm32"))]
 fn config_path() -> Option<std::path::PathBuf> {
@@ -1055,8 +1050,8 @@ mod tests {
 
     #[test]
     fn the_ribbon_options_reach_the_ribbon_and_the_saved_config() {
-        use crate::app::{Message, OpenCADStudio};
-        let mut app = OpenCADStudio::new_for_test();
+        use crate::app::{Message, Tascad};
+        let mut app = Tascad::new_for_test();
         let _ = app.update(Message::RibbonCenteredChanged(true));
         let _ = app.update(Message::RibbonWheelTabsChanged(false));
         assert!(app.ribbon.layout().centered);

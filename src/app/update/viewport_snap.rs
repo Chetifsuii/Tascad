@@ -7,7 +7,7 @@ use iced::Point;
 
 use document::types::Handle;
 
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use crate::scene::viewport_ref::{AcceptedSnap, ViewportFrame};
 use crate::snap::{SnapResult, SnapType};
 
@@ -52,7 +52,7 @@ fn override_key(ch: char) -> Option<OverrideKey> {
     })
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Snaps accepted by the active command's point steps, oldest first, in
     /// step order.
     pub(crate) fn accepted_snaps(&self) -> &[AcceptedSnap] {

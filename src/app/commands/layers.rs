@@ -19,7 +19,7 @@ fn restore_layiso_layer(
     changed
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// A command turned one layer off (or back on): one undo step, and the
     /// command stays for its next pick.
     pub(in crate::app) fn set_layer_on_from_command(&mut self, i: usize, layer: &str, on: bool) {
@@ -1395,7 +1395,7 @@ mod layiso_tests {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Translate every layer the two drawings name alike, in one step.
     ///
     /// The common case for a drawing arriving from outside: the names already
@@ -2033,7 +2033,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     fn record_layiso_history(
         &mut self,
         i: usize,
@@ -2620,7 +2620,7 @@ pub(super) fn layer_state_from_las(
     }
     Ok(state)
 }
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn handle_merge_layers(&mut self, sources: Vec<String>, target: String) {
         let i = self.active_tab;
         self.merge_layers(i, sources, target);

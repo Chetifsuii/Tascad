@@ -8,7 +8,7 @@ use std::sync::Arc;
 use glam::DVec3;
 use iced::{Element, Task};
 
-use super::{DocumentTab, Message, OpenCADStudio};
+use super::{DocumentTab, Message, Tascad};
 use crate::calc::{CalcContext, SysVar, SysVars};
 use crate::command::CadCommand;
 use crate::modules::draw::inquiry::calc_pick::{CalcPickCommand, PickKind};
@@ -116,7 +116,7 @@ fn copy_to_clipboard(text: String) -> Task<Message> {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn quick_calc_view<'a>(
         &'a self,
         tab: &'a DocumentTab,
@@ -487,21 +487,21 @@ mod tests {
     use crate::ui::window::quick_calc::{Flyout, KeypadMode, MemoryOp};
 
     /// A millimetre drawing with the pallet open.
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.document.header.insertion_units = 4;
         app
     }
 
-    fn send(app: &mut OpenCADStudio, msgs: impl IntoIterator<Item = QuickCalcMsg>) {
+    fn send(app: &mut Tascad, msgs: impl IntoIterator<Item = QuickCalcMsg>) {
         for msg in msgs {
             let _ = app.on_quick_calc(msg);
         }
     }
 
-    fn enter(app: &mut OpenCADStudio, input: &str) {
+    fn enter(app: &mut Tascad, input: &str) {
         send(
             app,
             [QuickCalcMsg::Input(input.into()), QuickCalcMsg::Submit],

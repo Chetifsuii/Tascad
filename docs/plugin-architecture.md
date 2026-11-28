@@ -1,11 +1,11 @@
-# Open CAD Studio — Plugin Architecture
+# Tascad — Plugin Architecture
 
 **Status:** Accepted
-**Author:** Open CAD Studio contributors
+**Author:** Tascad contributors
 **Date:** June 2026
 
 This document is the **authoritative spec** for how add-on packages integrate
-with Open CAD Studio. The model follows [QGIS](https://plugins.qgis.org/)-style
+with Tascad. The model follows [QGIS](https://plugins.qgis.org/)-style
 extensibility: a small metadata file, a single entry point, an optional separate
 engine crate, and user-installable packages from a curated index.
 
@@ -23,7 +23,7 @@ engine crate, and user-installable packages from a curated index.
 | Goal | Rationale |
 |------|-----------|
 | **One package, one entry point** | Manifest, ribbon tab and commands ship together in the plugin crate; no edits to the host. |
-| **Stable contract** | Authors target the semver-versioned `ocs_plugin_api` crate, not `OpenCADStudio` internals. |
+| **Stable contract** | Authors target the semver-versioned `ocs_plugin_api` crate, not `Tascad` internals. |
 | **Out-of-tree by default** | Third-party plugins remain independent; selected first-party plugins may build and ship with OCS. |
 | **DWG round-trip** | Domain data lives on entities as XDATA, not in an opaque side database. |
 | **Engine reuse** | A headless `std`-only engine crate can run in WASM/CLI without the CAD host. |
@@ -42,7 +42,7 @@ engine crate, and user-installable packages from a curated index.
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
-│  Layer A — Host (OpenCADStudio)                                     │
+│  Layer A — Host (Tascad)                                     │
 │  iced UI · Scene · Document · Undo · Command line                   │
 │  Core ribbon tabs: Home, Model, View, … (NOT plugins)              │
 │  Generic plugin runtime: discovery, spawn, dispatch                │
@@ -69,7 +69,7 @@ engine crate, and user-installable packages from a curated index.
 **Hard rules**
 
 1. The host (`src/plugin/`) imports no plugin code — it only knows the contract.
-2. Engine crates import neither `iced`, `opencadcodec`, nor `OpenCADStudio`.
+2. Engine crates import neither `iced`, `opencadcodec`, nor `Tascad`.
 3. A plugin never edits host source; it runs entirely from its own crate.
 
 ---
@@ -205,7 +205,7 @@ A plugin is a standalone crate that builds a `cdylib`:
 crate-type = ["cdylib"]
 
 [dependencies]
-ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", features = ["host"] }
+ocs_plugin_api = { git = "https://github.com/TASCAD_GITHUB_USER/Tascad", features = ["host"] }
 
 # Match the host's acadrust so the loaded library is binary-compatible.
 [patch.crates-io]
@@ -275,7 +275,7 @@ filled at release-build time.)
 
 The full, buildable scaffold is in [`docs/plugin-template/`](plugin-template);
 the live reference is the
-[`opencad-example-plugin`](https://github.com/HakanSeven12/opencad-example-plugin)
+[`opencad-example-plugin`](https://github.com/TASCAD_GITHUB_USER/opencad-example-plugin)
 repository.
 
 ### Commands
@@ -970,11 +970,11 @@ keep matching it.
 
 ## Loading
 
-On startup the host scans `<config>/OpenCADStudio/plugins/<id>/` for a
+On startup the host scans `<config>/Tascad/plugins/<id>/` for a
 `plugin.toml` + native library (`src/plugin/external.rs`):
 
 ```
-<config>/OpenCADStudio/plugins/
+<config>/Tascad/plugins/
   opencad.example/
     plugin.toml
     libocs_example_plugin.so      # any name with the platform extension
@@ -1156,4 +1156,4 @@ Landed in this branch:
 | Core module registry generator | `build.rs` (writes to `OUT_DIR`, included by `src/modules/registry.rs`) |
 | Marketplace + registry | `src/plugin/marketplace.rs`, [`plugins/registry.json`](../plugins/registry.json) |
 | Template scaffold | [`docs/plugin-template/`](plugin-template) |
-| Live example plugin | [`opencad-example-plugin`](https://github.com/HakanSeven12/opencad-example-plugin) |
+| Live example plugin | [`opencad-example-plugin`](https://github.com/TASCAD_GITHUB_USER/opencad-example-plugin) |

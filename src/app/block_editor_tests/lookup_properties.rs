@@ -59,7 +59,7 @@ fn lookup_editor_shared_outputs_apply_reopen_remove_and_undo() {
     assert_eq!(app.tabs[i].scene.document, shared);
 }
 
-fn choices(app: &OpenCADStudio) -> Vec<(BlockParameterKey, usize)> {
+fn choices(app: &Tascad) -> Vec<(BlockParameterKey, usize)> {
     app.tabs[app.active_tab]
         .properties
         .sections

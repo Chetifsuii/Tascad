@@ -7,7 +7,7 @@ fn message(event: IfcPlanMsg) -> Message {
     Message::ImportDialog(ImportDialogMsg::IfcPlan(event))
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn begin_ifc_plan(&mut self) -> Task<Message> {
         use crate::app::ModalKind::IfcPlan;
         if self.focus_dialog(IfcPlan) {

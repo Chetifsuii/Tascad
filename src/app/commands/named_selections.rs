@@ -21,7 +21,7 @@ pub(in crate::app) fn valid_named_selection_name(name: &str) -> bool {
         && crate::scene::valid_block_name(name)
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Save a set in one undo step. Returns whether a set was replaced and
     /// how many members the set holds.
     pub(in crate::app) fn save_named_selection_step(

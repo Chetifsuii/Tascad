@@ -10,7 +10,7 @@ FINGERPRINTS = TARGET / "release" / ".fingerprint"
 
 
 def main():
-    metadata = sorted(FINGERPRINTS.glob("OpenCADStudio-*/test-lib-OpenCADStudio.json"),
+    metadata = sorted(FINGERPRINTS.glob("Tascad-*/test-lib-Tascad.json"),
                       key=lambda path: path.stat().st_mtime, reverse=True)
     metadata = next(path for path in metadata
                     if "performance-audit" in json.loads(path.read_text())["features"])

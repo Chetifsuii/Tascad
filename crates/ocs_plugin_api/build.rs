@@ -1290,8 +1290,8 @@ fn generate_version_info(out_dir: &Path) {
     let ocs = lockfile
         .packages
         .iter()
-        .find(|p| p.name.as_str() == "OpenCADStudio")
-        .expect("OpenCADStudio package in Cargo.lock");
+        .find(|p| p.name.as_str() == "Tascad")
+        .expect("Tascad package in Cargo.lock");
     let document = lockfile
         .packages
         .iter()

@@ -10,9 +10,9 @@
 
 use serde::{Deserialize, Serialize};
 
-/// localStorage key, next to `opencadstudio.settings`.
+/// localStorage key, next to `tascad.settings`.
 #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))] // unit-tested on native
-pub(crate) const SESSION_KEY: &str = "opencadstudio.session";
+pub(crate) const SESSION_KEY: &str = "tascad.session";
 
 /// The remembered tab list. `active` indexes `tabs`; construction and
 /// parsing both clamp it so a stale index can never point outside the list.

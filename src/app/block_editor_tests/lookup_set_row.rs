@@ -49,7 +49,7 @@ fn lookup_set_row_opens_the_table_of_the_parameter_it_placed() {
     let _ = app.run_command_line("BPARAMETER LOOKUP 0,0");
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let handles = |app: &OpenCADStudio| {
+    let handles = |app: &Tascad| {
         crate::scene::block_lookup::parameters(&app.tabs[i].scene.document, definition)
             .into_iter()
             .map(|(handle, _)| handle)

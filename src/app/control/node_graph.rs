@@ -65,7 +65,7 @@ fn spec_json(spec: &graph::Spec) -> Value {
     })
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn control_node_graph(&mut self, req: &Value) -> Result<Task<Message>, Value> {
         let action = req["action"]
             .as_str()
@@ -407,7 +407,7 @@ mod shape_node_tests {
 
     /// The polyline each drawing-shape node makes, from `inputs`.
     fn made(node: &str, inputs: Value) -> document::entities::LwPolyline {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let spec = super::ops::resolve(node).expect("node type");
@@ -487,7 +487,7 @@ mod radial_dimension_node_tests {
     #[test]
     fn radial_dimension_nodes_measure_the_linked_circle() {
         for (node, measured) in [("Radius Dimension", 5.0), ("Diameter Dimension", 10.0)] {
-            let mut app = crate::app::OpenCADStudio::new_for_test();
+            let mut app = crate::app::Tascad::new_for_test();
             let _ = app.automation_op(r#"{"op":"new"}"#);
             let _ = app.run_command_line("CIRCLE 0,0 5");
             let i = app.active_tab;
@@ -543,7 +543,7 @@ mod object_node_tests {
             ObjectKind::MultiLeader,
             ObjectKind::Helix,
         ] {
-            let mut app = crate::app::OpenCADStudio::new_for_test();
+            let mut app = crate::app::Tascad::new_for_test();
             let _ = app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             app.tabs[i].graph.add_node(
@@ -567,8 +567,8 @@ mod create_node_tests {
     use crate::ui::node_graph::ObjectKind;
     use serde_json::{json, Value};
 
-    fn app_with(line: &str) -> crate::app::OpenCADStudio {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+    fn app_with(line: &str) -> crate::app::Tascad {
+        let mut app = crate::app::Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         if !line.is_empty() {
             let _ = app.run_command_line(line);
@@ -706,7 +706,7 @@ mod modify_node_tests {
     fn p(x: f64, y: f64, z: f64) -> Value {
         json!({"x": x, "y": y, "z": z})
     }
-    fn h(app: &crate::app::OpenCADStudio, n: usize) -> Value {
+    fn h(app: &crate::app::Tascad, n: usize) -> Value {
         let e = app.tabs[app.active_tab]
             .scene
             .document
@@ -715,7 +715,7 @@ mod modify_node_tests {
             .unwrap();
         json!({"handle": e.common().handle.value()})
     }
-    fn hs(app: &crate::app::OpenCADStudio) -> Value {
+    fn hs(app: &crate::app::Tascad) -> Value {
         Value::Array(
             app.tabs[app.active_tab]
                 .scene
@@ -725,7 +725,7 @@ mod modify_node_tests {
                 .collect(),
         )
     }
-    fn state(app: &crate::app::OpenCADStudio) -> Vec<String> {
+    fn state(app: &crate::app::Tascad) -> Vec<String> {
         app.tabs[app.active_tab]
             .scene
             .document
@@ -772,16 +772,16 @@ mod modify_node_tests {
             })
             .collect()
     }
-    fn go(lines: &[&str], node: &str, inputs: impl Fn(&crate::app::OpenCADStudio) -> Value) {
+    fn go(lines: &[&str], node: &str, inputs: impl Fn(&crate::app::Tascad) -> Value) {
         go_with(lines, |_| {}, node, inputs)
     }
     fn go_with(
         lines: &[&str],
-        prepare: impl Fn(&mut crate::app::OpenCADStudio),
+        prepare: impl Fn(&mut crate::app::Tascad),
         node: &str,
-        inputs: impl Fn(&crate::app::OpenCADStudio) -> Value,
+        inputs: impl Fn(&crate::app::Tascad) -> Value,
     ) {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         for l in lines {
             let _ = app.run_command_line(l);
@@ -982,7 +982,7 @@ mod modify_node_tests {
             |a| json!({"objects": hs(a), "first": p(5.,0.,0.), "second": p(5.,1.,0.), "third": p(5.,0.,1.), "keep": p(8.,5.,5.)}),
         );
         // A surface: an open line extruded.
-        let surface = |app: &mut crate::app::OpenCADStudio| {
+        let surface = |app: &mut crate::app::Tascad| {
             use crate::command::StepInput;
             let line = app.tabs[app.active_tab]
                 .scene
@@ -1027,7 +1027,7 @@ mod data_node_tests {
 
     /// Adds node `name` to the active tab's graph with `inputs` set, and
     /// returns its id.
-    fn add(app: &mut crate::app::OpenCADStudio, name: &str, inputs: Value) -> super::NodeId {
+    fn add(app: &mut crate::app::Tascad, name: &str, inputs: Value) -> super::NodeId {
         let i = app.active_tab;
         let spec = super::ops::resolve(name).expect("node type");
         let id = app.tabs[i].graph.add_node(super::PaletteItem::Op(spec), Vec::new(), iced::Point::ORIGIN);
@@ -1039,7 +1039,7 @@ mod data_node_tests {
         id
     }
 
-    fn output(app: &crate::app::OpenCADStudio, id: super::NodeId, field: &str) -> Value {
+    fn output(app: &crate::app::Tascad, id: super::NodeId, field: &str) -> Value {
         let graph = &app.tabs[app.active_tab].graph.engine;
         graph.node(id).and_then(|node| node.outputs.get(field).cloned()).unwrap_or(Value::Null)
     }
@@ -1047,7 +1047,7 @@ mod data_node_tests {
     /// The automation state names a renamed node, and `null` otherwise.
     #[test]
     fn the_state_reports_node_names() {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let named = add(&mut app, "Range", json!({}));
         let plain = add(&mut app, "Number", json!({}));
@@ -1070,7 +1070,7 @@ mod data_node_tests {
     /// non-CSV path is refused.
     #[test]
     fn csv_files_round_trip() {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let dir = std::env::temp_dir().join(format!("ocs-csv-node-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -1094,7 +1094,7 @@ mod data_node_tests {
     /// A list on a scalar input runs the node once per item.
     #[test]
     fn data_nodes_lace_over_lists() {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let label = add(&mut app, "Format Text", json!({"template": "P-{a:00}", "a": [1, 2, 10]}));
         assert_eq!(output(&app, label, "result"), json!(["P-01", "P-02", "P-10"]));
@@ -1105,18 +1105,18 @@ mod data_node_tests {
 
 #[cfg(test)]
 mod load_read_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::ui::node_graph::GraphMsg;
     use serde_json::{json, Value};
 
-    fn fresh_drawing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_drawing() -> Tascad {
+        let mut app = Tascad::new_for_test();
         let response = app.automation_op(r#"{"op":"new"}"#);
         assert_eq!(response["ok"], true, "{response}");
         app
     }
 
-    fn settled(app: &OpenCADStudio, id: &str) -> Value {
+    fn settled(app: &Tascad, id: &str) -> Value {
         app.control
             .completed
             .iter()
@@ -1126,7 +1126,7 @@ mod load_read_tests {
     }
 
     fn load(
-        app: &mut OpenCADStudio,
+        app: &mut Tascad,
         id: &str,
         path: &str,
     ) -> (Value, iced::Task<crate::app::Message>) {
@@ -1137,13 +1137,13 @@ mod load_read_tests {
         }))
     }
 
-    fn nodes(app: &OpenCADStudio) -> usize {
+    fn nodes(app: &Tascad) -> usize {
         app.tabs[app.active_tab].graph.engine.nodes.len()
     }
 
     /// A graph file with one node, written under `name`; the graph is
     /// cleared after.
-    fn graph_file(app: &mut OpenCADStudio, name: &str) -> String {
+    fn graph_file(app: &mut Tascad, name: &str) -> String {
         let i = app.active_tab;
         let spec = super::ops::resolve("Read CSV").expect("node type");
         app.tabs[i].graph.add_node(

@@ -1,5 +1,5 @@
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 
 /// The tally is per thread, so tests running in parallel do not see each
 /// other's rebuilds.
@@ -11,8 +11,8 @@ fn reset_expensive_runs() {
     TREE_EXPENSIVE_RUNS.with(|runs| runs.set(0));
 }
 
-fn app_with_layer_panel() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_layer_panel() -> Tascad {
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     for k in 0..6u8 {
@@ -81,7 +81,7 @@ fn a_layer_property_change_still_refreshes_the_tree() {
     }];
     app.persist_layer_filters(i, "TEST FILTERS");
     app.refresh_layer_counts();
-    let in_reds = |app: &OpenCADStudio| {
+    let in_reds = |app: &Tascad| {
         app.tabs[i]
             .layers
             .filters
@@ -221,7 +221,7 @@ fn a_drawing_side_filter_change_reloads_the_filters() {
 
 /// The filter records the drawing holds, by handle, to see the allocator
 /// hand one out again.
-fn filter_record_handles(app: &OpenCADStudio, i: usize) -> Vec<u64> {
+fn filter_record_handles(app: &Tascad, i: usize) -> Vec<u64> {
     let mut handles: Vec<u64> = app.tabs[i]
         .scene
         .document
@@ -248,7 +248,7 @@ fn filter_record_handles(app: &OpenCADStudio, i: usize) -> Vec<u64> {
 fn a_filter_rewritten_after_undo_reloads_the_filters() {
     let mut app = app_with_layer_panel();
     let i = app.active_tab;
-    let set = |app: &mut OpenCADStudio, colour: u16, label: &str| {
+    let set = |app: &mut Tascad, colour: u16, label: &str| {
         app.layer_filters = vec![crate::app::layer_filters::LayerFilter {
             name: "REDS".into(),
             predicates: vec![crate::app::layer_filters::LayerPredicate::Color(colour)],
@@ -266,7 +266,7 @@ fn a_filter_rewritten_after_undo_reloads_the_filters() {
     app.refresh_layer_counts();
     set(&mut app, 7, "TEST FILTERS 7");
     app.refresh_layer_counts();
-    let in_reds = |app: &OpenCADStudio, name: &str| {
+    let in_reds = |app: &Tascad, name: &str| {
         app.tabs[i]
             .layers
             .filters

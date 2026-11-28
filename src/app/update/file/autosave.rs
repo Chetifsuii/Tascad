@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl Tascad {
     /// SAVEFILEPATH: the folder recovery copies go to, `autosave` in the
     /// settings folder unless one was set.
     #[cfg(not(target_arch = "wasm32"))]
@@ -47,7 +47,7 @@ impl OpenCADStudio {
                 // Tab ids start again every session: the session keeps one
                 // session's copy from replacing another's.
                 folder.join(format!(
-                    "OpenCADStudio_{safe}_{}_{}.sv$",
+                    "Tascad_{safe}_{}_{}.sv$",
                     autosave_session(),
                     self.tabs[i].id
                 ))
@@ -76,7 +76,7 @@ impl OpenCADStudio {
             let copy = entry.path();
             let name = entry.file_name().to_string_lossy().into_owned();
             let Some(stem) = name
-                .strip_prefix("OpenCADStudio_")
+                .strip_prefix("Tascad_")
                 .and_then(|rest| rest.strip_suffix(".sv$"))
             else {
                 continue;
@@ -90,7 +90,7 @@ impl OpenCADStudio {
             if session_running(session) {
                 continue;
             }
-            let kept = copy.with_file_name(format!("OpenCADStudio_{stem}.ocs-recovered.sv$"));
+            let kept = copy.with_file_name(format!("Tascad_{stem}.ocs-recovered.sv$"));
             if std::fs::rename(&copy, &kept).is_ok() {
                 self.command_line.push_warning(&crate::tr!(
                     "recovery",

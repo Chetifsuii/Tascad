@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use crate::command::CadCommand;
 use crate::scene::block_actions::{self as actions, Kind};
 use document::{EntityType, Handle};
@@ -15,7 +15,7 @@ pub(super) fn is_test_grip(id: usize) -> bool {
 pub(in crate::app) fn lookup_action_arg(args: &str) -> bool {
     matches!(args.trim().to_ascii_uppercase().as_str(), "LOOKUP" | "L")
 }
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn action_association_error(&self) -> Option<&'static str> {
         let tab = &self.tabs[self.active_tab];
         let Some(session) = tab.active_block_edit_session() else {
@@ -1044,7 +1044,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Parameter grips of every selected dynamic block reference; the
     /// alignment markers only for a single selected reference.
     fn refresh_reference_action_grips(&mut self, wo: [f64; 3]) {
@@ -1253,7 +1253,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     fn toggle_action_grip(
         &mut self,
         document: u64,
@@ -1285,7 +1285,7 @@ impl OpenCADStudio {
 }
 
 #[doc(hidden)]
-pub struct BlockBenchHarness(OpenCADStudio);
+pub struct BlockBenchHarness(Tascad);
 
 #[doc(hidden)]
 pub struct BlockBenchClipboard {
@@ -1294,8 +1294,8 @@ pub struct BlockBenchClipboard {
 }
 
 impl BlockBenchHarness {
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new();
         app.apply_config(crate::app::config::AppConfig::default());
         app.last_saved_config = Some(app.current_config());
         let _ = app.update(Message::TabNew);
@@ -1334,7 +1334,7 @@ impl BlockBenchHarness {
         bg_lines: usize,
         other_blocks: usize,
         entities_per_block: usize,
-    ) -> (OpenCADStudio, Handle) {
+    ) -> (Tascad, Handle) {
         use document::entities::{Insert, Line};
         use document::types::Vector3;
 
@@ -2072,7 +2072,7 @@ fn parameter_grip_shape(p: &actions::Parameter) -> crate::scene::model::object::
 mod item1_incremental_tests {
     use super::*;
 
-    fn first_top_level_line(app: &OpenCADStudio) -> Handle {
+    fn first_top_level_line(app: &Tascad) -> Handle {
         let i = app.active_tab;
         app.tabs[i]
             .scene
@@ -2285,7 +2285,7 @@ mod item1_incremental_tests {
 mod tier1_group1_incremental_tests {
     use super::*;
 
-    fn first_top_level_line(app: &OpenCADStudio) -> Handle {
+    fn first_top_level_line(app: &Tascad) -> Handle {
         let i = app.active_tab;
         app.tabs[i]
             .scene
@@ -2421,7 +2421,7 @@ mod tier1_group1_incremental_tests {
 mod tier1_group2_incremental_tests {
     use super::*;
 
-    fn first_top_level_line(app: &OpenCADStudio) -> Handle {
+    fn first_top_level_line(app: &Tascad) -> Handle {
         let i = app.active_tab;
         app.tabs[i]
             .scene
@@ -2572,7 +2572,7 @@ mod tier1_group2_incremental_tests {
 mod tier2_bedit_authoring_toggle_tests {
     use super::*;
 
-    fn first_top_level_line(app: &OpenCADStudio) -> Handle {
+    fn first_top_level_line(app: &Tascad) -> Handle {
         let i = app.active_tab;
         app.tabs[i]
             .scene

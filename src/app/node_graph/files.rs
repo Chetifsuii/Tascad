@@ -6,10 +6,10 @@
 //! cache for its file: a file read before, and not changed since (the same
 //! modification time and size), is given at once. Otherwise a worker reads
 //! the file, the node gives no output for now, and the graph runs again
-//! when the read ends ([`OpenCADStudio::finish_graph_file_read`]). That run
+//! when the read ends ([`Tascad::finish_graph_file_read`]). That run
 //! joins the undo step of the run that started the read.
 
-use super::{Message, OpenCADStudio};
+use super::{Message, Tascad};
 use iced::Task;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
@@ -153,7 +153,7 @@ pub(in crate::app) fn read_file(kind: FileKind, path: &std::path::Path) -> FileC
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The content of the file at `path` for a node of drawing `i`, if it
     /// was read before and did not change since. If not, a read starts
     /// (its task is added to `tasks`) and the answer is `None`.
@@ -266,8 +266,8 @@ mod tests {
     use graph::{NodeId, Port};
     use serde_json::{json, Value};
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -282,7 +282,7 @@ mod tests {
 
     /// Adds a "Read CSV" node for `path` to the current drawing's graph;
     /// returns its id and the task of the run, not run.
-    fn read_csv(app: &mut OpenCADStudio, path: &std::path::Path) -> (NodeId, Task<Message>) {
+    fn read_csv(app: &mut Tascad, path: &std::path::Path) -> (NodeId, Task<Message>) {
         let i = app.active_tab;
         let spec = crate::app::node_graph::ops::resolve("Read CSV").expect("node type");
         let id = app.tabs[i]
@@ -296,7 +296,7 @@ mod tests {
         (id, task)
     }
 
-    fn column(app: &OpenCADStudio, id: NodeId) -> Value {
+    fn column(app: &Tascad, id: NodeId) -> Value {
         let graph = &app.tabs[app.active_tab].graph.engine;
         graph
             .node(id)
@@ -304,7 +304,7 @@ mod tests {
             .unwrap_or(Value::Null)
     }
 
-    fn undo_steps(app: &mut OpenCADStudio) -> usize {
+    fn undo_steps(app: &mut Tascad) -> usize {
         app.finish_all_pending_history();
         app.tabs[app.active_tab].history.undo_stack.len()
     }

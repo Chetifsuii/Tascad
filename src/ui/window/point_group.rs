@@ -227,7 +227,7 @@ fn rules_view<'a>(state: &'a PointGroupWindow, exclude: bool) -> Element<'a, Mes
                         .style(button_style(false))
                         .padding([4, 10]),
                     // Project points: only for a drawing in a data project,
-                    // which OpenCAD Studio does not open (off in every
+                    // which Tascad does not open (off in every
                     // drawing measured).
                     button(small(t!("Project Points in Window >>"))).style(button_style(false)).padding([4, 10]),
                 ]

@@ -164,7 +164,7 @@ pub(crate) fn page_setup_read(
     }))
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// `close` — close a document tab. A dirty
     /// document is refused unless `"discard":true`; discarding clears the
     /// dirty flag so the close path skips the unsaved-changes dialog.

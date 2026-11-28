@@ -6,7 +6,7 @@ use iced_test::futures::subscription;
 use iced_test::runtime::user_interface::{Cache, UserInterface};
 
 fn apply_focus_task(
-    app: &OpenCADStudio,
+    app: &Tascad,
     renderer: &mut iced::Renderer,
     cache: &mut Cache,
     task: Task<Message>,
@@ -44,7 +44,7 @@ fn apply_focus_task(
 }
 
 fn key_messages(
-    app: &OpenCADStudio,
+    app: &Tascad,
     renderer: &mut iced::Renderer,
     cache: &mut Cache,
     events: &[iced::Event],
@@ -112,7 +112,7 @@ fn shortcut_events(character: &str, code: keyboard::key::Code) -> [iced::Event; 
 
 fn check_copy_after(start: Option<Message>, typed: &str, expected: usize) {
     let _guard = crate::headless_ui_lock();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let handles = app.tabs[i].scene.add_entities(
@@ -216,7 +216,7 @@ fn copied_blocks_follow_cursor_when_pasted_via_iced_keyboard() {
     use glam::DVec3;
 
     let _guard = crate::headless_ui_lock();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i]
@@ -313,7 +313,7 @@ fn copied_blocks_follow_cursor_when_pasted_via_iced_keyboard() {
 #[test]
 fn a_polygon_picked_from_a_clicked_box_copies_via_iced_keyboard() {
     let _guard = crate::headless_ui_lock();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let line = |a: [f64; 2], b: [f64; 2]| {
@@ -342,7 +342,7 @@ fn a_polygon_picked_from_a_clicked_box_copies_via_iced_keyboard() {
     // The command field holds the keyboard, as it does while the path is
     // typed and its vertices are entered.
     let _ = apply_focus_task(&app, &mut renderer, &mut cache, app.focus_cmd_input());
-    let screen = |app: &OpenCADStudio, x: f64, y: f64| {
+    let screen = |app: &Tascad, x: f64, y: f64| {
         let scene = &app.tabs[app.active_tab].scene;
         let (w, h) = scene.selection.borrow().view.vp_size;
         let b = scene.active_model_tile_bounds(w, h);
@@ -410,7 +410,7 @@ fn a_polygon_picked_from_a_clicked_box_copies_via_iced_keyboard() {
 #[test]
 fn objects_gathered_by_select_copy_via_iced_keyboard() {
     let _guard = crate::headless_ui_lock();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let _ = app.tabs[i].scene.add_entities(
@@ -469,7 +469,7 @@ mod esc_keyboard {
     use iced::keyboard::{key::Code, key::Named, Key, Modifiers};
 
     struct H {
-        app: OpenCADStudio,
+        app: Tascad,
         r: iced::Renderer,
         c: Cache,
     }
@@ -559,7 +559,7 @@ mod esc_keyboard {
         (h.app.quad != before, st)
     }
     fn new() -> H {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app.shortcut_bindings
             .insert("SHIFT+D".into(), "QUADTOGGLE".into());

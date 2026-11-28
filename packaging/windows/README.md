@@ -4,19 +4,19 @@ This directory contains the WiX toolset configuration for building the signed Wi
 
 ## Windows Package Manager (WinGet)
 
-Open CAD Studio is published to the official Microsoft community repository (`microsoft/winget-pkgs`) under the package identifier:
+Tascad is published to the official Microsoft community repository (`microsoft/winget-pkgs`) under the package identifier:
 
-* **Package Identifier:** `HakanSeven.OpenCADStudio`
+* **Package Identifier:** `HakanSeven.Tascad`
 
-Users can install or upgrade Open CAD Studio on Windows via Terminal or PowerShell:
+Users can install or upgrade Tascad on Windows via Terminal or PowerShell:
 
 ```powershell
-winget install HakanSeven.OpenCADStudio
+winget install HakanSeven.Tascad
 ```
 
 ### Version Scheme
 
-Open CAD Studio uses calendar-based weekly tags (e.g. `v2026.45`). Because Windows Installer MSI `ProductVersion` restricts the major version component to $\le 255$, `scripts/release.py` maps the year from `2026` to `26` for MSI packages:
+Tascad uses calendar-based weekly tags (e.g. `v2026.45`). Because Windows Installer MSI `ProductVersion` restricts the major version component to $\le 255$, `scripts/release.py` maps the year from `2026` to `26` for MSI packages:
 
 * Git release tag: `v2026.45`
 * MSI / WinGet package version: `26.45.0`
@@ -46,9 +46,9 @@ If `WINGET_TOKEN` is not configured, the workflow safely logs an informational s
 To manually submit or update a release using the [Komac CLI](https://github.com/russellbanks/Komac):
 
 ```powershell
-komac update HakanSeven.OpenCADStudio `
+komac update HakanSeven.Tascad `
   --version 26.45.0 `
-  --urls "https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.45/OpenCADStudio-v2026.45-windows-x86_64-installer.msi" `
-         "https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.45/OpenCADStudio-v2026.45-windows-arm64-installer.msi" `
+  --urls "https://github.com/TASCAD_GITHUB_USER/Tascad/releases/download/v2026.45/Tascad-v2026.45-windows-x86_64-installer.msi" `
+         "https://github.com/TASCAD_GITHUB_USER/Tascad/releases/download/v2026.45/Tascad-v2026.45-windows-arm64-installer.msi" `
   --submit
 ```

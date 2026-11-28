@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn on_ribbon_layer_changed(&mut self, layer: String) -> Task<Message> {
         let i = self.active_tab;
         self.ribbon.close_dropdown();

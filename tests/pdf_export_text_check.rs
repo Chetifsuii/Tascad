@@ -11,10 +11,10 @@
 use document::entities::{Dimension, DimensionLinear, Text};
 use document::types::Vector3;
 use document::EntityType;
-use OpenCADStudio::io::pdf_export::{
+use Tascad::io::pdf_export::{
     export_pdf, PdfPageInput, PdfPlotOptions, PlotContent, PlotWire,
 };
-use OpenCADStudio::scene::Scene;
+use Tascad::scene::Scene;
 
 #[test]
 fn text_and_dim_reach_pdf_export() {

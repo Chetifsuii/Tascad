@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 GOALS = ROOT / "docs" / "architecture" / "health-goals.json"
-REPO = os.environ.get("GITHUB_REPOSITORY", "HakanSeven12/OpenCADStudio")
+REPO = os.environ.get("GITHUB_REPOSITORY", "TASCAD_GITHUB_USER/Tascad")
 BLOB = f"https://github.com/{REPO}/blob"
 SPARK = "▁▂▃▄▅▆▇█"
 

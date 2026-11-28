@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_draw(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         match cmd {
             // ── Draw commands ──────────────────────────────────────────────
@@ -3432,12 +3432,12 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod region_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
     #[test]
     fn region_respects_delobj_and_preserves_unconverted_sources() {
         for delete_sources in [false, true] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = Tascad::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 3"}"#);
             app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,10"}"#);
@@ -3485,13 +3485,13 @@ mod region_tests {
 
 #[cfg(test)]
 mod degenerate_constraint_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
     /// Retaining a zero-length line's size used to hand the solver a NaN
     /// Jacobian, and its SVD fallback never returned.
     #[test]
     fn equal_constraint_with_a_zero_length_line_returns() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 0,0 "}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 5,5 20,7 "}"#);
@@ -3502,7 +3502,7 @@ mod degenerate_constraint_tests {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// An edit in the Hatch panel: OK and Cancel end HATCH as Enter and Esc
     /// do; the rest change the running command's settings.
     pub(in crate::app) fn on_hatch_panel(
@@ -3716,7 +3716,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// An edit in Customize User Interface: the user's panels change and the
     /// My Tools tab follows at once.
     pub(in crate::app) fn on_ribbon_customize(
@@ -3892,7 +3892,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Where new toolbars line up: past the left dock, under the menu bar
     /// and the drawing tabs.
     pub(in crate::app) fn toolbar_origin(&self) -> iced::Point {
@@ -3902,7 +3902,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// ERASE / Delete of `handles` as one undo step. A polyline picked by
     /// segment (Ctrl+click) loses only those segments; the rest stays as
     /// open polylines (#3552).
@@ -3939,11 +3939,11 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod ribbon_customize_suggestion_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::ui::window::ribbon_customize::{suggestions, Msg, State};
 
-    fn app_with_panel() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_panel() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.ribbon
             .set_custom_panels(vec![crate::ui::ribbon::CustomPanel {
                 title: "Mine".into(),
@@ -4000,7 +4000,7 @@ mod ribbon_customize_suggestion_tests {
 
     /// The customize window as it is drawn: where the label is, when any of
     /// it shows.
-    fn shown(app: &OpenCADStudio, label: &str) -> Option<iced::Rectangle> {
+    fn shown(app: &Tascad, label: &str) -> Option<iced::Rectangle> {
         let mut ui = iced_test::Simulator::with_size(
             iced::Settings::default(),
             iced::Size::new(1280.0, 900.0),
@@ -4011,7 +4011,7 @@ mod ribbon_customize_suggestion_tests {
             .and_then(|found| found.visible_bounds())
     }
 
-    fn open_window_with_draft(draft: &str) -> (OpenCADStudio, Vec<String>) {
+    fn open_window_with_draft(draft: &str) -> (Tascad, Vec<String>) {
         let mut app = app_with_panel();
         app.active_modal = Some(crate::app::ModalKind::RibbonCustomize);
         let _ = app.on_ribbon_customize(Msg::Draft(draft.to_owned()));

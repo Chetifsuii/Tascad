@@ -15,7 +15,7 @@ async function visit(languages, saved, blocked = false) {
   vm.runInNewContext(script, {
     self: { origin: 'null' }, document, navigator: { languages, language: languages[0] }, Intl,
     localStorage: { getItem(key) {
-      assert.equal(key, 'opencadstudio.settings');
+      assert.equal(key, 'tascad.settings');
       if (blocked) throw new Error('Storage disabled');
       return saved;
     } },

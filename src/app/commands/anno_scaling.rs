@@ -7,7 +7,7 @@
 //! every answer comes back as `_ANNOSCALEANS {state}\t{text}` and the next
 //! prompt is started from the state the answer leaves.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::command::{CadCommand, CmdOption, CmdResult, InputKind};
 use document::Handle;
 use iced::Task;
@@ -245,7 +245,7 @@ fn scale_table(rows: &[(String, f64, f64)]) -> Vec<String> {
     lines
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Route the panel's commands and variables. Returns `None` for every
     /// other command.
     pub(super) fn dispatch_anno_scaling(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {

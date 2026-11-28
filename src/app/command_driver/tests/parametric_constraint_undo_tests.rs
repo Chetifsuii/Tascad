@@ -3,7 +3,7 @@ mod parametric_constraint_undo_tests {
     use super::super::*;
     use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
 
-    fn add_line(app: &mut OpenCADStudio, x1: f64, y1: f64, x2: f64, y2: f64) -> Handle {
+    fn add_line(app: &mut Tascad, x1: f64, y1: f64, x2: f64, y2: f64) -> Handle {
         app.tabs[app.active_tab]
             .scene
             .add_entity(document::EntityType::Line(
@@ -14,7 +14,7 @@ mod parametric_constraint_undo_tests {
             ))
     }
 
-    fn add_circle(app: &mut OpenCADStudio, cx: f64, cy: f64, radius: f64) -> Handle {
+    fn add_circle(app: &mut Tascad, cx: f64, cy: f64, radius: f64) -> Handle {
         let mut circle = document::entities::Circle::new();
         circle.center = document::types::Vector3::new(cx, cy, 0.0);
         circle.radius = radius;
@@ -24,7 +24,7 @@ mod parametric_constraint_undo_tests {
     }
 
     fn add_arc(
-        app: &mut OpenCADStudio,
+        app: &mut Tascad,
         cx: f64,
         cy: f64,
         radius: f64,
@@ -41,7 +41,7 @@ mod parametric_constraint_undo_tests {
             .add_entity(document::EntityType::Arc(arc))
     }
 
-    fn add_coincident_at(app: &mut OpenCADStudio, first: Handle, second: Handle, point: [f64; 2]) {
+    fn add_coincident_at(app: &mut Tascad, first: Handle, second: Handle, point: [f64; 2]) {
         let pick = |handle| crate::command::CoincidentPick {
             handle: Some(handle),
             point: glam::DVec3::new(point[0], point[1], 0.0),
@@ -56,7 +56,7 @@ mod parametric_constraint_undo_tests {
     }
 
     fn assert_geometry_unchanged(
-        app: &OpenCADStudio,
+        app: &Tascad,
         handle: Handle,
         expected: &document::EntityType,
         stage: &str,
@@ -103,7 +103,7 @@ mod parametric_constraint_undo_tests {
         }
     }
 
-    fn circle_center_radius(app: &OpenCADStudio, handle: Handle) -> ([f64; 2], f64) {
+    fn circle_center_radius(app: &Tascad, handle: Handle) -> ([f64; 2], f64) {
         match app.tabs[app.active_tab].scene.document.get_entity(handle) {
             Some(document::EntityType::Circle(circle)) => {
                 ([circle.center.x, circle.center.y], circle.radius)
@@ -112,7 +112,7 @@ mod parametric_constraint_undo_tests {
         }
     }
 
-    fn line_angle_deg(app: &OpenCADStudio, handle: Handle) -> f64 {
+    fn line_angle_deg(app: &Tascad, handle: Handle) -> f64 {
         match app.tabs[app.active_tab].scene.document.get_entity(handle) {
             Some(document::EntityType::Line(l)) => (l.end.y - l.start.y)
                 .atan2(l.end.x - l.start.x)
@@ -121,14 +121,14 @@ mod parametric_constraint_undo_tests {
         }
     }
 
-    fn line_segment(app: &OpenCADStudio, handle: Handle) -> ([f64; 2], [f64; 2]) {
+    fn line_segment(app: &Tascad, handle: Handle) -> ([f64; 2], [f64; 2]) {
         match app.tabs[app.active_tab].scene.document.get_entity(handle) {
             Some(document::EntityType::Line(l)) => ([l.start.x, l.start.y], [l.end.x, l.end.y]),
             other => panic!("expected a Line, got {other:?}"),
         }
     }
 
-    fn assert_segment_unmoved(app: &OpenCADStudio, handle: Handle, start: [f64; 2], end: [f64; 2]) {
+    fn assert_segment_unmoved(app: &Tascad, handle: Handle, start: [f64; 2], end: [f64; 2]) {
         let (s, e) = line_segment(app, handle);
         assert!(
             (s[0] - start[0]).abs() < 1e-9
@@ -143,7 +143,7 @@ mod parametric_constraint_undo_tests {
     /// turns the second to match it, the order its prompt names.
     #[test]
     fn parallel_constraint_holds_the_first_selected_entity() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let horizontal = add_line(&mut app, 0.0, 0.0, 100.0, 0.0);
         let vertical = add_line(&mut app, 0.0, 0.0, 0.0, 100.0);
@@ -184,7 +184,7 @@ mod parametric_constraint_undo_tests {
 
     #[test]
     fn parallel_constraint_holds_whichever_entity_was_picked_first() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let vertical = add_line(&mut app, 0.0, 0.0, 0.0, 100.0);
         let horizontal = add_line(&mut app, 0.0, 0.0, 100.0, 0.0);
@@ -209,7 +209,7 @@ mod parametric_constraint_undo_tests {
     /// the second entity takes the shorter turn, which is none at all.
     #[test]
     fn parallel_constraint_leaves_an_opposite_direction_pair_alone() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let datum = add_line(&mut app, 0.0, 0.0, 100.0, 0.0);
         let reversed = add_line(&mut app, 0.0, 50.0, -100.0, 50.0);
@@ -226,7 +226,7 @@ mod parametric_constraint_undo_tests {
     /// The redraw journal must name the entity the ordered command turned.
     #[test]
     fn parallel_constraint_publishes_the_entity_it_turned() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let horizontal = add_line(&mut app, 0.0, 0.0, 100.0, 0.0);
         let vertical = add_line(&mut app, 0.0, 0.0, 0.0, 100.0);
@@ -256,7 +256,7 @@ mod parametric_constraint_undo_tests {
     /// The turn the ordered command applies is part of the same undo step.
     #[test]
     fn undo_restores_the_second_entity_a_parallel_constraint_turned() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let horizontal = add_line(&mut app, 0.0, 0.0, 100.0, 0.0);
         let vertical = add_line(&mut app, 0.0, 0.0, 0.0, 100.0);
@@ -281,7 +281,7 @@ mod parametric_constraint_undo_tests {
     /// turn the line and drift it off the exact tangent.
     #[test]
     fn tangent_constraint_slides_the_second_line_onto_the_first_circle() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let circle = add_circle(&mut app, 0.0, 0.0, 20.0);
         let line = add_line(&mut app, -100.0, 221.0, 100.0, 221.0);
@@ -309,7 +309,7 @@ mod parametric_constraint_undo_tests {
     /// stays put and the circle slides onto it.
     #[test]
     fn tangent_constraint_holds_the_first_line_and_moves_the_circle() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let line = add_line(&mut app, -100.0, 0.0, 100.0, 0.0);
         let circle = add_circle(&mut app, 0.0, 50.0, 20.0);
@@ -331,7 +331,7 @@ mod parametric_constraint_undo_tests {
     /// Constraint state and solved geometry share one undo/redo transaction.
     #[test]
     fn adding_a_constraint_is_undoable_and_redoable_atomically() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let line = add_line(&mut app, 0.0, 0.0, 10.0, 3.0);
         let original_angle = line_angle_deg(&app, line);
@@ -391,7 +391,7 @@ mod parametric_constraint_undo_tests {
 
     #[test]
     fn perpendicular_initial_solve_rotates_parallel_second_line_in_kernel() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let first = add_line(&mut app, 0.0, 0.0, 10.0, 0.0);
         let second = add_line(&mut app, 20.0, 0.0, 30.0, 0.0);
@@ -428,7 +428,7 @@ mod parametric_constraint_undo_tests {
     /// quadrilateral, so the edges give way instead of nothing moving.
     #[test]
     fn a_second_perpendicular_on_one_polyline_squares_its_corner() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let mut polyline = document::entities::LwPolyline::new();
         polyline.vertices = [(20.0, 0.0), (30.0, 1.0), (30.5, 6.0), (20.0, 6.0)]
@@ -440,7 +440,7 @@ mod parametric_constraint_undo_tests {
         let handle = app.tabs[i]
             .scene
             .add_entity(document::EntityType::LwPolyline(polyline));
-        let corner = |app: &OpenCADStudio, k: usize| {
+        let corner = |app: &Tascad, k: usize| {
             let Some(document::EntityType::LwPolyline(p)) =
                 app.tabs[app.active_tab].scene.document.get_entity(handle)
             else {
@@ -465,7 +465,7 @@ mod parametric_constraint_undo_tests {
 
     #[test]
     fn horizontal_initial_solve_uses_the_captured_axis_in_kernel() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let handle = add_line(&mut app, 0.0, 0.0, 5.0, 2.0);
         let (original_start, original_end, original_length) =
@@ -529,7 +529,7 @@ mod parametric_constraint_undo_tests {
 
     #[test]
     fn horizontal_two_point_solve_keeps_the_first_point_fixed() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let first = add_line(&mut app, 0.0, 0.0, 0.0, 5.0);
         let second = add_line(&mut app, 8.0, 3.0, 8.0, 7.0);
@@ -559,7 +559,7 @@ mod parametric_constraint_undo_tests {
 
     #[test]
     fn horizontal_minor_axis_rotates_an_ellipse_around_its_center() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let mut ellipse = document::entities::Ellipse::default();
         ellipse.center = document::types::Vector3::new(3.0, 7.0, 0.0);
@@ -591,7 +591,7 @@ mod parametric_constraint_undo_tests {
     /// Drawing commands must not create parametric constraints implicitly.
     #[test]
     fn drawing_a_line_onto_an_existing_endpoint_does_not_add_a_constraint() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _existing = add_line(&mut app, 0.0, 0.0, 5.0, 0.0);
 
@@ -618,7 +618,7 @@ mod parametric_constraint_undo_tests {
     /// Conflict resolution removes one flagged constraint and is undoable.
     #[test]
     fn resolve_one_parametric_conflict_removes_a_flagged_constraint_and_is_undoable() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let line = add_line(&mut app, 0.0, 0.0, 10.0, 3.0);
 
@@ -674,7 +674,7 @@ mod parametric_constraint_undo_tests {
 
     #[test]
     fn deleting_one_parametric_constraint_is_undoable() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let line = add_line(&mut app, 0.0, 0.0, 10.0, 3.0);
         let _ = app.apply_cmd_result(CmdResult::AddParametricConstraint {
@@ -718,7 +718,7 @@ mod parametric_constraint_undo_tests {
     /// *named* parameter, not just data plumbing.
     #[test]
     fn applying_named_parameter_rows_defines_and_resolves_referencing_constraints() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let line = add_line(&mut app, 0.0, 0.0, 10.0, 0.0);
 
@@ -798,7 +798,7 @@ mod parametric_constraint_undo_tests {
     /// The no-selection page must expose the active drawing's named parameters.
     #[test]
     fn no_selection_properties_exposes_named_parameters() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app.tabs[app.active_tab]
             .scene
@@ -833,10 +833,10 @@ mod parametric_constraint_undo_tests {
     /// shows the new state, so the next press sends the opposite value.
     #[test]
     fn params_visibility_toggle_flips_on_each_press() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app.refresh_properties();
-        let shown = |app: &OpenCADStudio| {
+        let shown = |app: &Tascad| {
             app.tabs[app.active_tab]
                 .properties
                 .sections
@@ -874,7 +874,7 @@ mod parametric_constraint_undo_tests {
     fn properties_panel_parameter_row_add_rename_redefine_and_delete() {
         use crate::ui::window::named_parameters::ParamField;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let line = add_line(&mut app, 0.0, 0.0, 10.0, 0.0);
         let _ = app.apply_cmd_result(CmdResult::AddParametricConstraint {
@@ -966,7 +966,7 @@ mod parametric_constraint_undo_tests {
     /// references, replacing whatever was selected before.
     #[test]
     fn properties_panel_constraint_link_click_selects_its_entities() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let a = add_line(&mut app, 0.0, 0.0, 10.0, 0.0);
         let b = add_line(&mut app, 0.0, 5.0, 10.0, 5.0);
@@ -999,7 +999,7 @@ mod parametric_constraint_undo_tests {
     /// `ParameterTable::resolve_all` already gives a bad reference.
     #[test]
     fn applying_a_row_with_a_malformed_formula_reports_an_error_and_keeps_the_good_row() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         app.named_parameter_editor_rows = vec![
@@ -1042,7 +1042,7 @@ mod parametric_constraint_undo_tests {
     /// unrelated row still commits normally.
     #[test]
     fn applying_rows_with_a_duplicate_name_refuses_both_and_keeps_the_unrelated_row() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         app.named_parameter_editor_rows = vec![
@@ -1085,7 +1085,7 @@ mod parametric_constraint_undo_tests {
     /// Two endpoint picks resolve to a Coincident constraint.
     #[test]
     fn coincident_command_resolves_two_picked_points_into_a_constraint() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let a = add_line(&mut app, 0.0, 0.0, 5.0, 0.0);
         let b = add_line(&mut app, 20.0, 0.0, 20.0, 5.0); // deliberately far from `a`, so the two picks are unambiguous
@@ -1136,7 +1136,7 @@ mod parametric_constraint_undo_tests {
     fn satisfied_h_chain_stays_exactly_in_place_during_initial_constraint_solves() {
         use std::f64::consts::{FRAC_PI_2, PI};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         // BYPI 0 0 60 0 60 40 100 40 100 80, with all three R15 corners.
         // The middle arc is stored counter-clockwise, hence its endpoints
@@ -1161,7 +1161,7 @@ mod parametric_constraint_undo_tests {
                     .clone()
             })
             .collect();
-        let assert_all_unmoved = |app: &OpenCADStudio, stage: &str| {
+        let assert_all_unmoved = |app: &Tascad, stage: &str| {
             for (&handle, expected) in elements.iter().zip(&originals) {
                 assert_geometry_unchanged(app, handle, expected, stage);
             }
@@ -1191,7 +1191,7 @@ mod parametric_constraint_undo_tests {
     #[test]
     fn violated_coincident_moves_the_second_reference_onto_the_first() {
         const EPS: f64 = 1.0e-10;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let first = add_line(&mut app, 0.0, 0.0, 5.0, 0.0);
         let second = add_line(&mut app, 20.0, 0.0, 20.0, 5.0);
@@ -1247,7 +1247,7 @@ mod parametric_constraint_undo_tests {
     /// scope untouched rather than silently constraining the wrong thing.
     #[test]
     fn coincident_command_reports_an_error_when_a_pick_misses() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _a = add_line(&mut app, 0.0, 0.0, 5.0, 0.0);
 

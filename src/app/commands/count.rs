@@ -2,7 +2,7 @@
 //! Count palette (COUNTLIST, COUNTLISTCLOSE), count fields (COUNTFIELD,
 //! UPDATEFIELD), count tables (COUNTTABLE) and the COUNT* variables.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, Tascad};
 use crate::command::CadCommand;
 use crate::modules::annotate::count_cmd::{CountCommand, CountTableCommand, UpdateFieldCommand};
 use crate::modules::annotate::field_cmd::FieldPlaceCommand;
@@ -41,7 +41,7 @@ fn boundary_in_use(doc: &document::Document, boundary: Handle) -> bool {
     doc.fields.values().any(|f| f.code.contains(&needle))
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_count(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let cmd = cmd.trim();
         let (verb, rest) = cmd.split_once(char::is_whitespace).unwrap_or((cmd, ""));
@@ -1023,14 +1023,14 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod count_table_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use document::entities::{Insert, Line};
     use document::types::Vector3;
     use document::EntityType;
 
     /// A drawing with three CHAIR and one DESK references.
-    fn app() -> (OpenCADStudio, usize) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> (Tascad, usize) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         for name in ["CHAIR", "DESK"] {
@@ -1050,7 +1050,7 @@ mod count_table_tests {
         (app, i)
     }
 
-    fn count_table(app: &OpenCADStudio, i: usize) -> document::entities::Table {
+    fn count_table(app: &Tascad, i: usize) -> document::entities::Table {
         app.tabs[i]
             .scene
             .document

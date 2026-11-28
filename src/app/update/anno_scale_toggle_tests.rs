@@ -1,10 +1,10 @@
 
     // #59: silent no-op toggles must explain themselves on the command line.
     use super::Message;
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn app_with_target() -> (OpenCADStudio, usize) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_target() -> (Tascad, usize) {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut line = document::entities::Line::new();
@@ -57,7 +57,7 @@
 
     #[test]
     fn missing_target_toggle_explains_itself() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.anno_object_scale_target = None;
         let before = app.command_line.history.len();

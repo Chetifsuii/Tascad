@@ -1,9 +1,9 @@
 
-    use super::{Message, OpenCADStudio};
+    use super::{Message, Tascad};
     use crate::app::ModalKind;
 
-    fn open_with_values(mode: i16, size: f64) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn open_with_values(mode: i16, size: f64) -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.tabs[app.active_tab]
             .scene
             .document

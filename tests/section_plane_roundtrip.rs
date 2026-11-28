@@ -3,7 +3,7 @@ use document::objects::{ClassObjectData, ObjectType};
 use document::types::{Color, Handle, Vector3};
 use document::xdata::{ExtendedDataRecord, XDataValue};
 use document::EntityType;
-use OpenCADStudio::scene::Scene;
+use Tascad::scene::Scene;
 
 fn add_slice(scene: &mut Scene) -> Handle {
     let mut common = EntityCommon::new();
@@ -100,10 +100,10 @@ fn section_plane_graph_survives_dxf_and_dwg_roundtrips() {
 
     for extension in ["dxf", "dwg"] {
         let bytes =
-            OpenCADStudio::io::save_to_bytes(&scene.document, extension, scene.document.version)
+            Tascad::io::save_to_bytes(&scene.document, extension, scene.document.version)
                 .expect("section document should save");
         let document =
-            OpenCADStudio::io::load_bytes(&format!("section-roundtrip.{extension}"), bytes)
+            Tascad::io::load_bytes(&format!("section-roundtrip.{extension}"), bytes)
                 .expect("section document should reload");
         assert_section_graph(&document, extension);
     }

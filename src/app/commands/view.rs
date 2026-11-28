@@ -1,6 +1,6 @@
 use super::*;
 
-const WIKI_URL: &str = "https://github.com/HakanSeven12/OpenCADStudio/wiki";
+const WIKI_URL: &str = "https://github.com/TASCAD_GITHUB_USER/Tascad/wiki";
 
 /// The wiki page for a help topic: a system variable has a page of its own
 /// (`OSMODE-System-Variable`), and so has a registered command (`LINE-Command`;
@@ -24,7 +24,7 @@ fn help_url(topic: Option<&str>) -> String {
     match base {
         Some(name) => format!("{WIKI_URL}/{}-Command", name.to_ascii_uppercase()),
         None => format!(
-            "https://github.com/HakanSeven12/OpenCADStudio/search?type=wikis&q={}",
+            "https://github.com/TASCAD_GITHUB_USER/Tascad/search?type=wikis&q={}",
             topic
                 .bytes()
                 .filter(u8::is_ascii_alphanumeric)
@@ -34,7 +34,7 @@ fn help_url(topic: Option<&str>) -> String {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// CUIIMPORT <path>: the shortcuts file is read and parsed off the UI
     /// thread; the shortcuts are loaded when the read ends
     /// ([`Self::finish_shortcuts_import`]).
@@ -95,10 +95,10 @@ fn read_shortcuts_file(path: &str) -> Result<Vec<(String, String)>, String> {
 
 #[cfg(test)]
 mod cuiimport_read_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -238,23 +238,23 @@ fn ensure_draw_order_table(
     handle
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(crate) fn dispatch_view(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         match cmd {
             "DONATE" => {
                 self.command_line
                     .push_info(crate::t!("Opening Patreon page...").as_ref());
                 return Some(crate::sys::open_url(
-                    "https://patreon.com/HakanSeven12",
+                    "https://patreon.com/TASCAD_GITHUB_USER",
                     self.main_window,
                 ));
             }
 
             "WEBVERSION" => {
                 self.command_line
-                    .push_info(crate::t!("Opening OCS Web...").as_ref());
+                    .push_info(crate::t!("Opening Tascad Web...").as_ref());
                 return Some(crate::sys::open_url(
-                    "https://hakanseven12.github.io/OpenCADStudio/",
+                    "https://hakanseven12.github.io/Tascad/",
                     self.main_window,
                 ));
             }
@@ -359,7 +359,7 @@ impl OpenCADStudio {
                 // Markdown heading.
                 let body = format!(
                     "<!-- Describe the issue and the steps to reproduce it. -->\n\n\n\
-                     ***\n- Open CAD Studio: v{}\n- Revision: {} ({}, {})\n- Platform: {}\n",
+                     ***\n- Tascad: v{}\n- Revision: {} ({}, {})\n- Platform: {}\n",
                     env!("OCS_FULL_VERSION"),
                     env!("OCS_GIT_REV"),
                     env!("OCS_COMMIT_DATE"),
@@ -367,7 +367,7 @@ impl OpenCADStudio {
                     crate::sys::platform_info(),
                 );
                 let url = format!(
-                    "https://github.com/HakanSeven12/OpenCADStudio/issues/new?body={}",
+                    "https://github.com/TASCAD_GITHUB_USER/Tascad/issues/new?body={}",
                     crate::sys::percent_encode(&body)
                 );
                 self.command_line
@@ -425,7 +425,7 @@ impl OpenCADStudio {
                 self.command_line
                     .push_info(crate::t!("Opening release notes...").as_ref());
                 return Some(crate::sys::open_url(
-                    "https://github.com/HakanSeven12/OpenCADStudio/releases",
+                    "https://github.com/TASCAD_GITHUB_USER/Tascad/releases",
                     self.main_window,
                 ));
             }
@@ -638,7 +638,7 @@ impl OpenCADStudio {
                         "DARK LIGHT DRACULA NORD SOLARIZED_LIGHT SOLARIZED_DARK \
                          GRUVBOX_LIGHT GRUVBOX_DARK TOKYONIGHT TOKYONIGHTSTORM TOKYONIGHTLIGHT \
                          KANAGAWAWAVE KANAGAWADRAGON KANAGAWALOTUS MOONFLY NIGHTFLY OXOCARBON FERRA \
-                         FUSION_BLACK FUSION_WHITE STUDIO_DARK \
+                         FUSION_BLACK FUSION_WHITE STUDIO_DARK TASCAD_LIGHT \
                          SYSTEM (follows the OS or browser color scheme)",
                     ));
                     return Some(Task::none());
@@ -2356,7 +2356,7 @@ impl CadCommand for DrawOrderCommand {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// Put `selected` in front of or behind everything in its space
     /// (`to_front`), or above / under `relative`'s reference objects. The
     /// order is written to the space's sort table. `Some(None)`: reordered
@@ -2626,12 +2626,12 @@ fn assign_back_group_keys(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use document::objects::ObjectType;
     use document::EntityType;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -3169,7 +3169,7 @@ mod tests {
         assert!(!has_hatch, "Undo must revert the SortEntitiesTable entry");
     }
 
-    fn effective_sort_map(app: &OpenCADStudio) -> rustc_hash::FxHashMap<u64, u64> {
+    fn effective_sort_map(app: &Tascad) -> rustc_hash::FxHashMap<u64, u64> {
         let i = app.active_tab;
         let block_handle = app.tabs[i].scene.current_layout_block_handle_pub();
         app.tabs[i]
@@ -4004,7 +4004,7 @@ mod tests {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// CHSPACE's move: `handles` to the other space through `frame`, keeping
     /// their apparent size and place.
     fn chspace_through(
@@ -4080,7 +4080,7 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod vports_dropdown_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
     use crate::modules::RibbonItem;
 
     #[test]
@@ -4090,7 +4090,7 @@ mod vports_dropdown_tests {
         else {
             panic!("a dropdown");
         };
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         for (cmd, label, _) in items {
@@ -4116,7 +4116,7 @@ mod vports_dropdown_tests {
 
 #[cfg(test)]
 mod viewport_highlight_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, Tascad};
 
     fn tool() -> crate::modules::ToolDef {
         let module = crate::modules::view::ViewModule;
@@ -4137,7 +4137,7 @@ mod viewport_highlight_tests {
     /// at once.
     #[test]
     fn the_outline_switch_keeps_the_active_viewport_outlined_while_its_wheel_turns() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -4179,11 +4179,11 @@ mod viewport_highlight_tests {
     /// sends no exit; the outline must not stay pinned afterwards.
     #[test]
     fn the_outline_switch_hover_ends_when_the_chip_goes_away() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
-        let two = |app: &mut OpenCADStudio| {
+        let two = |app: &mut Tascad| {
             let _ = app.update(Message::DropdownSelectItem {
                 dropdown_id: "VPORTS_CONFIG",
                 cmd: "VPORTS 2V".into(),
@@ -4232,7 +4232,7 @@ mod viewport_highlight_tests {
 
     #[test]
     fn the_ribbon_switch_and_the_variables_control_the_hover_outline() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         assert!(app.model_space.viewport_hover_highlight, "on by default");
         assert_eq!(
@@ -4272,10 +4272,10 @@ mod viewport_highlight_tests {
 
     #[test]
     fn the_hovered_viewport_is_the_one_under_the_cursor() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
-        let at = |app: &OpenCADStudio, x: f32| {
+        let at = |app: &Tascad, x: f32| {
             app.tabs[i]
                 .scene
                 .hovered_model_pane_px(800.0, 600.0, Some(iced::Point::new(x, 300.0)))

@@ -1,6 +1,6 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio, PendingExternalChange, SaveContinuation, SavePurpose};
+use crate::app::{Message, Tascad, PendingExternalChange, SaveContinuation, SavePurpose};
 
 /// The file the reload is told to read back, gone whatever the test does
 /// next — including a failing assert.
@@ -18,7 +18,7 @@ impl Drop for TempFile {
 /// TEXT would continue below, belong to the document that is gone.
 #[test]
 fn reloading_forgets_the_places_the_replaced_drawing_remembered() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let reloaded_id = app.push_test_document();
     let kept_id = app.push_test_document();
     let i = app
@@ -48,7 +48,7 @@ fn reloading_forgets_the_places_the_replaced_drawing_remembered() {
         "the drawing that stays open remembered its own"
     );
     let temp =
-        TempFile(std::env::temp_dir().join(format!("open_cad_studio_reload_{reloaded_id}.dxf")));
+        TempFile(std::env::temp_dir().join(format!("tascad_reload_{reloaded_id}.dxf")));
     std::fs::write(&temp.0, b"").expect("the file the reload reads back");
     app.pending_external_change = Some(PendingExternalChange {
         tab_id: reloaded_id,

@@ -17,9 +17,9 @@ Run it with `SCRIPT` (`SCR`), or from the command line:
 
 | Command line | What it does |
 |---|---|
-| `OpenCADStudio --script setup.scr drawing.dwg` | Opens the drawing and runs the script in the editor. |
-| `OpenCADStudio --batch job.scr` | Runs the script with no window and exits; the exit code is 1 if a line failed. |
-| `OpenCADStudio --each job.scr a.dwg b.dwg c.dwg` | Runs the script on each drawing in turn, with no window. What the script does not save is not saved. |
+| `Tascad --script setup.scr drawing.dwg` | Opens the drawing and runs the script in the editor. |
+| `Tascad --batch job.scr` | Runs the script with no window and exits; the exit code is 1 if a line failed. |
+| `Tascad --each job.scr a.dwg b.dwg c.dwg` | Runs the script on each drawing in turn, with no window. What the script does not save is not saved. |
 
 Use the `-` versions of commands (`-LAYER`, `-INSERT`, `-PLOT`) in scripts: they ask at the command line instead of opening a dialog.
 
@@ -28,8 +28,8 @@ Use the `-` versions of commands (`-LAYER`, `-INSERT`, `-PLOT`) in scripts: they
 The desktop program converts drawings without showing a window:
 
 ```bash
-OpenCADStudio --export input.dwg output.dxf
-OpenCADStudio --export input-r12.dxf output.dwg --target-version R14
+Tascad --export input.dwg output.dxf
+Tascad --export input-r12.dxf output.dwg --target-version R14
 ```
 
 The output type follows the file extension; `--target-version` sets the DWG or DXF version.
@@ -40,13 +40,13 @@ The same editing core can be driven by other programs:
 
 | Start with | What you get |
 |---|---|
-| `OpenCADStudio --serve` | A headless automation server that takes one JSON request per line, over standard input and output or a local TCP port (`--port 4242`). |
-| `OpenCADStudio --http <port>` | The same API as a REST server on `http://127.0.0.1:<port>`, for ordinary HTTP clients. |
-| `OpenCADStudio --mcp` | A Model Context Protocol server for AI assistants, connected to the live editor. |
+| `Tascad --serve` | A headless automation server that takes one JSON request per line, over standard input and output or a local TCP port (`--port 4242`). |
+| `Tascad --http <port>` | The same API as a REST server on `http://127.0.0.1:<port>`, for ordinary HTTP clients. |
+| `Tascad --mcp` | A Model Context Protocol server for AI assistants, connected to the live editor. |
 
 Through these you can open and save drawings, read every object and property, create and change objects as one undoable step, run commands, measure, select, and take pictures of the drawing. `audit` and `save_verified` check that a save kept everything before you rely on it.
 
-The full reference is in the repository: [automation guide](https://github.com/HakanSeven12/OpenCADStudio/blob/main/docs/automation/README.md) and [API specification](https://github.com/HakanSeven12/OpenCADStudio/blob/main/docs/automation/API-SPEC.md).
+The full reference is in the repository: [automation guide](https://github.com/TASCAD_GITHUB_USER/Tascad/blob/main/docs/automation/README.md) and [API specification](https://github.com/TASCAD_GITHUB_USER/Tascad/blob/main/docs/automation/API-SPEC.md).
 
 ## Plugins
 
@@ -57,7 +57,7 @@ Plugins add commands, ribbon tabs, palettes, grips, object types and file format
 - **Installed** lists your plugins; **Enable**, **Disable** or **Uninstall** them.
 - **Available plugins** lists the plugins published by the community. **Install** downloads the build for your system and installs it.
 
-The marketplace list is curated in [`plugins/registry.json`](https://github.com/HakanSeven12/OpenCADStudio/blob/main/plugins/registry.json). Listing a plugin there is not a security review: a plugin runs its own native code, so install only plugins you trust.
+The marketplace list is curated in [`plugins/registry.json`](https://github.com/TASCAD_GITHUB_USER/Tascad/blob/main/plugins/registry.json). Listing a plugin there is not a security review: a plugin runs its own native code, so install only plugins you trust.
 
 ### Python
 
@@ -67,7 +67,7 @@ The bundled Python plugin runs Python code against the open drawing through an `
 
 ### Writing a plugin
 
-Plugins are written in Rust against the versioned plugin API (`ocs_plugin_api`). Start from the [plugin template](https://github.com/HakanSeven12/OpenCADStudio/tree/main/docs/plugin-template) and the [example plugin](https://github.com/HakanSeven12/opencad-example-plugin), and read the [plugin architecture](https://github.com/HakanSeven12/OpenCADStudio/blob/main/docs/plugin-architecture.md). To list your plugin in the marketplace, open a pull request that adds it to `plugins/registry.json`.
+Plugins are written in Rust against the versioned plugin API (`ocs_plugin_api`). Start from the [plugin template](https://github.com/TASCAD_GITHUB_USER/Tascad/tree/main/docs/plugin-template) and the [example plugin](https://github.com/TASCAD_GITHUB_USER/opencad-example-plugin), and read the [plugin architecture](https://github.com/TASCAD_GITHUB_USER/Tascad/blob/main/docs/plugin-architecture.md). To list your plugin in the marketplace, open a pull request that adds it to `plugins/registry.json`.
 
 ## Node graph
 

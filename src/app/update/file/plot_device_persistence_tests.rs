@@ -7,7 +7,7 @@ use super::*;
 fn picked_plot_style_rebinds_same_basename_across_ifccad_save_and_open() {
     use crate::io::plot_style::{PickedPlotStyle, PlotStyleEntry, PlotStyleTable};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let i = app.active_tab;
     let layout = app.tabs[i].scene.current_layout.clone();
     let file = "review-binding.stb";
@@ -68,7 +68,7 @@ fn picked_plot_style_rebinds_same_basename_across_ifccad_save_and_open() {
 /// open.
 #[test]
 fn reopening_the_plot_dialog_keeps_the_chosen_printer() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     // A real drawing's layout carries plot settings with no device; the
     // auto-applied setup used to reset the choice to the default.
     let mut ps = document::objects::PlotSettings::default();
@@ -96,7 +96,7 @@ fn reopening_the_plot_dialog_keeps_the_chosen_printer() {
 /// over them. Regression test for #1654.
 #[test]
 fn reopening_same_plot_context_keeps_recent_settings() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
 
     // First open seeds from the drawing/layout as usual.
     let _ = app.on_plot_dialog_open();
@@ -126,7 +126,7 @@ fn reopening_same_plot_context_keeps_recent_settings() {
 /// newly opened document instead of showing the startup drawing's values.
 #[test]
 fn newly_opened_document_forces_first_plot_dialog_to_read_layout() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let i = app.active_tab;
 
     app.tabs[i].scene.current_layout = "Layout1".into();
@@ -183,7 +183,7 @@ fn newly_opened_document_forces_first_plot_dialog_to_read_layout() {
 /// instead of replacing them with the active layout's page setup.
 #[test]
 fn print_all_options_keeps_persisted_plot_preferences_on_first_open() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
 
     // Simulate preferences restored from the previous application session.
     app.plot_dialog.paper = "ISO_A2_(420.00_x_594.00_MM)".into();
@@ -232,7 +232,7 @@ fn print_all_options_keeps_persisted_plot_preferences_on_first_open() {
 /// page setup over it.
 #[test]
 fn previous_snapshot_is_saved_back_to_its_origin_layout() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let i = app.active_tab;
 
     app.tabs[i].scene.current_layout = "Layout1".into();
@@ -297,7 +297,7 @@ fn previous_snapshot_is_saved_back_to_its_origin_layout() {
 /// first preview otherwise plots using raw layer colours.
 #[test]
 fn selected_ctb_is_resolved_when_active_table_is_stale() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
 
     app.plot_dialog.style_name = crate::io::plot_style::MONOCHROME_PLOT_STYLE.into();
     app.plot_dialog.apply_plot_styles = true;
@@ -339,7 +339,7 @@ fn opening_plot_does_not_replace_sheet_when_printer_media_arrives() {
         default_paper: Some(a4),
     });
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.plot_dialog.to_file = false;
     app.plot_dialog.printer = Some("OCS Test Printer".into());
     app.plot_dialog.paper = a2.canonical.to_string();
@@ -364,7 +364,7 @@ fn opening_plot_does_not_replace_sheet_when_printer_media_arrives() {
 /// saved preference: selecting its setup is an explicit device choice.
 #[test]
 fn layout_device_overrides_the_saved_preference() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.plot_dialog.printer = Some("Brother DCP-L2520D series".into());
     let mut ps = document::objects::PlotSettings::default();
     ps.printer_name = "Godex G500".into();
@@ -378,7 +378,7 @@ fn layout_device_overrides_the_saved_preference() {
 /// plotting the same rectangle instead of reporting an empty area.
 #[test]
 fn persisted_window_seeds_the_dialog_on_reopen() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     assert!(app.plot_window.is_none());
     app.plot_dialog.area = "Window".into();
     app.plot_dialog.window = Some((-10.0, -5.0, 30.0, 15.0));
@@ -390,7 +390,7 @@ fn persisted_window_seeds_the_dialog_on_reopen() {
 /// the dialog so it persists with the next config save.
 #[test]
 fn layout_window_is_mirrored_into_the_dialog() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     let mut ps = document::objects::PlotSettings::default();
     ps.plot_type = document::objects::PlotType::Window;
     ps.set_plot_window(1.0, 2.0, 3.0, 4.0);
@@ -402,7 +402,7 @@ fn layout_window_is_mirrored_into_the_dialog() {
 /// A layout pointing at a PDF device switches the dialog to file output.
 #[test]
 fn pdf_device_switches_to_file_output() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = Tascad::new_for_test();
     app.plot_dialog.printer = Some("Brother DCP-L2520D series".into());
     let mut ps = document::objects::PlotSettings::default();
     ps.printer_name = "Microsoft Print to PDF".into();

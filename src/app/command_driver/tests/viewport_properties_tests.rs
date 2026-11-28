@@ -6,7 +6,7 @@ mod viewport_properties_tests {
     use document::objects::Scale;
     use document::EntityType;
 
-    fn row(app: &OpenCADStudio, field: &str) -> crate::scene::model::object::Property {
+    fn row(app: &Tascad, field: &str) -> crate::scene::model::object::Property {
         app.tabs[app.active_tab]
             .properties
             .sections
@@ -19,7 +19,7 @@ mod viewport_properties_tests {
 
     #[test]
     fn a_viewport_scale_and_lock_follow_its_properties_rows() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         {

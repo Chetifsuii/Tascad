@@ -3,8 +3,8 @@ use super::*;
 use super::*;
 use crate::app::settings::{NavAction, NavButtons, NavigationStyle};
 
-fn app(style: NavigationStyle) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app(style: NavigationStyle) -> Tascad {
+    let mut app = Tascad::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -13,7 +13,7 @@ fn app(style: NavigationStyle) -> OpenCADStudio {
     app
 }
 
-fn rotation(app: &OpenCADStudio) -> glam::Quat {
+fn rotation(app: &Tascad) -> glam::Quat {
     app.tabs[app.active_tab].scene.camera.borrow().rotation
 }
 

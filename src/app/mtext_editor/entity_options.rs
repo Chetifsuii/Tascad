@@ -3,7 +3,7 @@
 //! `None` writes nothing: the stored fields, the frame bit (0x10) and the
 //! mask transparency are always kept unless the user changed that very option.
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use document::entities::DrawingDirection;
 use document::types::Color;
 
@@ -110,7 +110,7 @@ impl MTextEditorState {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     fn with_options(&mut self, change: impl FnOnce(&mut MTextEditorState)) {
         let Some(ed) = self.mtext_editor.as_mut() else {
             return;

@@ -5,7 +5,7 @@ use super::raw_adapter::{EditError, Kind, SourceIndex};
 use super::raw_edit::editor_document;
 use super::raw_operations::{apply_patches, TextEdit};
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::Tascad;
 use std::ops::Range;
 
 /// Raised or lowered text: a one-sided `^` stack.
@@ -195,7 +195,7 @@ impl MTextEditorState {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     fn stack_error(&mut self, error: EditError) {
         self.command_line
             .push_error(crate::t!(error.to_string()).as_ref());

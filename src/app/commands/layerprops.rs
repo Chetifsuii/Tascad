@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_layerprops(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         match cmd {
             // ── LAYER management ─────────────────────────────────────────
@@ -2412,19 +2412,19 @@ fn object_ucs_axes(
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn run(app: &mut OpenCADStudio, line: &str) {
+    fn run(app: &mut Tascad, line: &str) {
         let result = app.automation_op(&serde_json::json!({"op": "run", "cmd": line}).to_string());
         assert_eq!(result["status"], "completed", "{line}: {result}");
     }
 
-    fn layers(app: &OpenCADStudio) -> Vec<document::tables::Layer> {
+    fn layers(app: &Tascad) -> Vec<document::tables::Layer> {
         let doc = &app.tabs[app.active_tab].scene.document;
         doc.layers.iter().cloned().collect()
     }
 
-    fn entities(app: &OpenCADStudio) -> usize {
+    fn entities(app: &Tascad) -> usize {
         app.tabs[app.active_tab].scene.document.entities().count()
     }
 
@@ -2443,7 +2443,7 @@ mod tests {
             ("-LAYER LOCK Walls ", "LAYER UNLOCK Walls"),
             ("", "LAYER COLOR 1 Walls"),
         ] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = Tascad::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             run(&mut app, "-LAYER NEW Walls");
             if !setup.is_empty() {

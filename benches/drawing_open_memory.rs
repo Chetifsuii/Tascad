@@ -15,8 +15,8 @@ use std::time::Instant;
 use document::entities::EntityType;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use OpenCADStudio::scene::model::wire_model::{BgAdaptInputs, SearchableTextRun, WireModel};
-use OpenCADStudio::scene::pipeline::text_gpu::TextVertex;
+use Tascad::scene::model::wire_model::{BgAdaptInputs, SearchableTextRun, WireModel};
+use Tascad::scene::pipeline::text_gpu::TextVertex;
 
 struct CountingAllocator;
 static LIVE: AtomicUsize = AtomicUsize::new(0);
@@ -179,7 +179,7 @@ fn sha256(path: &Path) -> String {
         }
         hash.update(&buf[..n]);
     }
-    OpenCADStudio::io::recovery::hex_digest(hash.finalize())
+    Tascad::io::recovery::hex_digest(hash.finalize())
 }
 
 fn main() {
@@ -237,7 +237,7 @@ fn main() {
     let start = Instant::now();
     record(&mut stages, "baseline", start);
     let start = Instant::now();
-    let mut doc = OpenCADStudio::io::load_file(&input).expect("load drawing");
+    let mut doc = Tascad::io::load_file(&input).expect("load drawing");
     record(&mut stages, "parse", start);
     let mut total = 0;
     let mut text = 0;
@@ -252,16 +252,16 @@ fn main() {
     }
     let base = input.parent().expect("input has a parent");
     let start = Instant::now();
-    OpenCADStudio::io::linetypes::repair_document(&mut doc);
-    OpenCADStudio::io::xref::register_underlay_sources(&doc, base);
-    let xrefs = OpenCADStudio::io::xref::resolve_xrefs(&mut doc, base);
+    Tascad::io::linetypes::repair_document(&mut doc);
+    Tascad::io::xref::register_underlay_sources(&doc, base);
+    let xrefs = Tascad::io::xref::resolve_xrefs(&mut doc, base);
     record(&mut stages, "linetypes_and_xrefs", start);
     let start = Instant::now();
     let mut caches =
-        OpenCADStudio::scene::build_derived_caches_with_progress(&doc, &|_| {}, Some(base));
+        Tascad::scene::build_derived_caches_with_progress(&doc, &|_| {}, Some(base));
     record(&mut stages, "derived_caches", start);
     let start = Instant::now();
-    let (doc, geometry) = OpenCADStudio::scene::prepare_open_geometry(
+    let (doc, geometry) = Tascad::scene::prepare_open_geometry(
         doc,
         &mut caches,
         [33.0 / 255.0, 40.0 / 255.0, 48.0 / 255.0, 1.0],
@@ -269,7 +269,7 @@ fn main() {
     record(&mut stages, "prepared_geometry", start);
     let memory = wire_memory(&geometry.wires, geometry.wires.capacity());
     let atlas_bytes = {
-        let atlas = OpenCADStudio::scene::text::sdf_atlas::text_atlas()
+        let atlas = Tascad::scene::text::sdf_atlas::text_atlas()
             .lock()
             .unwrap();
         atlas.data().len()
@@ -282,7 +282,7 @@ fn main() {
     drop((doc, caches, geometry, xrefs));
     record(&mut stages, "after_drop", start);
     let start = Instant::now();
-    OpenCADStudio::scene::text::ttf_glyph::clear_fallback_cache();
+    Tascad::scene::text::ttf_glyph::clear_fallback_cache();
     record(&mut stages, "after_clear_shaping_and_fallback", start);
 
     let hash = sha256(&input);

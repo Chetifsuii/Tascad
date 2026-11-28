@@ -1,4 +1,4 @@
-//! OpenCADStudio centre-line / centre-mark associative refresh benchmark.
+//! Tascad centre-line / centre-mark associative refresh benchmark.
 //!
 //! Once a drawing holds a single associative centre line or centre mark, every
 //! geometry edit walks every entity looking for centre carriers: the refresh
@@ -27,7 +27,7 @@ use document::entities::{
     CenterLineAssociation, CenterLineSource, CenterLineSourceKind, EntityType, Line,
 };
 use document::types::{Handle, Vector3};
-use OpenCADStudio::scene::{ChangeKind, Scene};
+use Tascad::scene::{ChangeKind, Scene};
 
 const LINES: usize = 100_000;
 const ITERATIONS: usize = 100;

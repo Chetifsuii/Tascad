@@ -6,7 +6,7 @@ use super::{
         ParametricConstraintsEntryDelta, PendingHistorySnapshot, ReferenceDesignationDelta,
         ReferenceSessionState, StructureSnapshot, TableEntryDelta,
     },
-    OpenCADStudio,
+    Tascad,
 };
 use crate::scene::ObjectIsolationState;
 use document::{EntityType, Handle};
@@ -67,8 +67,8 @@ fn defer_history_drop(entries: Vec<HistorySnapshot>) {
     drop(entries);
 }
 
-/// Pre-command state captured by [`OpenCADStudio::begin_undo`] and handed back to
-/// [`OpenCADStudio::commit_undo_delta`] to close a delta entry. Lives on the
+/// Pre-command state captured by [`Tascad::begin_undo`] and handed back to
+/// [`Tascad::commit_undo_delta`] to close a delta entry. Lives on the
 /// stack across the (synchronous) command body — no per-tab field needed.
 pub(super) struct PendingDelta {
     label: HistoryLabel,
@@ -114,7 +114,7 @@ pub(super) struct PendingObjectDelta {
     joined: bool,
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn history_label_from_active_cmd(&self, i: usize, fallback: &'static str) -> String {
         self.tabs[i]
             .active_cmd
@@ -621,7 +621,7 @@ impl OpenCADStudio {
 
     /// Begin undo capture for an entity edit that will touch `touched` entities.
     /// Starts a cheap Scene delta recording and returns the pre-command state to
-    /// pass to [`OpenCADStudio::commit_undo_delta`] after the mutation. A command
+    /// pass to [`Tascad::commit_undo_delta`] after the mutation. A command
     /// that may touch layers/objects/block records also retains a structure-only
     /// document image; the O(N) entity store is excluded.
     pub(super) fn begin_undo(
@@ -1197,7 +1197,7 @@ impl OpenCADStudio {
         self.commit_undo_delta(i, pending);
     }
 
-    /// Close the delta transaction opened by [`OpenCADStudio::begin_undo`]:
+    /// Close the delta transaction opened by [`Tascad::begin_undo`]:
     /// harvests the recorded before-images, pairs each with the entity's current
     /// (after) state, and pushes a symmetric [`DeltaSnapshot`] onto the undo
     /// stack. Called after the command's mutations (and after `dirty`/selection
@@ -2025,7 +2025,7 @@ mod block_history_tests {
 
     #[test]
     fn block_definition_undo_redo_is_incremental() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::Tascad::new_for_test();
         let i = app.active_tab;
         let bg_line = app.tabs[i]
             .scene
@@ -2121,7 +2121,7 @@ mod tests {
 
     #[test]
     fn reference_session_only_change_is_retained_and_replayed_on_a_dirty_tab() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let key = 0x42;

@@ -4,7 +4,7 @@
 use super::util::*;
 use super::{format_size, VIEWCUBE_HIT_SIZE};
 use crate::app::helpers::{parse_coord, ucs_rotate_vec, ucs_to_wcs, ucs_z_axis, CoordKind};
-use crate::app::{Message, OpenCADStudio, POLY_START_DELAY_MS};
+use crate::app::{Message, Tascad, POLY_START_DELAY_MS};
 use crate::modules::ModuleEvent;
 use crate::scene::model::object::GripApply;
 use crate::scene::pick::grip::{find_hit_grip, find_hit_grip_paper, find_hit_grip_rte, GripEdit};
@@ -22,7 +22,7 @@ fn eval_dynamic_angle(text: &str) -> Option<f64> {
     crate::entities::common::parse_angle(&value.to_string())
 }
 
-impl OpenCADStudio {
+impl Tascad {
     pub(in crate::app) fn active_distance_ray(
         &self,
         i: usize,
@@ -1054,7 +1054,7 @@ impl OpenCADStudio {
 #[cfg(test)]
 mod tests {
     use super::eval_dynamic_angle;
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
     use crate::command::{CadCommand, CmdResult, FromPointCommand};
     use crate::entities::common::{set_unit_context, unit_context};
     use crate::scene::WireModel;
@@ -1065,7 +1065,7 @@ mod tests {
     #[test]
     fn a_typed_distance_tracking_along_z_goes_along_z() {
         use crate::app::tab_document::{DynComponent, DynFieldEntry};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.last_point = Some(DVec3::new(1.0, 2.0, 3.0));
@@ -1090,7 +1090,7 @@ mod tests {
             ("5,7", DVec3::new(15.0, 17.0, 0.0)),
             ("*5,7", DVec3::new(5.0, 7.0, 0.0)),
         ] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = Tascad::new_for_test();
             let _ = app.automation_op(r#"{"op":"new"}"#);
             app.dyn_input = true;
             let i = app.active_tab;
@@ -1120,7 +1120,7 @@ mod tests {
     fn point_modifiers_keep_move_and_line_previews_at_the_incoming_cursor() {
         for moving in [false, true] {
             for from in [false, true] {
-                let mut app = OpenCADStudio::new_for_test();
+                let mut app = Tascad::new_for_test();
                 let _ = app.automation_op(r#"{"op":"new"}"#);
                 let i = app.active_tab;
                 let source = WireModel::solid_f64(
@@ -1195,7 +1195,7 @@ mod tests {
     /// still follows the cursor.
     #[test]
     fn point_filter_keeps_the_line_preview_at_the_cursor() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut line: Box<dyn CadCommand> =
@@ -1269,7 +1269,7 @@ mod tests {
                 ))]
             }
         }
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].suspended_cmd = Some(Box::new(Parent {
@@ -1291,7 +1291,7 @@ mod tests {
     #[test]
     fn from_keeps_the_hosts_styled_dimension_preview() {
         use crate::command::StepInput;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let _ = app.run_command_line("DIMLINEAR");
@@ -1316,7 +1316,7 @@ mod tests {
 
     #[test]
     fn from_keeps_stretchs_existing_pale_stationary_shadow() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let handle =

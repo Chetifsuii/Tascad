@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl Tascad {
     pub(super) fn dispatch_display(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         match cmd {
             // Interactive pan: left-drag pans the view until Esc. The only pan
@@ -864,7 +864,7 @@ impl OpenCADStudio {
                             }
                         }
                         "SET" => {
-                            let app = parts.get(1).copied().unwrap_or("OpenCADStudio");
+                            let app = parts.get(1).copied().unwrap_or("Tascad");
                             let val = parts.get(2).copied().unwrap_or("");
                             let editable: Vec<_> = selected_handles
                                 .iter()
@@ -3017,7 +3017,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// LANDXMLIMPORT: reads and parses the file off the UI thread; the
     /// points are placed when the read ends ([`Self::finish_landxml_import`]).
     pub(in crate::app) fn read_landxml(&mut self, i: usize, path: &str) -> Task<Message> {
@@ -3267,7 +3267,7 @@ pub(crate) fn table_to_csv(table: &document::entities::Table) -> String {
         .join("\r\n")
 }
 
-impl OpenCADStudio {
+impl Tascad {
     /// The ADJUST family's object prompt, keeping only the kinds `mode`
     /// takes (see `xadjust::keeps`).
     fn start_adjust_selection(&mut self, i: usize, name: &str, mode: &str) {
@@ -3376,10 +3376,10 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -3493,7 +3493,7 @@ mod tests {
 
     #[test]
     fn regen_rebuilds_the_mesh_map_rather_than_only_bumping_the_epoch() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -3517,11 +3517,11 @@ mod tests {
     fn the_isolines_slider_rebuilds_once_on_release_and_not_while_dragging() {
         use crate::app::Message;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
-        let seed = |app: &mut OpenCADStudio, i: usize| {
+        let seed = |app: &mut Tascad, i: usize| {
             let stale = document::Handle::new(0xBEEF);
             app.tabs[i].scene.meshes.insert(stale, stale_mesh());
             stale
@@ -3582,10 +3582,10 @@ mod tests {
 
 #[cfg(test)]
 mod datalink_read_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -3598,14 +3598,14 @@ mod datalink_read_tests {
         path.to_string_lossy().replace('\\', "/")
     }
 
-    fn command_name(app: &OpenCADStudio, i: usize) -> Option<&'static str> {
+    fn command_name(app: &Tascad, i: usize) -> Option<&'static str> {
         app.tabs[i]
             .active_cmd
             .as_ref()
             .map(|command| command.name())
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &Tascad) -> String {
         app.command_line
             .history
             .last()
@@ -3728,11 +3728,11 @@ mod datalink_read_tests {
 
 #[cfg(test)]
 mod printers_command_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
     #[test]
     fn printers_reports_the_default_and_the_list() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let before = app.command_line.history.len();
         let _ = app.run_command_line("PRINTERS");
@@ -3748,10 +3748,10 @@ mod printers_command_tests {
 
 #[cfg(test)]
 mod landxml_read_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::Tascad;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> Tascad {
+        let mut app = Tascad::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -3771,7 +3771,7 @@ mod landxml_read_tests {
         path.to_string_lossy().into_owned()
     }
 
-    fn points(app: &OpenCADStudio, i: usize) -> Vec<[f64; 3]> {
+    fn points(app: &Tascad, i: usize) -> Vec<[f64; 3]> {
         app.tabs[i]
             .scene
             .document
@@ -3783,7 +3783,7 @@ mod landxml_read_tests {
             .collect()
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &Tascad) -> String {
         app.command_line
             .history
             .last()
