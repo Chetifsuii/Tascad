@@ -309,7 +309,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--repository",
-        default=os.environ.get("GITHUB_REPOSITORY", "TASCAD_GITHUB_USER/Tascad"),
+        default=os.environ.get("GITHUB_REPOSITORY", "Chetifsuii/Tascad"),
     )
     parser.add_argument("--output-dir", type=Path, default=Path("dist"))
     args = parser.parse_args()

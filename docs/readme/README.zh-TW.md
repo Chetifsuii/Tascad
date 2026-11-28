@@ -7,16 +7,16 @@
 <p align="center">使用 Rust 建構、適用於桌面與網頁的開放原始碼二維繪圖和三維建模應用程式。</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="版本下載量" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub 星號" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0 授權" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="版本下載量" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="GitHub 星號" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0 授權" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>啟動網頁應用程式</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>下載桌面應用程式</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>參與討論</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>下載桌面應用程式</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>參與討論</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Tascad 工作區" width="100%"></p>
@@ -25,7 +25,7 @@
 
 Tascad 是用於技術繪圖、配置作業和實體建模的跨平台應用程式。它能原生讀取與寫入 DWG 和 DXF 圖面，桌面版與瀏覽器版共用相同的編輯核心。
 
-本專案正積極開發中。請保留重要生產圖面的備份，並透過 [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) 回報可重現的問題。
+本專案正積極開發中。請保留重要生產圖面的備份，並透過 [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) 回報可重現的問題。
 
 ## 主要功能
 
@@ -61,7 +61,7 @@ Tascad 是用於技術繪圖、配置作業和實體建模的跨平台應用程�
 
 ## 安裝
 
-請從[最新版本](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest)下載所有目前的套件。
+請從[最新版本](https://github.com/Chetifsuii/Tascad/releases/latest)下載所有目前的套件。
 
 ### Windows
 
@@ -119,7 +119,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 接著建構：
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -173,13 +173,13 @@ Tascad --mcp
 
 歡迎提交錯誤報告、目標明確的 pull request、翻譯、文件改進和外掛程式貢獻。
 
-- 建立新報告前請搜尋現有 [issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues)。
-- 問題和想法請使用 [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions)。
+- 建立新報告前請搜尋現有 [issues](https://github.com/Chetifsuii/Tascad/issues)。
+- 問題和想法請使用 [Discussions](https://github.com/Chetifsuii/Tascad/discussions)。
 - 請依照[安全性政策](../../SECURITY.md)私下回報弱點。
 
 ## 專案成長
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -189,7 +189,7 @@ Tascad --mcp
 
 ## 支持專案
 
-如果 Tascad 對您的工作有幫助，請透過 [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) 或 [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER) 支持持續開發。
+如果 Tascad 對您的工作有幫助，請透過 [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) 或 [Patreon](https://www.patreon.com/Chetifsuii) 支持持續開發。
 
 ## 授權
 

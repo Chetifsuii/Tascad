@@ -35,18 +35,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="Eng sönggi reliz" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="Reliz yuklab olişlari" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub yulduzçalari" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0 litsenziyasi" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="Eng sönggi reliz" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="Reliz yuklab olişlari" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="GitHub yulduzçalari" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0 litsenziyasi" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>Veb-ilovani oçiş</strong></a>
   ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>Kompyuter ilovasini yuklab oliş</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>Kompyuter ilovasini yuklab oliş</strong></a>
   ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>Muhokamaga qöşiliş</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Muhokamaga qöşiliş</strong></a>
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@
 
 Tascad — texnik çizmaçilik, maket tuziş va qattiq jismli modellaştiriş uçun kross-platforma dastur. U DWG va DXF çizmalarini töğridan-töğri öqiydi hamda yozadi; kompyuter va brauzer versiyalari bitta umumiy tahrirlaş yadrosidan foydalanadi.
 
-Loyiha faol işlab çiqiş bosqiçida. Muhim işlab çiqariş çizmalarining zaxira nusxalarini saqlang va takrorlanadigan muammolar haqida [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) orqali xabar bering.
+Loyiha faol işlab çiqiş bosqiçida. Muhim işlab çiqariş çizmalarining zaxira nusxalarini saqlang va takrorlanadigan muammolar haqida [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) orqali xabar bering.
 
 ## Asosiy imkoniyatlar
 
@@ -96,7 +96,7 @@ Tizim fayl boğlanmalari, fayl menejeri miniatyuralari, tizim printeri orqali ç
 
 ## Örnatiş
 
-Kompyuteringiz uçun paketni [yuklab oliş sahifasidan](https://www.tascad.com/download/) yuklab oling; u yerdagi har bir havola eng sönggi relizga olib boradi. Barça fayllar [eng sönggi reliz](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest) sahifasida ham mavjud.
+Kompyuteringiz uçun paketni [yuklab oliş sahifasidan](https://www.tascad.com/download/) yuklab oling; u yerdagi har bir havola eng sönggi relizga olib boradi. Barça fayllar [eng sönggi reliz](https://github.com/Chetifsuii/Tascad/releases/latest) sahifasida ham mavjud.
 
 ### Windows
 
@@ -120,17 +120,17 @@ chmod +x Tascad-*-linux-x86_64.AppImage
 ./Tascad-*-linux-x86_64.AppImage
 ```
 
-Yoki uni [FlatPark](https://flatpark.org/apps/io.github.TASCAD_GITHUB_USER.Tascad) orqali Flatpak sifatida örnating (rasmiy AppImage ni örnatadi va yangi relizlarni kuzatadi):
+Yoki uni [FlatPark](https://flatpark.org/apps/io.github.Chetifsuii.Tascad) orqali Flatpak sifatida örnating (rasmiy AppImage ni örnatadi va yangi relizlarni kuzatadi):
 
 ```bash
 flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
-flatpak install flatpark io.github.TASCAD_GITHUB_USER.Tascad
+flatpak install flatpark io.github.Chetifsuii.Tascad
 ```
 
 Flatpak çizmalarni fayl tanlovçi orqali oçadi va saqlaydi. Boşqa fayllarga körsatadigan taşqi havolalar va tagliklar uçun uy papkasiga kiriş ruxsati kerak:
 
 ```bash
-flatpak override --user --filesystem=home io.github.TASCAD_GITHUB_USER.Tascad
+flatpak override --user --filesystem=home io.github.Chetifsuii.Tascad
 ```
 
 Har bir relizda snap paketi ham mavjud. U hali Snap Store da yöq, şuning uçun snapd uni faqat `--dangerous` bilan örnatadi va u özini avtomatik yangilamaydi:
@@ -179,7 +179,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 Söngra yiğing va işga tuşiring:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -234,8 +234,8 @@ Kompyuter plaginlari alohida jarayonlarda işlaydi va asosiy dastur bilan versiy
 
 Xato hisobotlari, maqsadli pull request lar, tarjimalar, hujjatlarni yaxşilaş va plagin hissalarini mamnuniyat bilan qabul qilamiz.
 
-- Yangi hisobot oçişdan oldin mavjud [muammolarni (issues)](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) qidiring.
-- Savollar va ğoyalar uçun [Muhokamalardan (Discussions)](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) foydalaning.
+- Yangi hisobot oçişdan oldin mavjud [muammolarni (issues)](https://github.com/Chetifsuii/Tascad/issues) qidiring.
+- Savollar va ğoyalar uçun [Muhokamalardan (Discussions)](https://github.com/Chetifsuii/Tascad/discussions) foydalaning.
 - Zaifliklar haqida [xavfsizlik siyosatiga](../../SECURITY.md) muvofiq maxfiy tarzda xabar bering.
 
 Ilova tarjimalari `locales/*/tascad.ftl` fayllarida saqlanadi; manba yorliqlari `src/locale_catalog.rs` orqali boğlanadi. Tarjimalarni tahrirlagandan söng veb va kompyuter qadoqlaş yorliqlarini yangilaş uçun `python3 scripts/export-locales.py` ni işga tuşiring. `python3 scripts/test_site.py` va `cargo test --lib i18n::tests` bilan tekşiring.
@@ -244,7 +244,7 @@ Ilova tarjimalari `locales/*/tascad.ftl` fayllarida saqlanadi; manba yorliqlari 
 
 ### Yulduzçalar
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -254,7 +254,7 @@ Ilova tarjimalari `locales/*/tascad.ftl` fayllarida saqlanadi; manba yorliqlari 
 
 ### Reliz yuklab olişlari
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases">
+<a href="https://github.com/Chetifsuii/Tascad/releases">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/download-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/download-history-light.svg">
@@ -264,7 +264,7 @@ Ilova tarjimalari `locales/*/tascad.ftl` fayllarida saqlanadi; manba yorliqlari 
 
 ## Loyihani qöllab-quvvatlaş
 
-Agar Tascad işingizda yordam bersa, [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) yoki [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER) orqali loyiha rivojini qöllab-quvvatlang.
+Agar Tascad işingizda yordam bersa, [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) yoki [Patreon](https://www.patreon.com/Chetifsuii) orqali loyiha rivojini qöllab-quvvatlang.
 
 ## Litsenziya
 

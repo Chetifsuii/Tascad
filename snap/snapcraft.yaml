@@ -64,7 +64,7 @@ apps:
       - bin/tascad-wrapper
       - bin/graphics-core22-wrapper
     command: usr/bin/Tascad
-    desktop: usr/share/applications/io.github.TASCAD_GITHUB_USER.Tascad.desktop
+    desktop: usr/share/applications/io.github.Chetifsuii.Tascad.desktop
     plugs:
       - home            # open/save/export drawings in the home directory
       - removable-media # same, on external drives / USB

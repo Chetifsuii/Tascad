@@ -2,7 +2,7 @@
 
 Tascad comes as a desktop program for Windows, Linux and macOS, and as a web app that runs in the browser. Both open the same drawings with the same editing tools. The desktop program adds file associations, printing to system printers, PDF output, plugins, command scripts and command-line automation.
 
-All downloads are on the [download page](https://www.tascad.com/download/), which always points at the latest release. Every release and its files are also listed on the [releases page](https://github.com/TASCAD_GITHUB_USER/Tascad/releases).
+All downloads are on the [download page](https://www.tascad.com/download/), which always points at the latest release. Every release and its files are also listed on the [releases page](https://github.com/Chetifsuii/Tascad/releases).
 
 ## Web app
 
@@ -30,13 +30,13 @@ chmod +x Tascad-*-linux-x86_64.AppImage
 
 ```bash
 flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
-flatpak install flatpark io.github.TASCAD_GITHUB_USER.Tascad
+flatpak install flatpark io.github.Chetifsuii.Tascad
 ```
 
 The Flatpak opens and saves drawings through the system file chooser. External references and underlays that point to other files need access to your home folder:
 
 ```bash
-flatpak override --user --filesystem=home io.github.TASCAD_GITHUB_USER.Tascad
+flatpak override --user --filesystem=home io.github.Chetifsuii.Tascad
 ```
 
 **Snap.** Each release also has a snap package. It is not in the store yet, so it installs only with `--dangerous` and does not update itself.
@@ -70,9 +70,9 @@ The interface is available in 24 languages. By default it follows the system lan
 The program is written in Rust. With a current stable Rust toolchain installed:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
 
-Linux needs the usual graphics and font development packages; the [README](https://github.com/TASCAD_GITHUB_USER/Tascad#build-from-source) lists them, together with the steps for the web build.
+Linux needs the usual graphics and font development packages; the [README](https://github.com/Chetifsuii/Tascad#build-from-source) lists them, together with the steps for the web build.

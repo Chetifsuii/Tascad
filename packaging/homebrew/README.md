@@ -13,7 +13,7 @@ the cask in a local one:
 brew tap-new --no-git local/tap
 mkdir -p "$(brew --repository local/tap)/Casks"
 curl -fsSL -o "$(brew --repository local/tap)/Casks/tascad.rb" \
-  https://raw.githubusercontent.com/TASCAD_GITHUB_USER/Tascad/main/packaging/homebrew/tascad.rb
+  https://raw.githubusercontent.com/Chetifsuii/Tascad/main/packaging/homebrew/tascad.rb
 brew install --cask local/tap/tascad
 ```
 

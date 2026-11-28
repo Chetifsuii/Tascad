@@ -1,4 +1,4 @@
-﻿@TASCAD_GITHUB_USER @schoeller — following up with a concrete architecture proposal and an implementation ready for review.
+﻿@Chetifsuii @schoeller — following up with a concrete architecture proposal and an implementation ready for review.
 
 ### Proposal
 

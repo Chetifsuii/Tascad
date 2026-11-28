@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://www.tascad.com"
-REPO = "https://github.com/TASCAD_GITHUB_USER/Tascad"
+REPO = "https://github.com/Chetifsuii/Tascad"
 
 
 def locale_path(locale):

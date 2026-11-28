@@ -14,7 +14,7 @@ use document::Document;
 
 /// The community folder's GitHub contents API (lists name + download URL).
 #[cfg(not(target_arch = "wasm32"))]
-const REPO_API_URL: &str = "https://api.github.com/repos/TASCAD_GITHUB_USER/Tascad/contents/fonts";
+const REPO_API_URL: &str = "https://api.github.com/repos/Chetifsuii/Tascad/contents/fonts";
 #[cfg(not(target_arch = "wasm32"))]
 const MAX_FONT_BYTES: u64 = 16 * 1024 * 1024;
 

@@ -33,9 +33,9 @@
 
     <Icon Id='AppIcon.ico' SourceFile='$(var.Icon)' />
     <Property Id='ARPPRODUCTICON' Value='AppIcon.ico' />
-    <Property Id='ARPHELPLINK' Value='https://github.com/TASCAD_GITHUB_USER/Tascad' />
-    <Property Id='ARPURLINFOABOUT' Value='https://github.com/TASCAD_GITHUB_USER/Tascad' />
-    <Property Id='ARPURLUPDATEINFO' Value='https://github.com/TASCAD_GITHUB_USER/Tascad/releases' />
+    <Property Id='ARPHELPLINK' Value='https://github.com/Chetifsuii/Tascad' />
+    <Property Id='ARPURLINFOABOUT' Value='https://github.com/Chetifsuii/Tascad' />
+    <Property Id='ARPURLUPDATEINFO' Value='https://github.com/Chetifsuii/Tascad/releases' />
     <Property Id='ARPCONTACT' Value='Hakan Seven' />
     <Property Id='ARPCOMMENTS' Value='!(loc.ApplicationDescription)' />
     <Property Id='ARPNOREPAIR' Value='1' />

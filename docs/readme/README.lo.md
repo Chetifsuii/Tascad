@@ -9,16 +9,16 @@
 <p align="center">ແອັບພລິເຄຊັນແຕ້ມແບບ 2D ແລະ ສ້າງແບບຈຳລອງ 3D ແບບໂອເພັນຊອດ ສຳລັບເດັສທັອບ ແລະ ເວັບ, ພັດທະນາດ້ວຍ Rust.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="ລຸ້ນລ່າສຸດ" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="ຈຳນວນການດາວໂຫຼດ" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="ດາວ GitHub" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="ລິຂະສິດ GPL-3.0" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="ລຸ້ນລ່າສຸດ" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="ຈຳນວນການດາວໂຫຼດ" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="ດາວ GitHub" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="ລິຂະສິດ GPL-3.0" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>ເປີດແອັບເວັບ</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>ດາວໂຫຼດແອັບເດັສທັອບ</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>ເຂົ້າຮ່ວມການສົນທະນາ</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>ດາວໂຫຼດແອັບເດັສທັອບ</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>ເຂົ້າຮ່ວມການສົນທະນາ</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="ພື້ນທີ່ເຮັດວຽກ Tascad" width="100%"></p>
@@ -27,7 +27,7 @@
 
 Tascad ເປັນແອັບພລິເຄຊັນຂ້າມແພລັດຟອມ ສຳລັບການແຕ້ມແບບທາງເທັກນິກ, ການຈັດໜ້າເລເອົາຕ໌ ແລະ ການສ້າງແບບຈຳລອງວັດຖຸຕັນ. ມັນອ່ານ ແລະ ຂຽນແບບແຕ້ມ DWG ແລະ DXF ໂດຍກົງ, ແລະ ລຸ້ນເດັສທັອບກັບລຸ້ນບຣາວເຊີໃຊ້ແກນການແກ້ໄຂດຽວກັນ.
 
-ໂຄງການນີ້ກຳລັງຖືກພັດທະນາຢ່າງຕໍ່ເນື່ອງ. ກະລຸນາສຳຮອງແບບແຕ້ມທີ່ສຳຄັນໄວ້ສະເໝີ ແລະ ລາຍງານບັນຫາທີ່ສາມາດເຮັດຊ້ຳໄດ້ຜ່ານ [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
+ໂຄງການນີ້ກຳລັງຖືກພັດທະນາຢ່າງຕໍ່ເນື່ອງ. ກະລຸນາສຳຮອງແບບແຕ້ມທີ່ສຳຄັນໄວ້ສະເໝີ ແລະ ລາຍງານບັນຫາທີ່ສາມາດເຮັດຊ້ຳໄດ້ຜ່ານ [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
 ## ຈຸດເດັ່ນ
 
@@ -63,7 +63,7 @@ Tascad ເປັນແອັບພລິເຄຊັນຂ້າມແພລັ�
 
 ## ການຕິດຕັ້ງ
 
-ດາວໂຫຼດແພັກເກດທັງໝົດທີ່ໃໝ່ສຸດຈາກ [ລຸ້ນລ່າສຸດ](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest).
+ດາວໂຫຼດແພັກເກດທັງໝົດທີ່ໃໝ່ສຸດຈາກ [ລຸ້ນລ່າສຸດ](https://github.com/Chetifsuii/Tascad/releases/latest).
 
 ### Windows
 
@@ -121,7 +121,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 ຈາກນັ້ນສ້າງໂປຣແກຣມ:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -175,13 +175,13 @@ Tascad --mcp
 
 ຍິນດີຮັບລາຍງານຂໍ້ຜິດພາດ, pull request ທີ່ເນັ້ນຈຸດດຽວ, ການແປພາສາ, ການປັບປຸງເອກະສານ ແລະ ປລັກອິນ.
 
-- ຄົ້ນຫາໃນ [issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) ທີ່ມີຢູ່ກ່ອນເປີດລາຍງານໃໝ່.
-- ໃຊ້ [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) ສຳລັບຄຳຖາມ ແລະ ແນວຄິດ.
+- ຄົ້ນຫາໃນ [issues](https://github.com/Chetifsuii/Tascad/issues) ທີ່ມີຢູ່ກ່ອນເປີດລາຍງານໃໝ່.
+- ໃຊ້ [Discussions](https://github.com/Chetifsuii/Tascad/discussions) ສຳລັບຄຳຖາມ ແລະ ແນວຄິດ.
 - ລາຍງານຊ່ອງໂຫວ່ດ້ານຄວາມປອດໄພແບບສ່ວນຕົວ ຕາມ [ນະໂຍບາຍຄວາມປອດໄພ](../../SECURITY.md).
 
 ## ການເຕີບໂຕຂອງໂຄງການ
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -191,7 +191,7 @@ Tascad --mcp
 
 ## ສະໜັບສະໜູນໂຄງການ
 
-ຖ້າ Tascad ຊ່ວຍວຽກຂອງທ່ານ, ທ່ານສາມາດສະໜັບສະໜູນການພັດທະນາຜ່ານ [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) ຫຼື [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER).
+ຖ້າ Tascad ຊ່ວຍວຽກຂອງທ່ານ, ທ່ານສາມາດສະໜັບສະໜູນການພັດທະນາຜ່ານ [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) ຫຼື [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## ລິຂະສິດ
 

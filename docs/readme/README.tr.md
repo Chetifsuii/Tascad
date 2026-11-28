@@ -9,16 +9,16 @@
 <p align="center">Rust ile geliştirilen, masaüstü ve web için açık kaynaklı 2B çizim ve 3B modelleme uygulaması.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="Sürüm indirmeleri" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0 lisansı" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="Sürüm indirmeleri" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0 lisansı" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>Web uygulamasını aç</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>Masaüstü uygulamasını indir</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>Tartışmalara katıl</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>Masaüstü uygulamasını indir</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Tartışmalara katıl</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Tascad çalışma alanı" width="100%"></p>
@@ -27,7 +27,7 @@
 
 Tascad; teknik çizim, pafta düzenleme ve katı modelleme için platformlar arası bir uygulamadır. DWG ve DXF çizimlerini doğrudan okur ve yazar; masaüstü ile tarayıcı sürümleri aynı düzenleme çekirdeğini paylaşır.
 
-Proje aktif olarak geliştirilmektedir. Önemli üretim çizimlerinin yedeklerini saklayın ve tekrarlanabilir sorunları [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) üzerinden bildirin.
+Proje aktif olarak geliştirilmektedir. Önemli üretim çizimlerinin yedeklerini saklayın ve tekrarlanabilir sorunları [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) üzerinden bildirin.
 
 ## Öne çıkanlar
 
@@ -63,7 +63,7 @@ Yerel dosya ilişkilendirmeleri, dosya yöneticisi küçük resimleri, sistem ya
 
 ## Kurulum
 
-Güncel paketlerin tamamını [son sürümden](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest) indirin.
+Güncel paketlerin tamamını [son sürümden](https://github.com/Chetifsuii/Tascad/releases/latest) indirin.
 
 ### Windows
 
@@ -121,7 +121,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 Ardından derleyin:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -175,13 +175,13 @@ Masaüstü eklentileri ayrı işlemlerde çalışır ve sürümlü eklenti API's
 
 Hata bildirimleri, odaklı pull request'ler, çeviriler, belge iyileştirmeleri ve eklenti katkıları kabul edilir.
 
-- Yeni bildirim açmadan önce mevcut [issue'larda](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) arama yapın.
-- Sorular ve fikirler için [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) bölümünü kullanın.
+- Yeni bildirim açmadan önce mevcut [issue'larda](https://github.com/Chetifsuii/Tascad/issues) arama yapın.
+- Sorular ve fikirler için [Discussions](https://github.com/Chetifsuii/Tascad/discussions) bölümünü kullanın.
 - Güvenlik açıklarını [güvenlik politikasını](../../SECURITY.md) izleyerek özel olarak bildirin.
 
 ## Proje büyümesi
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -191,7 +191,7 @@ Hata bildirimleri, odaklı pull request'ler, çeviriler, belge iyileştirmeleri 
 
 ## Projeyi destekleyin
 
-Tascad işinize yardımcı oluyorsa geliştirmeyi [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) veya [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER) üzerinden destekleyin.
+Tascad işinize yardımcı oluyorsa geliştirmeyi [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) veya [Patreon](https://www.patreon.com/Chetifsuii) üzerinden destekleyin.
 
 ## Lisans
 

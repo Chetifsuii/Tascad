@@ -205,7 +205,7 @@ A plugin is a standalone crate that builds a `cdylib`:
 crate-type = ["cdylib"]
 
 [dependencies]
-ocs_plugin_api = { git = "https://github.com/TASCAD_GITHUB_USER/Tascad", features = ["host"] }
+ocs_plugin_api = { git = "https://github.com/Chetifsuii/Tascad", features = ["host"] }
 
 # Match the host's acadrust so the loaded library is binary-compatible.
 [patch.crates-io]
@@ -275,7 +275,7 @@ filled at release-build time.)
 
 The full, buildable scaffold is in [`docs/plugin-template/`](plugin-template);
 the live reference is the
-[`opencad-example-plugin`](https://github.com/TASCAD_GITHUB_USER/opencad-example-plugin)
+[`opencad-example-plugin`](https://github.com/Chetifsuii/opencad-example-plugin)
 repository.
 
 ### Commands
@@ -1156,4 +1156,4 @@ Landed in this branch:
 | Core module registry generator | `build.rs` (writes to `OUT_DIR`, included by `src/modules/registry.rs`) |
 | Marketplace + registry | `src/plugin/marketplace.rs`, [`plugins/registry.json`](../plugins/registry.json) |
 | Template scaffold | [`docs/plugin-template/`](plugin-template) |
-| Live example plugin | [`opencad-example-plugin`](https://github.com/TASCAD_GITHUB_USER/opencad-example-plugin) |
+| Live example plugin | [`opencad-example-plugin`](https://github.com/Chetifsuii/opencad-example-plugin) |

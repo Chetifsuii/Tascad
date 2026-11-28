@@ -50,4 +50,4 @@ Read the command line: every command says what it is asking for, and the options
 
 ## Reporting a problem
 
-<img src="images/icons/report.svg" width="20" alt=""> `REPORT` opens a new issue on the project's [issue tracker](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) with the program version and platform already filled in. Describe the steps that lead to the problem, and attach the drawing if you can (zipped). Questions and ideas are welcome in [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions).
+<img src="images/icons/report.svg" width="20" alt=""> `REPORT` opens a new issue on the project's [issue tracker](https://github.com/Chetifsuii/Tascad/issues) with the program version and platform already filled in. Describe the steps that lead to the problem, and attach the drawing if you can (zipped). Questions and ideas are welcome in [Discussions](https://github.com/Chetifsuii/Tascad/discussions).

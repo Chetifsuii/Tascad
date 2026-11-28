@@ -7,16 +7,16 @@
 <p align="center">Quelloffenes 2D-Zeichnen und 3D-Modellieren für Desktop und Web, entwickelt mit Rust.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="Neueste Version" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub-Sterne" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0-Lizenz" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="Neueste Version" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="GitHub-Sterne" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0-Lizenz" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>Web-App starten</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>Desktop-App herunterladen</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>An Diskussionen teilnehmen</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>Desktop-App herunterladen</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>An Diskussionen teilnehmen</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Arbeitsbereich von Tascad" width="100%"></p>
@@ -25,7 +25,7 @@
 
 Tascad ist eine plattformübergreifende Anwendung für technische Zeichnungen, Layoutarbeit und Volumenmodellierung. DWG- und DXF-Zeichnungen werden nativ gelesen und geschrieben; Desktop- und Browserversion nutzen denselben Bearbeitungskern.
 
-Das Projekt wird aktiv entwickelt. Bewahre Sicherungskopien wichtiger Produktionszeichnungen auf und melde reproduzierbare Probleme über [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
+Das Projekt wird aktiv entwickelt. Bewahre Sicherungskopien wichtiger Produktionszeichnungen auf und melde reproduzierbare Probleme über [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
 ## Höhepunkte
 
@@ -61,7 +61,7 @@ Nutze die Desktop-Anwendung für native Dateizuordnungen, Vorschaubilder im Date
 
 ## Installation
 
-Lade alle aktuellen Pakete von der [neuesten Version](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest) herunter.
+Lade alle aktuellen Pakete von der [neuesten Version](https://github.com/Chetifsuii/Tascad/releases/latest) herunter.
 
 ### Windows
 
@@ -119,7 +119,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 Danach erstellen:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -173,13 +173,13 @@ Desktop-Plugins laufen in getrennten Prozessen und kommunizieren über die versi
 
 Fehlerberichte, fokussierte Pull Requests, Übersetzungen, Dokumentationsverbesserungen und Plugin-Beiträge sind willkommen.
 
-- Vor einem neuen Bericht bestehende [Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) durchsuchen.
-- [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) für Fragen und Ideen verwenden.
+- Vor einem neuen Bericht bestehende [Issues](https://github.com/Chetifsuii/Tascad/issues) durchsuchen.
+- [Discussions](https://github.com/Chetifsuii/Tascad/discussions) für Fragen und Ideen verwenden.
 - Schwachstellen gemäß der [Sicherheitsrichtlinie](../../SECURITY.md) vertraulich melden.
 
 ## Projektwachstum
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -189,7 +189,7 @@ Fehlerberichte, fokussierte Pull Requests, Übersetzungen, Dokumentationsverbess
 
 ## Projekt unterstützen
 
-Wenn Tascad bei der Arbeit hilft, unterstütze die weitere Entwicklung über [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) oder [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER).
+Wenn Tascad bei der Arbeit hilft, unterstütze die weitere Entwicklung über [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) oder [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## Lizenz
 

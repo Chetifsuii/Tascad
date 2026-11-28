@@ -7,16 +7,16 @@
 <p align="center">Open-source 2D kreslení a 3D modelování pro počítač i web, vytvořené v Rustu.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="Nejnovější verze" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="Stažení" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="Hvězdy GitHub" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="Licence GPL-3.0" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="Nejnovější verze" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="Stažení" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="Hvězdy GitHub" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="Licence GPL-3.0" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>Spustit webovou aplikaci</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>Stáhnout desktopovou aplikaci</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>Zapojit se do diskuse</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>Stáhnout desktopovou aplikaci</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Zapojit se do diskuse</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Pracovní plocha Tascad" width="100%"></p>
@@ -25,7 +25,7 @@
 
 Tascad je multiplatformní aplikace pro technické kreslení, práci s rozvržením a modelování těles. Nativně čte a zapisuje výkresy DWG a DXF; desktopová a prohlížečová verze používají společné editační jádro.
 
-Projekt je aktivně vyvíjen. Důležité produkční výkresy zálohujte a reprodukovatelné problémy hlaste přes [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
+Projekt je aktivně vyvíjen. Důležité produkční výkresy zálohujte a reprodukovatelné problémy hlaste přes [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
 ## Hlavní funkce
 
@@ -61,7 +61,7 @@ Desktopovou aplikaci použijte pro nativní asociace souborů, náhledy ve sprá
 
 ## Instalace
 
-Všechny aktuální balíčky stáhnete z [nejnovějšího vydání](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest).
+Všechny aktuální balíčky stáhnete z [nejnovějšího vydání](https://github.com/Chetifsuii/Tascad/releases/latest).
 
 ### Windows
 
@@ -119,7 +119,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 Poté sestavte:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -173,13 +173,13 @@ Desktopové pluginy běží v oddělených procesech a komunikují s hostitelem 
 
 Vítáme hlášení chyb, cílené pull requesty, překlady, vylepšení dokumentace i příspěvky k pluginům.
 
-- Před otevřením nového hlášení prohledejte existující [issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
-- Pro otázky a nápady použijte [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions).
+- Před otevřením nového hlášení prohledejte existující [issues](https://github.com/Chetifsuii/Tascad/issues).
+- Pro otázky a nápady použijte [Discussions](https://github.com/Chetifsuii/Tascad/discussions).
 - Zranitelnosti hlaste soukromě podle [bezpečnostních zásad](../../SECURITY.md).
 
 ## Růst projektu
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -189,7 +189,7 @@ Vítáme hlášení chyb, cílené pull requesty, překlady, vylepšení dokumen
 
 ## Podpořte projekt
 
-Pokud vám Tascad pomáhá, podpořte další vývoj přes [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) nebo [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER).
+Pokud vám Tascad pomáhá, podpořte další vývoj přes [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) nebo [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## Licence
 

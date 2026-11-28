@@ -1,6 +1,6 @@
 use super::*;
 
-const WIKI_URL: &str = "https://github.com/TASCAD_GITHUB_USER/Tascad/wiki";
+const WIKI_URL: &str = "https://github.com/Chetifsuii/Tascad/wiki";
 
 /// The wiki page for a help topic: a system variable has a page of its own
 /// (`OSMODE-System-Variable`), and so has a registered command (`LINE-Command`;
@@ -24,7 +24,7 @@ fn help_url(topic: Option<&str>) -> String {
     match base {
         Some(name) => format!("{WIKI_URL}/{}-Command", name.to_ascii_uppercase()),
         None => format!(
-            "https://github.com/TASCAD_GITHUB_USER/Tascad/search?type=wikis&q={}",
+            "https://github.com/Chetifsuii/Tascad/search?type=wikis&q={}",
             topic
                 .bytes()
                 .filter(u8::is_ascii_alphanumeric)
@@ -245,7 +245,7 @@ impl Tascad {
                 self.command_line
                     .push_info(crate::t!("Opening Patreon page...").as_ref());
                 return Some(crate::sys::open_url(
-                    "https://patreon.com/TASCAD_GITHUB_USER",
+                    "https://patreon.com/Chetifsuii",
                     self.main_window,
                 ));
             }
@@ -367,7 +367,7 @@ impl Tascad {
                     crate::sys::platform_info(),
                 );
                 let url = format!(
-                    "https://github.com/TASCAD_GITHUB_USER/Tascad/issues/new?body={}",
+                    "https://github.com/Chetifsuii/Tascad/issues/new?body={}",
                     crate::sys::percent_encode(&body)
                 );
                 self.command_line
@@ -425,7 +425,7 @@ impl Tascad {
                 self.command_line
                     .push_info(crate::t!("Opening release notes...").as_ref());
                 return Some(crate::sys::open_url(
-                    "https://github.com/TASCAD_GITHUB_USER/Tascad/releases",
+                    "https://github.com/Chetifsuii/Tascad/releases",
                     self.main_window,
                 ));
             }

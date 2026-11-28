@@ -30,7 +30,7 @@ Use GitHub Private Vulnerability Reporting when it is available:
 
 Repository:
 
-`https://github.com/TASCAD_GITHUB_USER/Tascad`
+`https://github.com/Chetifsuii/Tascad`
 
 ### When private vulnerability reporting is unavailable
 
@@ -237,7 +237,7 @@ Security fixes may be delivered through:
 
 Users should download releases only from the official repository:
 
-`https://github.com/TASCAD_GITHUB_USER/Tascad/releases`
+`https://github.com/Chetifsuii/Tascad/releases`
 
 Users are encouraged to verify that the repository owner and release source are correct before running downloaded binaries.
 
@@ -260,4 +260,4 @@ This safe-harbor statement does not authorize testing of third-party systems and
 
 Regular bugs, crashes, feature requests, and usability issues that do not contain sensitive security information may be reported through GitHub Issues:
 
-`https://github.com/TASCAD_GITHUB_USER/Tascad/issues`
+`https://github.com/Chetifsuii/Tascad/issues`

@@ -1,10 +1,10 @@
 # Draft reply for Issue #78
 
-Paste as a GitHub comment on https://github.com/TASCAD_GITHUB_USER/Tascad/issues/78
+Paste as a GitHub comment on https://github.com/Chetifsuii/Tascad/issues/78
 
 ---
 
-@TASCAD_GITHUB_USER @schoeller — following up with a concrete architecture proposal and an implementation ready for review.
+@Chetifsuii @schoeller — following up with a concrete architecture proposal and an implementation ready for review.
 
 ### Proposal
 

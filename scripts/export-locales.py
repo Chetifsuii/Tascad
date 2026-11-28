@@ -83,7 +83,7 @@ def outputs():
         lines.append(f'Keywords{suffix}=CAD;DWG;DXF;{text["drawing"]};{text["design"]};{text["engineering"]};2D;3D;')
     yield desktop, '\n'.join(lines) + '\n'
 
-    metainfo = ROOT / 'packaging/io.github.TASCAD_GITHUB_USER.Tascad.metainfo.xml'
+    metainfo = ROOT / 'packaging/io.github.Chetifsuii.Tascad.metainfo.xml'
     component = ET.fromstring(metainfo.read_text())
     for child in list(component):
         if child.tag in ('summary', 'description', 'keywords'):

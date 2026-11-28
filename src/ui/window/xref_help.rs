@@ -12,7 +12,7 @@ use iced::{Background, Element, Fill, Length, Theme};
 
 /// GitHub issues page linked from the help window, so web users can report
 /// missing or broken behavior where it will be seen.
-pub const XREF_ISSUES_URL: &str = "https://github.com/TASCAD_GITHUB_USER/Tascad/issues";
+pub const XREF_ISSUES_URL: &str = "https://github.com/Chetifsuii/Tascad/issues";
 
 pub fn view_window(sizing: crate::ui::modal::ModalSizing) -> Element<'static, Message> {
     // Fixed window width: paragraphs wrap against this instead of the

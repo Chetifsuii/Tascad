@@ -7,16 +7,16 @@
 <p align="center">Rust で開発された、デスクトップと Web 向けのオープンソース 2D 製図・3D モデリングアプリケーション。</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="最新リリース" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="ダウンロード数" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub スター" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0 ライセンス" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="最新リリース" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="ダウンロード数" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="GitHub スター" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0 ライセンス" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>Web アプリを起動</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>デスクトップアプリをダウンロード</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>ディスカッションに参加</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>デスクトップアプリをダウンロード</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>ディスカッションに参加</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Tascad ワークスペース" width="100%"></p>
@@ -25,7 +25,7 @@
 
 Tascad は、技術製図、レイアウト作業、ソリッドモデリングのためのクロスプラットフォームアプリケーションです。DWG および DXF 図面をネイティブに読み書きし、デスクトップ版とブラウザ版で共通の編集コアを使用します。
 
-本プロジェクトは活発に開発されています。重要な実務図面はバックアップを保存し、再現可能な問題は [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) で報告してください。
+本プロジェクトは活発に開発されています。重要な実務図面はバックアップを保存し、再現可能な問題は [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) で報告してください。
 
 ## 主な特長
 
@@ -61,7 +61,7 @@ Tascad は、技術製図、レイアウト作業、ソリッドモデリング�
 
 ## インストール
 
-現在のすべてのパッケージは [最新リリース](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest) からダウンロードできます。
+現在のすべてのパッケージは [最新リリース](https://github.com/Chetifsuii/Tascad/releases/latest) からダウンロードできます。
 
 ### Windows
 
@@ -119,7 +119,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 続いてビルドします。
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -173,13 +173,13 @@ Tascad --mcp
 
 バグ報告、目的を絞った pull request、翻訳、文書の改善、プラグインへの貢献を歓迎します。
 
-- 新しい報告を作成する前に既存の [issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) を検索してください。
-- 質問やアイデアには [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) を利用してください。
+- 新しい報告を作成する前に既存の [issues](https://github.com/Chetifsuii/Tascad/issues) を検索してください。
+- 質問やアイデアには [Discussions](https://github.com/Chetifsuii/Tascad/discussions) を利用してください。
 - 脆弱性は [セキュリティポリシー](../../SECURITY.md) に従って非公開で報告してください。
 
 ## プロジェクトの成長
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -189,7 +189,7 @@ Tascad --mcp
 
 ## プロジェクトを支援
 
-Tascad が作業に役立つ場合は、[GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) または [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER) で継続的な開発をご支援ください。
+Tascad が作業に役立つ場合は、[GitHub Sponsors](https://github.com/sponsors/Chetifsuii) または [Patreon](https://www.patreon.com/Chetifsuii) で継続的な開発をご支援ください。
 
 ## ライセンス
 

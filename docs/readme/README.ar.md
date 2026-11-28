@@ -7,16 +7,16 @@
 <p align="center" dir="rtl">تطبيق مفتوح المصدر للرسم ثنائي الأبعاد والنمذجة ثلاثية الأبعاد على سطح المكتب والويب، مبني بلغة Rust.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="أحدث إصدار" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="تنزيلات الإصدارات" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="نجوم GitHub" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="ترخيص GPL-3.0" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="أحدث إصدار" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="تنزيلات الإصدارات" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="نجوم GitHub" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="ترخيص GPL-3.0" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center" dir="rtl">
   <a href="https://www.tascad.com"><strong>تشغيل تطبيق الويب</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>تنزيل تطبيق سطح المكتب</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>الانضمام إلى النقاش</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>تنزيل تطبيق سطح المكتب</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>الانضمام إلى النقاش</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="مساحة عمل Tascad" width="100%"></p>
@@ -25,7 +25,7 @@
 
 Tascad تطبيق متعدد المنصات للرسم التقني والعمل على التخطيطات ونمذجة المجسمات. يقرأ رسومات DWG وDXF ويكتبها مباشرة، ويشترك إصدار سطح المكتب وإصدار المتصفح في نواة التحرير نفسها.
 
-المشروع قيد التطوير النشط. احتفظ بنسخ احتياطية من رسومات الإنتاج المهمة، وأبلغ عن المشكلات القابلة لإعادة الإنتاج عبر [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
+المشروع قيد التطوير النشط. احتفظ بنسخ احتياطية من رسومات الإنتاج المهمة، وأبلغ عن المشكلات القابلة لإعادة الإنتاج عبر [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
 ## أبرز الميزات
 
@@ -61,7 +61,7 @@ Tascad تطبيق متعدد المنصات للرسم التقني والعمل
 
 ## التثبيت
 
-نزّل جميع الحزم الحالية من [أحدث إصدار](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest).
+نزّل جميع الحزم الحالية من [أحدث إصدار](https://github.com/Chetifsuii/Tascad/releases/latest).
 
 ### Windows
 
@@ -119,7 +119,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 ثم ابنِ التطبيق:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -173,13 +173,13 @@ Tascad --mcp
 
 نرحب بتقارير الأخطاء وطلبات السحب المركزة والترجمات وتحسينات الوثائق والمساهمات في الإضافات.
 
-- ابحث في [المشكلات](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) الحالية قبل فتح تقرير جديد.
-- استخدم [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) للأسئلة والأفكار.
+- ابحث في [المشكلات](https://github.com/Chetifsuii/Tascad/issues) الحالية قبل فتح تقرير جديد.
+- استخدم [Discussions](https://github.com/Chetifsuii/Tascad/discussions) للأسئلة والأفكار.
 - أبلغ عن الثغرات بشكل خاص وفق [سياسة الأمان](../../SECURITY.md).
 
 ## نمو المشروع
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -189,7 +189,7 @@ Tascad --mcp
 
 ## دعم المشروع
 
-إذا ساعدك Tascad في عملك، فادعم استمرار التطوير عبر [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) أو [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER).
+إذا ساعدك Tascad في عملك، فادعم استمرار التطوير عبر [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) أو [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## الترخيص
 

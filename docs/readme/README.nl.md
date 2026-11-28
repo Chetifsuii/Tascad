@@ -7,16 +7,16 @@
 <p align="center">Open-source 2D-tekenen en 3D-modelleren voor desktop en web, gebouwd met Rust.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="Nieuwste versie" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub-sterren" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0-licentie" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="Nieuwste versie" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="GitHub-sterren" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0-licentie" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>Webapp starten</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>Desktopapp downloaden</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>Deelnemen aan discussies</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>Desktopapp downloaden</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Deelnemen aan discussies</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Werkruimte van Tascad" width="100%"></p>
@@ -25,7 +25,7 @@
 
 Tascad is een platformonafhankelijke toepassing voor technisch tekenen, lay-outwerk en solid modeling. DWG- en DXF-tekeningen worden rechtstreeks gelezen en geschreven; de desktop- en browserversie delen dezelfde bewerkingskern.
 
-Het project wordt actief ontwikkeld. Bewaar reservekopieën van belangrijke productietekeningen en meld reproduceerbare problemen via [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
+Het project wordt actief ontwikkeld. Bewaar reservekopieën van belangrijke productietekeningen en meld reproduceerbare problemen via [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
 ## Hoogtepunten
 
@@ -61,7 +61,7 @@ Gebruik de desktoptoepassing voor native bestandskoppelingen, miniaturen in best
 
 ## Installatie
 
-Download alle actuele pakketten van de [nieuwste uitgave](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest).
+Download alle actuele pakketten van de [nieuwste uitgave](https://github.com/Chetifsuii/Tascad/releases/latest).
 
 ### Windows
 
@@ -119,7 +119,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 Bouw daarna:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -173,13 +173,13 @@ Desktopplug-ins draaien in afzonderlijke processen en communiceren via de gevers
 
 Bugmeldingen, gerichte pull requests, vertalingen, documentatieverbeteringen en plug-inbijdragen zijn welkom.
 
-- Doorzoek bestaande [issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) voordat je een nieuwe melding opent.
-- Gebruik [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) voor vragen en ideeën.
+- Doorzoek bestaande [issues](https://github.com/Chetifsuii/Tascad/issues) voordat je een nieuwe melding opent.
+- Gebruik [Discussions](https://github.com/Chetifsuii/Tascad/discussions) voor vragen en ideeën.
 - Meld kwetsbaarheden privé volgens het [beveiligingsbeleid](../../SECURITY.md).
 
 ## Projectgroei
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -189,7 +189,7 @@ Bugmeldingen, gerichte pull requests, vertalingen, documentatieverbeteringen en 
 
 ## Steun het project
 
-Als Tascad je werk helpt, steun dan de verdere ontwikkeling via [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) of [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER).
+Als Tascad je werk helpt, steun dan de verdere ontwikkeling via [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) of [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## Licentie
 

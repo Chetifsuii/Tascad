@@ -99,10 +99,10 @@ jobs:
           mkdir -p AppDir/usr/share/icons/hicolor/256x256/apps
           mkdir -p AppDir/usr/share/metainfo
           cp target/release/Tascad AppDir/usr/bin/Tascad
-          cp packaging/Tascad.desktop AppDir/usr/share/applications/io.github.TASCAD_GITHUB_USER.Tascad.desktop
-          cp packaging/io.github.TASCAD_GITHUB_USER.Tascad.metainfo.xml AppDir/usr/share/metainfo/
+          cp packaging/Tascad.desktop AppDir/usr/share/applications/io.github.Chetifsuii.Tascad.desktop
+          cp packaging/io.github.Chetifsuii.Tascad.metainfo.xml AppDir/usr/share/metainfo/
           rsvg-convert -w 256 -h 256 assets/logo.svg \
-            -o AppDir/usr/share/icons/hicolor/256x256/apps/io.github.TASCAD_GITHUB_USER.Tascad.png
+            -o AppDir/usr/share/icons/hicolor/256x256/apps/io.github.Chetifsuii.Tascad.png
 
       - name: Pack shared Linux payload
         if: matrix.arch == 'x86_64'
@@ -139,8 +139,8 @@ jobs:
           export UPDATE_INFORMATION="$UPDATE_INFO" LDAI_UPDATE_INFORMATION="$UPDATE_INFO"
           ./linuxdeploy-${{ matrix.arch }}.AppImage \
             --appdir AppDir \
-            --desktop-file AppDir/usr/share/applications/io.github.TASCAD_GITHUB_USER.Tascad.desktop \
-            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/io.github.TASCAD_GITHUB_USER.Tascad.png \
+            --desktop-file AppDir/usr/share/applications/io.github.Chetifsuii.Tascad.desktop \
+            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/io.github.Chetifsuii.Tascad.png \
             --output appimage
           test -f "$ASSET"
           test -f "$ASSET.zsync" || echo "::warning::no $ASSET.zsync produced"

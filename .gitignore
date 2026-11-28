@@ -18,7 +18,7 @@ dist
 
 # Flatpak
 flatpak/cargo-sources.json
-flatpak/io.github.TASCAD_GITHUB_USER.Tascad.local.yml
+flatpak/io.github.Chetifsuii.Tascad.local.yml
 .flatpak-builder/
 build-dir/
 

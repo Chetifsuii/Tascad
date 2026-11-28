@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory() as directory:
     date = datetime(2026, 1, 1, tzinfo=timezone.utc)
     for locale, messages in catalogs.items():
         for chart in ('stars', 'downloads'):
-            svg = charts.render_svg('TASCAD_GITHUB_USER/Tascad', [date], [('v1', date, 10)], 'dark', chart, messages)
+            svg = charts.render_svg('Chetifsuii/Tascad', [date], [('v1', date, 10)], 'dark', chart, messages)
             tree = ET.fromstring(svg)
             assert tree.find('{http://www.w3.org/2000/svg}title').text == messages['stars' if chart == 'stars' else 'downloads']
             (output / ('' if locale == 'en-US' else locale) / f'{chart[:-1]}-history-dark.svg').write_text(svg)

@@ -9,16 +9,16 @@
 <p align="center">Εφαρμογή ανοιχτού κώδικα για δισδιάστατη σχεδίαση και τρισδιάστατη μοντελοποίηση, για υπολογιστές και τον ιστό, γραμμένη σε Rust.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="Τελευταία έκδοση" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="Λήψεις εκδόσεων" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="Αστέρια στο GitHub" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="Άδεια GPL-3.0" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="Τελευταία έκδοση" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="Λήψεις εκδόσεων" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="Αστέρια στο GitHub" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="Άδεια GPL-3.0" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>Άνοιγμα της διαδικτυακής εφαρμογής</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>Λήψη της εφαρμογής για υπολογιστές</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>Συμμετοχή στη συζήτηση</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>Λήψη της εφαρμογής για υπολογιστές</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Συμμετοχή στη συζήτηση</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Χώρος εργασίας του Tascad" width="100%"></p>
@@ -27,7 +27,7 @@
 
 Το Tascad είναι μια εφαρμογή για τεχνική σχεδίαση, διάταξη φύλλων και μοντελοποίηση στερεών, η οποία λειτουργεί σε διαφορετικές πλατφόρμες. Διαβάζει και γράφει απευθείας σχέδια DWG και DXF, με κοινό πυρήνα επεξεργασίας στις εκδόσεις για υπολογιστές και προγράμματα περιήγησης.
 
-Το έργο βρίσκεται υπό ενεργή ανάπτυξη. Διατηρείτε αντίγραφα ασφαλείας των σημαντικών σχεδίων σας και αναφέρετε προβλήματα που μπορούν να αναπαραχθούν μέσω των [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
+Το έργο βρίσκεται υπό ενεργή ανάπτυξη. Διατηρείτε αντίγραφα ασφαλείας των σημαντικών σχεδίων σας και αναφέρετε προβλήματα που μπορούν να αναπαραχθούν μέσω των [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
 ## Κύρια χαρακτηριστικά
 
@@ -63,7 +63,7 @@
 
 ## Εγκατάσταση
 
-Κατεβάστε όλα τα τρέχοντα πακέτα από την [τελευταία έκδοση](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest).
+Κατεβάστε όλα τα τρέχοντα πακέτα από την [τελευταία έκδοση](https://github.com/Chetifsuii/Tascad/releases/latest).
 
 ### Windows
 
@@ -121,7 +121,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 Στη συνέχεια, μεταγλωττίστε την εφαρμογή:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -175,15 +175,15 @@ Tascad --mcp
 
 Είναι ευπρόσδεκτες οι αναφορές σφαλμάτων, τα pull requests με συγκεκριμένο αντικείμενο, οι μεταφράσεις, οι βελτιώσεις στην τεκμηρίωση και οι συνεισφορές προσθέτων.
 
-- Αναζητήστε στα υπάρχοντα [issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) πριν υποβάλετε νέα αναφορά.
-- Χρησιμοποιήστε τα [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) για ερωτήσεις και ιδέες.
+- Αναζητήστε στα υπάρχοντα [issues](https://github.com/Chetifsuii/Tascad/issues) πριν υποβάλετε νέα αναφορά.
+- Χρησιμοποιήστε τα [Discussions](https://github.com/Chetifsuii/Tascad/discussions) για ερωτήσεις και ιδέες.
 - Αναφέρετε ιδιωτικά τυχόν ευπάθειες, ακολουθώντας την [πολιτική ασφάλειας](../../SECURITY.md).
 
 ## Ανάπτυξη του έργου
 
 ### Αστέρια
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -193,7 +193,7 @@ Tascad --mcp
 
 ### Λήψεις εκδόσεων
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases">
+<a href="https://github.com/Chetifsuii/Tascad/releases">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/download-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/download-history-light.svg">
@@ -203,7 +203,7 @@ Tascad --mcp
 
 ## Υποστήριξη του έργου
 
-Αν το Tascad σας βοηθά στην εργασία σας, υποστηρίξτε τη συνεχή ανάπτυξή του μέσω του [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) ή του [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER).
+Αν το Tascad σας βοηθά στην εργασία σας, υποστηρίξτε τη συνεχή ανάπτυξή του μέσω του [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) ή του [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## Άδεια χρήσης
 

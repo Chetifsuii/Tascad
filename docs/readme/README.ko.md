@@ -7,16 +7,16 @@
 <p align="center">Rust로 개발한 데스크톱 및 웹용 오픈 소스 2D 제도·3D 모델링 애플리케이션입니다.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="최신 릴리스" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="릴리스 다운로드" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub 스타" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0 라이선스" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="최신 릴리스" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="릴리스 다운로드" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="GitHub 스타" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0 라이선스" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>웹 앱 실행</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>데스크톱 앱 다운로드</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>토론 참여</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>데스크톱 앱 다운로드</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>토론 참여</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Tascad 작업 공간" width="100%"></p>
@@ -25,7 +25,7 @@
 
 Tascad는 기술 도면 작성, 배치 작업, 솔리드 모델링을 위한 크로스 플랫폼 애플리케이션입니다. DWG 및 DXF 도면을 기본 형식으로 읽고 쓰며 데스크톱 버전과 브라우저 버전이 같은 편집 코어를 공유합니다.
 
-이 프로젝트는 활발히 개발되고 있습니다. 중요한 실무 도면은 백업을 보관하고 재현 가능한 문제는 [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues)에 보고해 주세요.
+이 프로젝트는 활발히 개발되고 있습니다. 중요한 실무 도면은 백업을 보관하고 재현 가능한 문제는 [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues)에 보고해 주세요.
 
 ## 주요 기능
 
@@ -61,7 +61,7 @@ Tascad는 기술 도면 작성, 배치 작업, 솔리드 모델링을 위한 크
 
 ## 설치
 
-현재 제공되는 모든 패키지는 [최신 릴리스](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest)에서 다운로드할 수 있습니다.
+현재 제공되는 모든 패키지는 [최신 릴리스](https://github.com/Chetifsuii/Tascad/releases/latest)에서 다운로드할 수 있습니다.
 
 ### Windows
 
@@ -119,7 +119,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 그런 다음 빌드합니다.
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -173,13 +173,13 @@ Tascad --mcp
 
 버그 보고, 목적이 분명한 pull request, 번역, 문서 개선, 플러그인 기여를 환영합니다.
 
-- 새 보고서를 열기 전에 기존 [issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues)를 검색하세요.
-- 질문과 아이디어는 [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions)를 이용하세요.
+- 새 보고서를 열기 전에 기존 [issues](https://github.com/Chetifsuii/Tascad/issues)를 검색하세요.
+- 질문과 아이디어는 [Discussions](https://github.com/Chetifsuii/Tascad/discussions)를 이용하세요.
 - 취약점은 [보안 정책](../../SECURITY.md)에 따라 비공개로 보고하세요.
 
 ## 프로젝트 성장
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -189,7 +189,7 @@ Tascad --mcp
 
 ## 프로젝트 후원
 
-Tascad가 업무에 도움이 된다면 [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) 또는 [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER)을 통해 지속적인 개발을 후원해 주세요.
+Tascad가 업무에 도움이 된다면 [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) 또는 [Patreon](https://www.patreon.com/Chetifsuii)을 통해 지속적인 개발을 후원해 주세요.
 
 ## 라이선스
 

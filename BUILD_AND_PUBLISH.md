@@ -11,7 +11,7 @@
 ## 1. Put your GitHub username in
 Open a terminal in this folder and run (replace the name):
     bash rebrand.sh YOUR_GITHUB_USERNAME
-(Windows: use "Git Bash". It only replaces the placeholder TASCAD_GITHUB_USER.)
+(Windows: use "Git Bash". It only replaces the placeholder Chetifsuii.)
 
 ## 2. Build
     cargo build --release

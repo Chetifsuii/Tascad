@@ -50,7 +50,7 @@ pub struct MarketView<'a> {
 /// Latest desktop builds, used by the browser-only plugin notice.
 #[cfg(target_arch = "wasm32")]
 pub const DESKTOP_DOWNLOAD_URL: &str =
-    "https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest";
+    "https://github.com/Chetifsuii/Tascad/releases/latest";
 
 // Register the command names for autocomplete. On the web they open a desktop
 // download notice instead of the native marketplace.
@@ -1250,7 +1250,7 @@ mod tests {
                 tag: "v1.4.0".to_string(),
                 api_version: 4,
                 acadrust_source: Some(
-                    "git+https://github.com/TASCAD_GITHUB_USER/opencadcodec.git?rev=94df2c3#94df2c3f87fa051b16ffc3923f80e9247c85c5fd".to_string(),
+                    "git+https://github.com/Chetifsuii/opencadcodec.git?rev=94df2c3#94df2c3f87fa051b16ffc3923f80e9247c85c5fd".to_string(),
                 ),
                 acadrust_declared: true,
                 acadrust_compatible: true,
@@ -1262,7 +1262,7 @@ mod tests {
                 tag: "v2.0.0".to_string(),
                 api_version: 4,
                 acadrust_source: Some(
-                    "git+https://github.com/TASCAD_GITHUB_USER/opencadcodec.git?rev=0908da7#0908da7b6e4f702a6c78359a57f53e2b79cf39eb".to_string(),
+                    "git+https://github.com/Chetifsuii/opencadcodec.git?rev=0908da7#0908da7b6e4f702a6c78359a57f53e2b79cf39eb".to_string(),
                 ),
                 acadrust_declared: true,
                 acadrust_compatible: false,

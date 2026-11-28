@@ -2,7 +2,7 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 const RELEASES_API: &str =
-    "https://api.github.com/repos/TASCAD_GITHUB_USER/Tascad/releases/latest";
+    "https://api.github.com/repos/Chetifsuii/Tascad/releases/latest";
 /// Where the update notice sends the user: the site's download page, whose
 /// links always name the latest release's files.
 pub const DOWNLOAD_PAGE: &str = "https://www.tascad.com/download/";

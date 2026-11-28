@@ -17,7 +17,7 @@ use super::external::{RegistryEntry, ReleaseInfo};
 
 /// The curated registry, read from the Tascad repo's `main` branch.
 pub(crate) const REGISTRY_URL: &str =
-    "https://raw.githubusercontent.com/TASCAD_GITHUB_USER/Tascad/main/plugins/registry.json";
+    "https://raw.githubusercontent.com/Chetifsuii/Tascad/main/plugins/registry.json";
 
 const MAX_METADATA_BYTES: u64 = 4 * 1024 * 1024;
 const MAX_PACKAGE_BYTES: u64 = 128 * 1024 * 1024;

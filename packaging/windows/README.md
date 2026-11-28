@@ -48,7 +48,7 @@ To manually submit or update a release using the [Komac CLI](https://github.com/
 ```powershell
 komac update HakanSeven.Tascad `
   --version 26.45.0 `
-  --urls "https://github.com/TASCAD_GITHUB_USER/Tascad/releases/download/v2026.45/Tascad-v2026.45-windows-x86_64-installer.msi" `
-         "https://github.com/TASCAD_GITHUB_USER/Tascad/releases/download/v2026.45/Tascad-v2026.45-windows-arm64-installer.msi" `
+  --urls "https://github.com/Chetifsuii/Tascad/releases/download/v2026.45/Tascad-v2026.45-windows-x86_64-installer.msi" `
+         "https://github.com/Chetifsuii/Tascad/releases/download/v2026.45/Tascad-v2026.45-windows-arm64-installer.msi" `
   --submit
 ```

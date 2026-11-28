@@ -1,6 +1,6 @@
 # PR: Add plugin host (Phase 1)
 
-**Target:** `TASCAD_GITHUB_USER/Tascad`  
+**Target:** `Chetifsuii/Tascad`  
 **Branch:** `feature/plugin-host` on `mf4633/Tascad`  
 **Related:** Issue #78 (Storm Sewer interest check / extension architecture)
 

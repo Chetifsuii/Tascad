@@ -1,12 +1,12 @@
 [Desktop Entry]
 Name=Tascad
 Exec=Tascad %F
-Icon=io.github.TASCAD_GITHUB_USER.Tascad
+Icon=io.github.Chetifsuii.Tascad
 Terminal=false
 Type=Application
 Categories=Graphics;Engineering;
 MimeType=image/vnd.dwg;image/vnd.dxf;
-StartupWMClass=io.github.TASCAD_GITHUB_USER.Tascad
+StartupWMClass=io.github.Chetifsuii.Tascad
 Comment[ar]=تطبيق CAD للرسم والتصميم ثنائي وثلاثي الأبعاد
 Keywords[ar]=CAD;DWG;DXF;الرسم;تصميم;هندسي;2D;3D;
 Comment[bg]=CAD приложение за 2D/3D чертане и проектиране

@@ -7,16 +7,16 @@
 <p align="center">Nyílt forráskódú 2D rajzolás és 3D modellezés asztali gépre és webre, Rust nyelven.</p>
 
 <p align="center">
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><img alt="Legújabb kiadás" src="https://img.shields.io/github/v/release/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases"><img alt="Letöltések" src="https://img.shields.io/github/downloads/TASCAD_GITHUB_USER/Tascad/total"></a>
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers"><img alt="GitHub-csillagok" src="https://img.shields.io/github/stars/TASCAD_GITHUB_USER/Tascad"></a>
-  <a href="../../LICENSE"><img alt="GPL-3.0 licenc" src="https://img.shields.io/github/license/TASCAD_GITHUB_USER/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><img alt="Legújabb kiadás" src="https://img.shields.io/github/v/release/Chetifsuii/Tascad"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases"><img alt="Letöltések" src="https://img.shields.io/github/downloads/Chetifsuii/Tascad/total"></a>
+  <a href="https://github.com/Chetifsuii/Tascad/stargazers"><img alt="GitHub-csillagok" src="https://img.shields.io/github/stars/Chetifsuii/Tascad"></a>
+  <a href="../../LICENSE"><img alt="GPL-3.0 licenc" src="https://img.shields.io/github/license/Chetifsuii/Tascad"></a>
 </p>
 
 <p align="center">
   <a href="https://www.tascad.com"><strong>Webalkalmazás indítása</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest"><strong>Asztali alkalmazás letöltése</strong></a> ·
-  <a href="https://github.com/TASCAD_GITHUB_USER/Tascad/discussions"><strong>Csatlakozás a beszélgetéshez</strong></a>
+  <a href="https://github.com/Chetifsuii/Tascad/releases/latest"><strong>Asztali alkalmazás letöltése</strong></a> ·
+  <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Csatlakozás a beszélgetéshez</strong></a>
 </p>
 
 <p align="center"><img src="../../site/workspace.png" alt="Tascad munkaterület" width="100%"></p>
@@ -25,7 +25,7 @@
 
 Az Tascad többplatformos alkalmazás műszaki rajzoláshoz, elrendezések készítéséhez és testmodellezéshez. Natívan olvas és ír DWG- és DXF-rajzokat; az asztali és böngészős változat közös szerkesztőmagot használ.
 
-A projekt aktív fejlesztés alatt áll. A fontos gyártási rajzokról tarts biztonsági másolatot, a reprodukálható hibákat pedig jelentsd a [GitHub Issues](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) oldalon.
+A projekt aktív fejlesztés alatt áll. A fontos gyártási rajzokról tarts biztonsági másolatot, a reprodukálható hibákat pedig jelentsd a [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) oldalon.
 
 ## Főbb jellemzők
 
@@ -61,7 +61,7 @@ Az asztali alkalmazást válaszd natív fájltársításokhoz, fájlkezelői bé
 
 ## Telepítés
 
-Minden aktuális csomag a [legújabb kiadásból](https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest) tölthető le.
+Minden aktuális csomag a [legújabb kiadásból](https://github.com/Chetifsuii/Tascad/releases/latest) tölthető le.
 
 ### Windows
 
@@ -119,7 +119,7 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 Ezután fordítsd le:
 
 ```bash
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad.git
+git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
 cargo build --release --bin Tascad
 ```
@@ -173,13 +173,13 @@ Az asztali bővítmények külön folyamatokban futnak, és a verziózott bőví
 
 Hibajelentéseket, célzott pull requesteket, fordításokat, dokumentációfejlesztést és bővítmény-hozzájárulásokat egyaránt várunk.
 
-- Új jelentés előtt keress a meglévő [issue-k](https://github.com/TASCAD_GITHUB_USER/Tascad/issues) között.
-- Kérdésekhez és ötletekhez használd a [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) oldalt.
+- Új jelentés előtt keress a meglévő [issue-k](https://github.com/Chetifsuii/Tascad/issues) között.
+- Kérdésekhez és ötletekhez használd a [Discussions](https://github.com/Chetifsuii/Tascad/discussions) oldalt.
 - A sérülékenységeket a [biztonsági szabályzat](../../SECURITY.md) szerint, bizalmasan jelentsd.
 
 ## A projekt növekedése
 
-<a href="https://github.com/TASCAD_GITHUB_USER/Tascad/stargazers">
+<a href="https://github.com/Chetifsuii/Tascad/stargazers">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
@@ -189,7 +189,7 @@ Hibajelentéseket, célzott pull requesteket, fordításokat, dokumentációfejl
 
 ## A projekt támogatása
 
-Ha az Tascad segíti a munkádat, támogasd a további fejlesztést a [GitHub Sponsors](https://github.com/sponsors/TASCAD_GITHUB_USER) vagy a [Patreon](https://www.patreon.com/TASCAD_GITHUB_USER) oldalán.
+Ha az Tascad segíti a munkádat, támogasd a további fejlesztést a [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) vagy a [Patreon](https://www.patreon.com/Chetifsuii) oldalán.
 
 ## Licenc
 

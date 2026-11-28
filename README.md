@@ -14,7 +14,7 @@
 ```bash
 # 1. Install Rust: https://rustup.rs
 # 2. Build
-git clone https://github.com/TASCAD_GITHUB_USER/Tascad
+git clone https://github.com/Chetifsuii/Tascad
 cd Tascad
 cargo build --release
 # binary: target/release/Tascad(.exe)

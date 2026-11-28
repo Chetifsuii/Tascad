@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.TASCAD_GITHUB_USER.Tascad</id>
+  <id>io.github.Chetifsuii.Tascad</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Tascad</name>
@@ -131,13 +131,13 @@
     <keyword xml:lang="zh-TW">設計</keyword>
     <keyword xml:lang="zh-TW">工程</keyword>
   </keywords>
-  <launchable type="desktop-id">io.github.TASCAD_GITHUB_USER.Tascad.desktop</launchable>
+  <launchable type="desktop-id">io.github.Chetifsuii.Tascad.desktop</launchable>
   <categories>
     <category>Graphics</category>
     <category>Engineering</category>
   </categories>
-  <url type="homepage">https://github.com/TASCAD_GITHUB_USER/Tascad</url>
-  <url type="bugtracker">https://github.com/TASCAD_GITHUB_USER/Tascad/issues</url>
+  <url type="homepage">https://github.com/Chetifsuii/Tascad</url>
+  <url type="bugtracker">https://github.com/Chetifsuii/Tascad/issues</url>
   <developer id="io.github.hakanseven12">
     <name>Hakan Seven</name>
   </developer>

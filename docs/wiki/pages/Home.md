@@ -80,4 +80,4 @@ This wiki explains how to use it, from the first line you draw to plotting a set
 
 ---
 
-Something missing or wrong? Ask in [Discussions](https://github.com/TASCAD_GITHUB_USER/Tascad/discussions) or open an [issue](https://github.com/TASCAD_GITHUB_USER/Tascad/issues).
+Something missing or wrong? Ask in [Discussions](https://github.com/Chetifsuii/Tascad/discussions) or open an [issue](https://github.com/Chetifsuii/Tascad/issues).

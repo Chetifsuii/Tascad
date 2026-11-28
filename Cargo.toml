@@ -48,7 +48,7 @@ url = "2"
 iced = { git = "https://github.com/iced-rs/iced.git", rev = "23604ff22ab0aad9e00b9327cb7b8546ed84db39", features = ["image", "svg", "advanced", "canvas", "smol", "markdown"] }
 iced_runtime = { git = "https://github.com/iced-rs/iced.git", rev = "23604ff22ab0aad9e00b9327cb7b8546ed84db39" }
 iced_core = { git = "https://github.com/iced-rs/iced.git", rev = "23604ff22ab0aad9e00b9327cb7b8546ed84db39" }
-iced_aw = { git = "https://github.com/TASCAD_GITHUB_USER/iced_aw.git", branch = "agent/fix-iced-fonts", features = ["menu", "context_menu", "drop_down", "number_input"] }
+iced_aw = { git = "https://github.com/Chetifsuii/iced_aw.git", branch = "agent/fix-iced-fonts", features = ["menu", "context_menu", "drop_down", "number_input"] }
 bytemuck = { version = "1.25", features = ["derive"] }
 glam = { version = "0.34", features = ["bytemuck"] }
 rfd = "0.18"
@@ -56,7 +56,7 @@ clap = { version = "4", features = ["derive", "string"] }
 env_logger = "0.11"
 log = "0.4"
 svgtypes = "0.16"
-document = { package = "opencaddocument", git = "https://github.com/TASCAD_GITHUB_USER/opencaddocument.git", rev = "840feb9e8f881e30d37f70d5627e2d0e5aad4217", features = ["serde", "mline-pilot"] }
+document = { package = "opencaddocument", git = "https://github.com/Chetifsuii/opencaddocument.git", rev = "840feb9e8f881e30d37f70d5627e2d0e5aad4217", features = ["serde", "mline-pilot"] }
 # 2D curve algebra, the B-rep model and the constraint solver (from
 # opencadkernel); the operations on solids are Solidcore's.
 ocs_geom = { path = "crates/ocs_geom" }
@@ -71,7 +71,7 @@ ocs_solid = { path = "crates/ocs_solid" }
 # is vendored with OCS changes (Apache-2.0; see crates/step-export/VENDORED.md).
 solidcore-record = { git = "https://github.com/tangency-labs/solidcore.git", rev = "8d1db50" }
 step-export = { path = "crates/step-export" }
-graph = { package = "opencadgraph", git = "https://github.com/TASCAD_GITHUB_USER/opencadgraph.git", rev = "5e4dc20" }
+graph = { package = "opencadgraph", git = "https://github.com/Chetifsuii/opencadgraph.git", rev = "5e4dc20" }
 dwg-thumbnailer = { path = "crates/dwg-thumbnailer" }
 # Shared SAVE serialization dispatch + web-worker wire format: one
 # implementation for the inline (fallback/native) path and the worker path.
@@ -170,8 +170,8 @@ block2 = "0.5"
 objc2-foundation = { version = "0.2", features = ["NSArray", "NSURL", "NSString", "NSObject", "NSNotification", "NSThread", "NSEnumerator"] }
 
 [patch.crates-io]
-iced_core = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_widget = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_core = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_widget = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
 
 # The pinned iced revision plus upstream 478c363df: a mesh clipped out of its
 # layer did not advance the index offset, so every later mesh in that layer
@@ -185,20 +185,20 @@ iced_widget = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7
 # window's WM_PAINTs on Windows.
 # Drop the upstream picks when iced is bumped past them.
 [patch."https://github.com/iced-rs/iced.git"]
-iced = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_core = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_debug = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_futures = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_graphics = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_program = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_renderer = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_runtime = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_selector = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_test = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_tiny_skia = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_wgpu = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_widget = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
-iced_winit = { git = "https://github.com/TASCAD_GITHUB_USER/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_core = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_debug = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_futures = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_graphics = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_program = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_renderer = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_runtime = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_selector = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_test = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_tiny_skia = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_wgpu = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_widget = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
+iced_winit = { git = "https://github.com/Chetifsuii/iced.git", rev = "7e0b63026af00a35f9e79d7f87d52645ad9f3a5b" }
 
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]

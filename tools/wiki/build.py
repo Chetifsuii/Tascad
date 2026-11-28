@@ -279,7 +279,7 @@ def main(out):
         "are in the linked release notes; `CHANGELOG` opens the releases page.",
     ]
     for _, ver, date, summary in sorted(notes, reverse=True):
-        url = f"https://github.com/TASCAD_GITHUB_USER/Tascad/blob/main/changelogs/v{ver}.md"
+        url = f"https://github.com/Chetifsuii/Tascad/blob/main/changelogs/v{ver}.md"
         lines += ["", f"## {ver}" + (f" ({date})" if date else ""), "", summary or "—", "", f"[Release notes]({url})"]
     write(out, "Whats-New.md", "\n".join(lines) + "\n")
 

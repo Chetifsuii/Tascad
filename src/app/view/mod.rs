@@ -5366,7 +5366,7 @@ fn start_page_content<'a>(
     secondary_items.push(
         button(text(crate::t!("OCS Desktop")).size(crate::ui::style::start_metrics::ACTION_TEXT))
             .on_press(Message::OpenUrl(
-                "https://github.com/TASCAD_GITHUB_USER/Tascad/releases/latest".to_string(),
+                "https://github.com/Chetifsuii/Tascad/releases/latest".to_string(),
             ))
             .padding(crate::ui::style::start_metrics::ACTION_PAD)
             .style(|theme: &Theme, status| start_action_shape(button::primary(theme, status)))
@@ -5815,7 +5815,7 @@ fn start_page_content<'a>(
         )
         .interaction(iced::mouse::Interaction::Pointer)
         .on_press(Message::OpenUrl(
-            "https://patreon.com/TASCAD_GITHUB_USER".to_string(),
+            "https://patreon.com/Chetifsuii".to_string(),
         ));
         container(column![
             iced::widget::scrollable(list).height(Fill),
