@@ -131,6 +131,7 @@ mod tests {
     #[test]
     fn studio_canvas_is_keyed_by_name() {
         assert_eq!(studio_canvas(&studio_dark()), Some(STUDIO_DARK_CANVAS));
+        assert_eq!(studio_canvas(&tascad_light()), Some(TASCAD_LIGHT_CANVAS));
         assert_eq!(studio_canvas(&Theme::Dark), None);
     }
 }

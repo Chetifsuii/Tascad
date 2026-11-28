@@ -3564,8 +3564,8 @@ impl Tascad {
             })
             .ok(),
             plotstyle_panel_baseline: None,
-            // Color scheme (default: Oxocarbon)
-            active_theme: Theme::Oxocarbon,
+            // Color scheme (default: Tascad Light)
+            active_theme: crate::ui::style::studio_theme::tascad_light(),
             ui_theme: config::UiThemeConfig::default(),
             theme_color_inputs: config::UiThemePalette::default().hex_values(),
             model_space: config::ModelSpaceThemeConfig::default(),

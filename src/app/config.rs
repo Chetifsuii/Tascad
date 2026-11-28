@@ -248,7 +248,7 @@ pub struct UiThemePalette {
 
 impl Default for UiThemePalette {
     fn default() -> Self {
-        Self::from_iced(iced::Theme::Oxocarbon.seed())
+        Self::from_iced(crate::ui::style::studio_theme::tascad_light().seed())
     }
 }
 
@@ -775,9 +775,10 @@ mod tests {
         // Case-insensitive like the other stored names.
         cfg.name = "system".to_string();
         assert_eq!(cfg.to_iced(), resolved);
-        assert!(
-            matches!(resolved, iced::Theme::Light | iced::Theme::Dark),
-            "SYSTEM must resolve through the platform preference"
+        assert_eq!(
+            resolved.to_string(),
+            crate::ui::style::studio_theme::TASCAD_LIGHT,
+            "SYSTEM resolves to the bright Tascad default"
         );
         // The stored name survives resolution; re-runs re-resolve.
         assert_eq!(cfg.name, "system");
