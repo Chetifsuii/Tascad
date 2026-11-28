@@ -6,7 +6,7 @@ Build a general Python document model over the OCS host API so a script can cont
 
 **State as of 21 September 2026.** The feature is host API v7. An earlier draft pull request, [#1391](https://github.com/Chetifsuii/Tascad/pull/1391), covered the first slice of it and was closed in favour of this more complete change.
 
-- **Entities:** explicit writes for all 43 canvas kinds (41 creatable; the legacy `Polyline` and `Body` are update-only). **31 kinds are `Complete`** (every C/R/E/D/U/I/W/V/P gate passes). The remaining kinds are integration-tested and held short of `Complete` by a named blocker in the ledger: seven by opencadcodec DXF bugs (fixes submitted as [opencadcodec#48](https://github.com/Chetifsuii/opencadcodec/pull/48), not yet merged, so OCS still pins the unfixed revision), Polyline3D by the DWG format, Polyline2D by a kind change on DXF save, RasterImage by an image-reactor structure that cannot be verified, and Body by having no creation path.
+- **Entities:** explicit writes for all 43 canvas kinds (41 creatable; the legacy `Polyline` and `Body` are update-only). **31 kinds are `Complete`** (every C/R/E/D/U/I/W/V/P gate passes). The remaining kinds are integration-tested and held short of `Complete` by a named blocker in the ledger: seven by opencadcodec DXF bugs (fixes submitted as [opencadcodec#48](https://github.com/HakanSeven12/opencadcodec/pull/48), not yet merged, so OCS still pins the unfixed revision), Polyline3D by the DWG format, Polyline2D by a kind change on DXF save, RasterImage by an image-reactor structure that cannot be verified, and Body by having no creation path.
 - **Drawing tables:** layers, text and dimension styles, blocks and their contents, linetypes and layouts, through the additive `TableOperation` request (see the log entries dated 2026-09-21).
 - **Commands:** `HostApi::run_command` drives the real OCS commands step by step; `doc.command`, `doc.start_command` and `doc.modify` build on it.
 - **Known open items:** the unfiled opencadcodec findings (`cadcodec-reader-gaps.md`), complex (text and shape) linetypes, plot devices and named page setups, and PEDIT's remaining options.
@@ -165,7 +165,7 @@ The last five may require new engine capabilities rather than only Python conver
 
 ### 2026-09-21: beyond entities, the layer table (`doc.layers`)
 
-Entity CRUD is at its ceiling without the opencadcodec fixes (PR Chetifsuii/opencadcodec#48), so work moved to
+Entity CRUD is at its ceiling without the opencadcodec fixes (PR HakanSeven12/opencadcodec#48), so work moved to
 drawing objects a script needs. New additive v7 request `TableOperation` (`LayerCreate`, `LayerModify`,
 `LayerRename`, `LayerDelete { erase_objects }`, `LayerSetCurrent`) with `HostApi::table_operation`,
 executed by `HostSession::table_operation`. Every refusal (invalid or duplicate name, bad color,
@@ -305,7 +305,7 @@ PEDIT audit stays, because a test thread gets only 2 MiB.
 
 ### 2026-09-21: opencadcodec PR #51 (text and dimension style DXF fixes)
 
-Second small upstream PR, [Chetifsuii/opencadcodec#51](https://github.com/Chetifsuii/opencadcodec/pull/51): STYLE generation
+Second small upstream PR, [HakanSeven12/opencadcodec#51](https://github.com/HakanSeven12/opencadcodec/pull/51): STYLE generation
 flags (group 71 was hard-coded to 0), the STYLE oblique angle (group 50 is degrees; it was written and read as raw radians)
 and the DIMSTYLE text-style name (resolved from the group 340 handle). Three commits, three regression tests, independent of
 #48 (merged locally with it; the combined suite passes). Not included: `true_type_font` and the block description, which need

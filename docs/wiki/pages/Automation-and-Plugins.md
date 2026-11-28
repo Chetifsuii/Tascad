@@ -67,7 +67,7 @@ The bundled Python plugin runs Python code against the open drawing through an `
 
 ### Writing a plugin
 
-Plugins are written in Rust against the versioned plugin API (`ocs_plugin_api`). Start from the [plugin template](https://github.com/Chetifsuii/Tascad/tree/main/docs/plugin-template) and the [example plugin](https://github.com/Chetifsuii/opencad-example-plugin), and read the [plugin architecture](https://github.com/Chetifsuii/Tascad/blob/main/docs/plugin-architecture.md). To list your plugin in the marketplace, open a pull request that adds it to `plugins/registry.json`.
+Plugins are written in Rust against the versioned plugin API (`ocs_plugin_api`). Start from the [plugin template](https://github.com/Chetifsuii/Tascad/tree/main/docs/plugin-template) and the [example plugin](https://github.com/HakanSeven12/opencad-example-plugin), and read the [plugin architecture](https://github.com/Chetifsuii/Tascad/blob/main/docs/plugin-architecture.md). To list your plugin in the marketplace, open a pull request that adds it to `plugins/registry.json`.
 
 ## Node graph
 

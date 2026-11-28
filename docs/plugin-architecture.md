@@ -275,7 +275,7 @@ filled at release-build time.)
 
 The full, buildable scaffold is in [`docs/plugin-template/`](plugin-template);
 the live reference is the
-[`opencad-example-plugin`](https://github.com/Chetifsuii/opencad-example-plugin)
+[`opencad-example-plugin`](https://github.com/HakanSeven12/opencad-example-plugin)
 repository.
 
 ### Commands
@@ -1156,4 +1156,4 @@ Landed in this branch:
 | Core module registry generator | `build.rs` (writes to `OUT_DIR`, included by `src/modules/registry.rs`) |
 | Marketplace + registry | `src/plugin/marketplace.rs`, [`plugins/registry.json`](../plugins/registry.json) |
 | Template scaffold | [`docs/plugin-template/`](plugin-template) |
-| Live example plugin | [`opencad-example-plugin`](https://github.com/Chetifsuii/opencad-example-plugin) |
+| Live example plugin | [`opencad-example-plugin`](https://github.com/HakanSeven12/opencad-example-plugin) |

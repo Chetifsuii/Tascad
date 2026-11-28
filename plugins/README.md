@@ -23,7 +23,7 @@ Requirements for the linked repo:
 - Builds a `cdylib` against [`ocs_plugin_api`](../crates/ocs_plugin_api) and
   exports the host symbols via `ocs_plugin_api::export_plugin!`.
 - Publishes per-platform binaries plus `plugin.toml` as **GitHub Release**
-  assets (see [opencad-example-plugin](https://github.com/Chetifsuii/opencad-example-plugin)
+  assets (see [opencad-example-plugin](https://github.com/HakanSeven12/opencad-example-plugin)
   and its release workflow for a template). Asset names carry the platform, e.g.
   `your.plugin-linux-x86_64.so`, `…-windows-x86_64.dll`, `…-macos-aarch64.dylib`.
 - `plugin.toml` declares an `api_version` compatible with the host (3 or
