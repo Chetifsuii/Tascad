@@ -4,7 +4,7 @@
     Id='*'
     Name='Tascad'
     UpgradeCode='bd6bceab-6c7a-4ce2-a62d-6ef06a92f8b1'
-    Manufacturer='Hakan Seven'
+    Manufacturer='Tascad'
     Language='1033'
     Codepage='1252'
     Version='$(var.Version)'>
@@ -13,7 +13,7 @@
       Id='*'
       Keywords='!(loc.Installer)'
       Description='!(loc.InstallerDescription)'
-      Manufacturer='Hakan Seven'
+      Manufacturer='Tascad'
       InstallerVersion='500'
       Languages='1033'
       Compressed='yes'
@@ -36,7 +36,7 @@
     <Property Id='ARPHELPLINK' Value='https://github.com/Chetifsuii/Tascad' />
     <Property Id='ARPURLINFOABOUT' Value='https://github.com/Chetifsuii/Tascad' />
     <Property Id='ARPURLUPDATEINFO' Value='https://github.com/Chetifsuii/Tascad/releases' />
-    <Property Id='ARPCONTACT' Value='Hakan Seven' />
+    <Property Id='ARPCONTACT' Value='https://github.com/Chetifsuii/Tascad' />
     <Property Id='ARPCOMMENTS' Value='!(loc.ApplicationDescription)' />
     <Property Id='ARPNOREPAIR' Value='1' />
 

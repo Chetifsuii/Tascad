@@ -2307,7 +2307,7 @@ common =
     .save-layer-mappings = Save layer mappings
     .load-layer-mappings = Load layer mappings
     .ocs-web = Tascad Web
-    .ocs-desktop = OCS Desktop
+    .ocs-desktop = Tascad Desktop
     .design = Design
     .newer-version-already-installed = A newer version of [ProductName] is already installed. Setup will now exit.
     .active = Active: __ocs_fmt_0__
@@ -8042,7 +8042,7 @@ dgn-import =
     .group-2d = 2D / Underlay
     .group-3d = 3D Model
     .search = Search formats...
-    .only-supported = Only what OCS can open
+    .only-supported = Only what Tascad can open
     .models = __ocs_fmt_0__ model(s)
     .change = Change file...
     .name-conflict = On name conflict
@@ -9437,7 +9437,7 @@ ifccad-ui =
     .alpha-title = IFCCAD alpha — save warning
     .alpha-note = Alpha — file format under development.
     .alpha-body =
-        IFCCAD is an alpha file format in active development. A file saved today may not open in a later OCS version. Backward compatibility and migration are not guaranteed.
+        IFCCAD is an alpha file format in active development. A file saved today may not open in a later Tascad version. Backward compatibility and migration are not guaranteed.
 
         Use IFCCAD for testing and evaluation. Keep the original drawing and a separate DWG/DXF copy; do not use it as your only copy or for long-term archiving.
     .conversion-title = Conversion messages for this save

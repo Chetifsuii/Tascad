@@ -1,6 +1,6 @@
 {
   "name": "Tascad",
-  "short_name": "OCS",
+  "short_name": "Tascad",
   "description": "A free CAD editor for DWG and DXF drawings.",
   "start_url": "./",
   "scope": "./",
