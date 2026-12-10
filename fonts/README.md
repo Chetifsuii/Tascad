@@ -1,11 +1,11 @@
-# Tascad Community Fonts
+# Tas CAD Community Fonts
 
-Thư mục này là **kho font cộng đồng** của Tascad. Khi mở một bản vẽ
+Thư mục này là **kho font cộng đồng** của Tas CAD. Khi mở một bản vẽ
 DWG/DXF tham chiếu font (`.shx`) không có trên máy, ứng dụng sẽ hỏi người dùng
 và tự động tải font từ thư mục này, thay vì vẽ chữ bằng font thay thế bị lệch/vỡ.
 
 When a drawing references an `.shx` font that is missing on the machine,
-Tascad offers to download it from this folder automatically instead of
+Tas CAD offers to download it from this folder automatically instead of
 rendering with a mismatched substitute font.
 
 ## Cách đóng góp / How to contribute

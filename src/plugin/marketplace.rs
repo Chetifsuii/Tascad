@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 use super::external;
 use super::external::{RegistryEntry, ReleaseInfo};
 
-/// The curated registry, read from the Tascad repo's `main` branch.
+/// The curated registry, read from the Tas CAD repo's `main` branch.
 pub(crate) const REGISTRY_URL: &str =
     "https://raw.githubusercontent.com/Chetifsuii/Tascad/main/plugins/registry.json";
 
@@ -188,7 +188,7 @@ fn agent() -> ureq::Agent {
     crate::network::agent(std::time::Duration::from_secs(15))
 }
 
-const UA: &str = concat!("Tascad/", env!("OCS_APP_VERSION"));
+const UA: &str = concat!("Tas CAD/", env!("OCS_APP_VERSION"));
 
 /// Fetch releases without consuming GitHub API quota. The public Atom feed
 /// supplies tags and the expanded-assets endpoint supplies download links.

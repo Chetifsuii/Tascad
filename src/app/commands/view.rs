@@ -252,7 +252,7 @@ impl Tascad {
 
             "WEBVERSION" => {
                 self.command_line
-                    .push_info(crate::t!("Opening Tascad Web...").as_ref());
+                    .push_info(crate::t!("Opening Tas CAD Web...").as_ref());
                 return Some(crate::sys::open_url(
                     "https://hakanseven12.github.io/Tascad/",
                     self.main_window,

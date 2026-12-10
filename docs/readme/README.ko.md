@@ -2,8 +2,8 @@
   <a href="../../README.md">English</a> · <a href="README.bg.md">Български</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.cs.md">Čeština</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.fr.md">Français</a> · <a href="README.fi.md">Suomi</a> · <a href="README.de.md">Deutsch</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.hu.md">Magyar</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.lo.md">ລາວ</a> · <a href="README.pl.md">Polski</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a> · <a href="README.uz.md">Özbekça</a>
 </p>
 
-<p align="center"><img src="../../assets/logo.svg" width="112" alt="Tascad 로고"></p>
-<h1 align="center">Tascad</h1>
+<p align="center"><img src="../../assets/logo.svg" width="112" alt="Tas CAD 로고"></p>
+<h1 align="center">Tas CAD</h1>
 <p align="center">Rust로 개발한 데스크톱 및 웹용 오픈 소스 2D 제도·3D 모델링 애플리케이션입니다.</p>
 
 <p align="center">
@@ -19,7 +19,7 @@
   <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>토론 참여</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Tascad 작업 공간" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Tas CAD 작업 공간" width="100%"></p>
 
 ## 개요
 
@@ -121,10 +121,10 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-생성된 바이너리는 `target/release/Tascad`에 저장됩니다(Windows에서는 `Tascad.exe`).
+생성된 바이너리는 `target/release/Tascad`에 저장됩니다(Windows에서는 `TasCAD.exe`).
 
 ### 웹
 
@@ -146,10 +146,10 @@ trunk serve
 데스크톱 바이너리는 일회성 변환과 지속형 헤드리스 서버를 지원합니다.
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 서버는 표준 입출력 또는 로컬 TCP 소켓을 통해 한 줄에 하나의 JSON 객체를 교환합니다. [자동화 안내서](../automation/README.md)를 참고하세요.
@@ -183,7 +183,7 @@ Tascad --mcp
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="Tascad 스타 및 릴리스 다운로드" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="Tas CAD 스타 및 릴리스 다운로드" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 

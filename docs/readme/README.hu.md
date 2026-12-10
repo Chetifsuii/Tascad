@@ -2,8 +2,8 @@
   <a href="../../README.md">English</a> · <a href="README.bg.md">Български</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.cs.md">Čeština</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.fr.md">Français</a> · <a href="README.fi.md">Suomi</a> · <a href="README.de.md">Deutsch</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.hu.md">Magyar</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.lo.md">ລາວ</a> · <a href="README.pl.md">Polski</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a> · <a href="README.uz.md">Özbekça</a>
 </p>
 
-<p align="center"><img src="../../assets/logo.svg" width="112" alt="Tascad logó"></p>
-<h1 align="center">Tascad</h1>
+<p align="center"><img src="../../assets/logo.svg" width="112" alt="Tas CAD logó"></p>
+<h1 align="center">Tas CAD</h1>
 <p align="center">Nyílt forráskódú 2D rajzolás és 3D modellezés asztali gépre és webre, Rust nyelven.</p>
 
 <p align="center">
@@ -19,11 +19,11 @@
   <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Csatlakozás a beszélgetéshez</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Tascad munkaterület" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Tas CAD munkaterület" width="100%"></p>
 
 ## Áttekintés
 
-Az Tascad többplatformos alkalmazás műszaki rajzoláshoz, elrendezések készítéséhez és testmodellezéshez. Natívan olvas és ír DWG- és DXF-rajzokat; az asztali és böngészős változat közös szerkesztőmagot használ.
+Az Tas CAD többplatformos alkalmazás műszaki rajzoláshoz, elrendezések készítéséhez és testmodellezéshez. Natívan olvas és ír DWG- és DXF-rajzokat; az asztali és böngészős változat közös szerkesztőmagot használ.
 
 A projekt aktív fejlesztés alatt áll. A fontos gyártási rajzokról tarts biztonsági másolatot, a reprodukálható hibákat pedig jelentsd a [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) oldalon.
 
@@ -91,7 +91,7 @@ Az alkalmazás ad hoc aláírással rendelkezik, de az Apple jelenleg nem hitele
 
 ## Nyelvek
 
-Az Tascad követheti a rendszer nyelvét, vagy használhatja az alábbi 23 felületi nyelv egyikét:
+Az Tas CAD követheti a rendszer nyelvét, vagy használhatja az alábbi 23 felületi nyelv egyikét:
 
 > Arab · Brazil portugál · Bolgár · Cseh · Holland · Angol · Finn · Francia · Német · Görög · Hindi · Magyar · Olasz · Japán · Koreai · Lao · Lengyel · Orosz · Egyszerűsített kínai · Spanyol · Hagyományos kínai · Török · Vietnámi
 
@@ -121,10 +121,10 @@ Ezután fordítsd le:
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-A létrejövő bináris a `target/release/Tascad` helyre kerül (Windows alatt `Tascad.exe`).
+A létrejövő bináris a `target/release/Tascad` helyre kerül (Windows alatt `TasCAD.exe`).
 
 ### Web
 
@@ -146,10 +146,10 @@ trunk serve
 Az asztali bináris egyszeri konverziót és tartós, felület nélküli kiszolgálót támogat:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 A kiszolgáló soronként egy JSON-objektumot cserél a szabványos bemeneten/kimeneten vagy helyi TCP-foglalaton. Lásd az [automatizálási útmutatót](../automation/README.md).
@@ -183,14 +183,14 @@ Hibajelentéseket, célzott pull requesteket, fordításokat, dokumentációfejl
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="Tascad csillagok és kiadásletöltések" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="Tas CAD csillagok és kiadásletöltések" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
 ## A projekt támogatása
 
-Ha az Tascad segíti a munkádat, támogasd a további fejlesztést a [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) vagy a [Patreon](https://www.patreon.com/Chetifsuii) oldalán.
+Ha az Tas CAD segíti a munkádat, támogasd a további fejlesztést a [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) vagy a [Patreon](https://www.patreon.com/Chetifsuii) oldalán.
 
 ## Licenc
 
-Az Tascad a [GNU General Public License v3.0](../../LICENSE) alatt kerül terjesztésre.
+Az Tas CAD a [GNU General Public License v3.0](../../LICENSE) alatt kerül terjesztésre.

@@ -1,4 +1,4 @@
-// Plugin registry — external (dynamically-loaded) plugins only. Tascad
+// Plugin registry — external (dynamically-loaded) plugins only. Tas CAD
 // ships no built-in add-ons; every plugin is a cdylib loaded from the plugins
 // folder at startup (see `external`) and the marketplace installs them there.
 

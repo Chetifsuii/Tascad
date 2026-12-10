@@ -271,7 +271,7 @@ fn fetch_repo_fonts() -> Result<Vec<RepoFont>, String> {
         .get(REPO_API_URL)
         .header(
             "User-Agent",
-            concat!("Tascad/", env!("OCS_APP_VERSION")),
+            concat!("Tas CAD/", env!("OCS_APP_VERSION")),
         )
         .header("Accept", "application/vnd.github+json")
         .call()
@@ -345,7 +345,7 @@ pub fn download_fonts(
             .get(&url)
             .header(
                 "User-Agent",
-                concat!("Tascad/", env!("OCS_APP_VERSION")),
+                concat!("Tas CAD/", env!("OCS_APP_VERSION")),
             )
             .call()
             .map_err(|e| format!("Could not download {file}: {e}"))?;

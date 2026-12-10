@@ -89,7 +89,7 @@ fn get_text(agent: &ureq::Agent, url: &str) -> Result<String, String> {
         .get(url)
         .header(
             "User-Agent",
-            concat!("Tascad/", env!("OCS_APP_VERSION")),
+            concat!("Tas CAD/", env!("OCS_APP_VERSION")),
         )
         .call()
         .map_err(|e| e.to_string())?

@@ -1,6 +1,6 @@
-# Tascad command reference
+# Tas CAD command reference
 
-Generated from the command registry of Tascad `main` (commit f664c42, 2026-11-02).
+Generated from the command registry of Tas CAD `main` (commit f664c42, 2026-11-02).
 
 | | Count |
 |---|---|

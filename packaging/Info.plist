@@ -5,9 +5,9 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>Tascad</string>
+    <string>Tas CAD</string>
     <key>CFBundleExecutable</key>
-    <string>Tascad</string>
+    <string>Tas CAD</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Tascad</string>
+    <string>Tas CAD</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -27,7 +27,7 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>© Hakan Seven and contributors; modifications © 2026 the Tascad authors</string>
+    <string>© Hakan Seven and contributors; modifications © 2026 the Tas CAD authors</string>
     <key>CFBundleDocumentTypes</key>
     <array>
         <dict>

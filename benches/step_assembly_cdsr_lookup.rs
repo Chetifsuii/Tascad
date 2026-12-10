@@ -1,4 +1,4 @@
-//! Tascad STEP assembly CDSR lookup benchmark suite.
+//! Tas CAD STEP assembly CDSR lookup benchmark suite.
 //!
 //! The placement of every NEXT_ASSEMBLY_USAGE_OCCURRENCE was found by a
 //! linear scan over every entity id looking for the

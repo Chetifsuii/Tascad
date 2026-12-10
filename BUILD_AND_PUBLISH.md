@@ -1,4 +1,4 @@
-# Tascad — build it on your PC and publish to GitHub
+# Tas CAD — build it on your PC and publish to GitHub
 
 ## 0. One-time setup (Windows)
 1. Install Rust: https://rustup.rs  (run rustup-init.exe, defaults are fine)
@@ -16,7 +16,7 @@ Open a terminal in this folder and run (replace the name):
 ## 2. Build
     cargo build --release
 First build: 15–40 minutes on an i5 13th gen (it compiles ~1000 crates). Later builds: 1–3 minutes.
-Result: target\release\Tascad.exe   -> double-click it.
+Result: target\release\TasCAD.exe   -> double-click it.
 
 ## 3. Publish to GitHub
     git remote remove origin
@@ -24,7 +24,7 @@ Result: target\release\Tascad.exe   -> double-click it.
     git add -A
     git commit -m "Tascad: rebrand of OpenCADStudio, bright theme, new logo"
     git push -u origin main
-Create the empty repo "Tascad" on github.com first (Public, no README).
+Create the empty repo "Tas CAD" on github.com first (Public, no README).
 
 ## 4. Get installers automatically (optional)
 The repo already contains GitHub Actions workflows in .github/workflows that build

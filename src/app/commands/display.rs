@@ -864,7 +864,7 @@ impl Tascad {
                             }
                         }
                         "SET" => {
-                            let app = parts.get(1).copied().unwrap_or("Tascad");
+                            let app = parts.get(1).copied().unwrap_or("Tas CAD");
                             let val = parts.get(2).copied().unwrap_or("");
                             let editable: Vec<_> = selected_handles
                                 .iter()

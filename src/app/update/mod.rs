@@ -1813,7 +1813,7 @@ fn mcp_client_setup() -> (String, String) {
     } else {
         let exe = std::env::current_exe()
             .map(|p| p.to_string_lossy().into_owned())
-            .unwrap_or_else(|_| "Tascad".into());
+            .unwrap_or_else(|_| "Tas CAD".into());
         (exe, Vec::new())
     };
     args.push("--mcp".into());

@@ -1,6 +1,6 @@
-# Tascad plugin template
+# Tas CAD plugin template
 
-A complete scaffold for an **external** Tascad add-on. A plugin is its
+A complete scaffold for an **external** Tas CAD add-on. A plugin is its
 own repository that builds a `cdylib`; the host loads it at runtime. Copy this
 folder into a new repo and rename the placeholders.
 

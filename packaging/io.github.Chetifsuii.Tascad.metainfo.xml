@@ -3,7 +3,7 @@
   <id>io.github.Chetifsuii.Tascad</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <name>Tascad</name>
+  <name>Tas CAD</name>
   <summary xml:lang="ar-SA">تطبيق CAD ثنائي وثلاثي الأبعاد لرسومات DWG وDXF</summary>
   <summary xml:lang="bg-BG">2D/3D CAD приложение за DWG и DXF чертежи</summary>
   <summary xml:lang="cs-CZ">2D/3D CAD aplikace pro výkresy DWG a DXF</summary>
@@ -139,7 +139,7 @@
   <url type="homepage">https://github.com/Chetifsuii/Tascad</url>
   <url type="bugtracker">https://github.com/Chetifsuii/Tascad/issues</url>
   <developer id="io.github.Chetifsuii">
-    <name>Tascad authors</name>
+    <name>Tas CAD authors</name>
   </developer>
   <content_rating type="oars-1.1" />
   <provides>

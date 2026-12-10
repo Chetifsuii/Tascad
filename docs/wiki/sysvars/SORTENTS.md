@@ -10,4 +10,4 @@ related: DRAWORDER
 Any whole number is accepted.
 
 ## Notes
-- Stored with the drawing; it does not change anything in Tascad yet. Draw order is set with [`DRAWORDER`](DRAWORDER-Command).
+- Stored with the drawing; it does not change anything in Tas CAD yet. Draw order is set with [`DRAWORDER`](DRAWORDER-Command).

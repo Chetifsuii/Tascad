@@ -125,7 +125,7 @@ pub fn view<'a>(
         )
         .push(
             // Short of room, the product's name gives way first.
-            text("— Tascad")
+            text("— Tas CAD")
                 .size(ui_text::UI_LARGE)
                 .wrapping(text::Wrapping::None)
                 .ellipsis(text::Ellipsis::End)

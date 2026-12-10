@@ -1,4 +1,4 @@
-//! Tascad Performance Benchmarking Suite
+//! Tas CAD Performance Benchmarking Suite
 //!
 //! Measures latency, percentiles, throughput, and memory metrics across core CAD subsystems:
 //! 1. Scene Entity Ingestion & Population
@@ -2309,7 +2309,7 @@ fn bench_navigation_latency_and_coalescing(runner: &mut BenchmarkRunner) {
 // ── Main Entrypoint ─────────────────────────────────────────────────────────
 
 fn main() {
-    println!("\nInitializing Tascad Performance Benchmarks...");
+    println!("\nInitializing Tas CAD Performance Benchmarks...");
     let mut runner = BenchmarkRunner::new(
         "                                      TASCAD PERFORMANCE BENCHMARK REPORT                                        ",
         "cad_performance_metrics.json",

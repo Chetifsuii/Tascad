@@ -1,4 +1,4 @@
-//! Tascad parametric constraint preview-solve benchmark suite.
+//! Tas CAD parametric constraint preview-solve benchmark suite.
 //!
 //! Measures the REAL per-pointer-move production entry point:
 //! `Scene::solve_parametric_constraints_preview` — the function

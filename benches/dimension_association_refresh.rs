@@ -1,4 +1,4 @@
-//! Tascad associative-dimension refresh benchmark suite.
+//! Tas CAD associative-dimension refresh benchmark suite.
 //!
 //! Every geometry edit runs `refresh_associative_dimensions` so dimensions
 //! whose sources moved are re-measured. The refresh starts by walking every

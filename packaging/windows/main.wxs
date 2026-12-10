@@ -2,9 +2,9 @@
 <Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'>
   <Product
     Id='*'
-    Name='Tascad'
+    Name='Tas CAD'
     UpgradeCode='bd6bceab-6c7a-4ce2-a62d-6ef06a92f8b1'
-    Manufacturer='Tascad'
+    Manufacturer='Tas CAD'
     Language='1033'
     Codepage='1252'
     Version='$(var.Version)'>
@@ -13,7 +13,7 @@
       Id='*'
       Keywords='!(loc.Installer)'
       Description='!(loc.InstallerDescription)'
-      Manufacturer='Tascad'
+      Manufacturer='Tas CAD'
       InstallerVersion='500'
       Languages='1033'
       Compressed='yes'
@@ -42,19 +42,19 @@
 
     <Directory Id='TARGETDIR' Name='SourceDir'>
       <Directory Id='ProgramFiles64Folder'>
-        <Directory Id='APPLICATIONROOTDIRECTORY' Name='Tascad'>
+        <Directory Id='APPLICATIONROOTDIRECTORY' Name='Tas CAD'>
 
           <Component Id='MainExecutable' Guid='2900c116-e9a5-4650-8a4c-48c0987d1a33' Win64='yes'>
             <File
               Id='TascadEXE'
-              Name='Tascad.exe'
+              Name='TasCAD.exe'
               DiskId='1'
               Source='$(var.Source)'
               KeyPath='yes'>
               <Shortcut
                 Id='StartMenuShortcut'
                 Directory='ProgramMenuDir'
-                Name='Tascad'
+                Name='Tas CAD'
                 Description='!(loc.Launch)'
                 WorkingDirectory='APPLICATIONROOTDIRECTORY'
                 Icon='AppIcon.ico'
@@ -91,75 +91,75 @@
           <Component Id='DefaultPrograms' Guid='6f3e9b2a-1c4d-4f8a-9b7e-2d5a8c1f0e63' Win64='yes'>
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\Tascad.exe\DefaultIcon'
+              Key='SOFTWARE\Classes\Applications\TasCAD.exe\DefaultIcon'
               Type='string'
-              Value='[APPLICATIONROOTDIRECTORY]Tascad.exe,0'
+              Value='[APPLICATIONROOTDIRECTORY]TasCAD.exe,0'
               KeyPath='yes' />
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\Tascad.exe'
+              Key='SOFTWARE\Classes\Applications\TasCAD.exe'
               Name='FriendlyAppName'
               Type='string'
-              Value='Tascad' />
+              Value='Tas CAD' />
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\Tascad.exe\shell\open\command'
+              Key='SOFTWARE\Classes\Applications\TasCAD.exe\shell\open\command'
               Type='string'
-              Value='"[APPLICATIONROOTDIRECTORY]Tascad.exe" "%1"' />
+              Value='"[APPLICATIONROOTDIRECTORY]TasCAD.exe" "%1"' />
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\Tascad.exe\SupportedTypes'
+              Key='SOFTWARE\Classes\Applications\TasCAD.exe\SupportedTypes'
               Name='.dwg'
               Type='string'
               Value='' />
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\Tascad.exe\SupportedTypes'
+              Key='SOFTWARE\Classes\Applications\TasCAD.exe\SupportedTypes'
               Name='.dxf'
               Type='string'
               Value='' />
             <RegistryValue
               Root='HKLM'
-              Key='Software\Tascad\Capabilities'
+              Key='Software\Tas CAD\Capabilities'
               Name='ApplicationName'
               Type='string'
-              Value='Tascad' />
+              Value='Tas CAD' />
             <RegistryValue
               Root='HKLM'
-              Key='Software\Tascad\Capabilities'
+              Key='Software\Tas CAD\Capabilities'
               Name='ApplicationDescription'
               Type='string'
               Value='!(loc.ApplicationDescription)' />
             <RegistryValue
               Root='HKLM'
-              Key='Software\Tascad\Capabilities\FileAssociations'
+              Key='Software\Tas CAD\Capabilities\FileAssociations'
               Name='.dwg'
               Type='string'
               Value='Tascad.DWG' />
             <RegistryValue
               Root='HKLM'
-              Key='Software\Tascad\Capabilities\FileAssociations'
+              Key='Software\Tas CAD\Capabilities\FileAssociations'
               Name='.dxf'
               Type='string'
               Value='Tascad.DXF' />
             <RegistryValue
               Root='HKLM'
               Key='Software\RegisteredApplications'
-              Name='Tascad'
+              Name='Tas CAD'
               Type='string'
-              Value='Software\Tascad\Capabilities' />
+              Value='Software\Tas CAD\Capabilities' />
           </Component>
 
         </Directory>
       </Directory>
 
       <Directory Id='ProgramMenuFolder'>
-        <Directory Id='ProgramMenuDir' Name='Tascad'>
+        <Directory Id='ProgramMenuDir' Name='Tas CAD'>
           <Component Id='ProgramMenuDirComp' Guid='34a788ba-f9d4-4e73-b1ff-9eb8749b369e'>
             <RemoveFolder Id='ProgramMenuDir' On='uninstall' />
             <RegistryValue
               Root='HKCU'
-              Key='Software\Tascad'
+              Key='Software\Tas CAD'
               Name='installed'
               Type='integer'
               Value='1'
@@ -171,15 +171,15 @@
         <Component Id='DesktopShortcutComp' Guid='c5c7f1c4-3d8a-4efd-b049-4662d9143dcd'>
           <Shortcut
             Id='DesktopShortcut'
-            Name='Tascad'
+            Name='Tas CAD'
             Description='!(loc.Launch)'
-            Target='[APPLICATIONROOTDIRECTORY]Tascad.exe'
+            Target='[APPLICATIONROOTDIRECTORY]TasCAD.exe'
             WorkingDirectory='APPLICATIONROOTDIRECTORY'
             Icon='AppIcon.ico'
             IconIndex='0' />
           <RegistryValue
             Root='HKCU'
-            Key='Software\Tascad'
+            Key='Software\Tas CAD'
             Name='desktop_shortcut'
             Type='integer'
             Value='1'
@@ -190,7 +190,7 @@
 
     <Feature
       Id='Complete'
-      Title='Tascad'
+      Title='Tas CAD'
       Level='1'
       Display='expand'
       ConfigurableDirectory='APPLICATIONROOTDIRECTORY'>

@@ -1,6 +1,6 @@
 # Files and Formats
 
-Tascad reads and writes DWG and DXF itself, with no conversion service in between. Drawings you save open in other programs that read these formats, and theirs open here.
+Tas CAD reads and writes DWG and DXF itself, with no conversion service in between. Drawings you save open in other programs that read these formats, and theirs open here.
 
 ## Opening drawings
 
@@ -89,8 +89,8 @@ If a drawing cannot be read cleanly, the program offers to open it in **recovery
 The desktop program can convert drawings without opening a window:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --export old.dxf new.dwg --target-version R14
+Tas CAD --export input.dwg output.dxf
+Tas CAD --export old.dxf new.dwg --target-version R14
 ```
 
 See [Automation and Plugins](Automation-and-Plugins).

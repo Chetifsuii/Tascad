@@ -9,5 +9,5 @@ related: TRACE
 Any number is accepted.
 
 ## Notes
-- Stored with the drawing; it does not change anything in Tascad yet. [`TRACE`](TRACE-Command) asks for its own width.
+- Stored with the drawing; it does not change anything in Tas CAD yet. [`TRACE`](TRACE-Command) asks for its own width.
 - When the drawing units are converted, the value is scaled with them.

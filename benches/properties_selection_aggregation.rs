@@ -1,4 +1,4 @@
-//! Tascad properties selection aggregation benchmark suite.
+//! Tas CAD properties selection aggregation benchmark suite.
 //!
 //! Aggregating an N-entity selection used to cost O(N × sections × props²)
 //! with per-entity i18n plus clone churn.

@@ -12,4 +12,4 @@ default: 0 (Off)
 | 1 | On. |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Tascad yet. Text is always drawn in full.
+- Stored with the drawing; it does not change anything in Tas CAD yet. Text is always drawn in full.

@@ -87,7 +87,7 @@ fn main() -> iced::Result {
         if args.sync_mcp_schemas {
             let synced = mcp::sync_agent_tool_schemas();
             if synced {
-                println!("Successfully synchronized Tascad MCP schemas to ~/.gemini/antigravity/mcp/tascad/");
+                println!("Successfully synchronized Tas CAD MCP schemas to ~/.gemini/antigravity/mcp/tascad/");
             } else {
                 eprintln!(
                     "Antigravity MCP directory ~/.gemini/antigravity/mcp/ not found; skipped sync."

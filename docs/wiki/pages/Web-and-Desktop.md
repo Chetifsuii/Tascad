@@ -1,6 +1,6 @@
 # Web App and Desktop Program
 
-Tascad runs as a desktop program (Windows, Linux, macOS) and as a web app at [tascad.com](https://www.tascad.com). Both are built from the same code: the drawing tools, the 2D and 3D editing, DWG and DXF reading and writing are the same. The differences come from what a browser allows.
+Tas CAD runs as a desktop program (Windows, Linux, macOS) and as a web app at [tascad.com](https://www.tascad.com). Both are built from the same code: the drawing tools, the 2D and 3D editing, DWG and DXF reading and writing are the same. The differences come from what a browser allows.
 
 | Area | Desktop | Web app |
 |---|---|---|

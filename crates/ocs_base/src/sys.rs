@@ -1170,7 +1170,7 @@ pub mod web_diag {
                 for (id, label) in [
                     (
                         "ocs-err-title",
-                        crate::t!("Tascad renderer error — copy this into a bug report:"),
+                        crate::t!("Tas CAD renderer error — copy this into a bug report:"),
                     ),
                     ("ocs-err-copy", crate::t!("Copy")),
                     ("ocs-err-dismiss", crate::t!("Dismiss")),

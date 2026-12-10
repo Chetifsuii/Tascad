@@ -1,4 +1,4 @@
-//! Tascad TDS material group indexing benchmark suite.
+//! Tas CAD TDS material group indexing benchmark suite.
 //!
 //! A 3D Studio file's meshes carry material groups: each group names a
 //! material and the faces it covers. The importer collects the materials a

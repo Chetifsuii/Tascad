@@ -3,7 +3,7 @@
 </p>
 
 <p align="center"><img src="../../assets/logo.svg" width="112" alt="Open-CAD-Studio-Logo"></p>
-<h1 align="center">Tascad</h1>
+<h1 align="center">Tas CAD</h1>
 <p align="center">Quelloffenes 2D-Zeichnen und 3D-Modellieren für Desktop und Web, entwickelt mit Rust.</p>
 
 <p align="center">
@@ -19,11 +19,11 @@
   <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>An Diskussionen teilnehmen</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Arbeitsbereich von Tascad" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Arbeitsbereich von Tas CAD" width="100%"></p>
 
 ## Überblick
 
-Tascad ist eine plattformübergreifende Anwendung für technische Zeichnungen, Layoutarbeit und Volumenmodellierung. DWG- und DXF-Zeichnungen werden nativ gelesen und geschrieben; Desktop- und Browserversion nutzen denselben Bearbeitungskern.
+Tas CAD ist eine plattformübergreifende Anwendung für technische Zeichnungen, Layoutarbeit und Volumenmodellierung. DWG- und DXF-Zeichnungen werden nativ gelesen und geschrieben; Desktop- und Browserversion nutzen denselben Bearbeitungskern.
 
 Das Projekt wird aktiv entwickelt. Bewahre Sicherungskopien wichtiger Produktionszeichnungen auf und melde reproduzierbare Probleme über [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
@@ -36,7 +36,7 @@ Das Projekt wird aktiv entwickelt. Bewahre Sicherungskopien wichtiger Produktion
 - **GPU-Darstellung** — beschleunigte 2D- und 3D-Ansichten über `wgpu` mit orthografischen und perspektivischen Kameras.
 - **Erweiterbare Abläufe** — native Plugins, Befehlsskripte, Konvertierung ohne Oberfläche und zeilenbasierte JSON-Automatisierungs-API.
 
-<p align="center"><img src="../../site/modeling.png" alt="3D-Modell in Tascad" width="100%"></p>
+<p align="center"><img src="../../site/modeling.png" alt="3D-Modell in Tas CAD" width="100%"></p>
 
 ## Dateiabläufe
 
@@ -91,7 +91,7 @@ Die Anwendung ist ad hoc signiert, wird derzeit aber nicht von Apple notarisiert
 
 ## Sprachen
 
-Tascad kann der Systemsprache folgen oder eine dieser 23 Oberflächensprachen verwenden:
+Tas CAD kann der Systemsprache folgen oder eine dieser 23 Oberflächensprachen verwenden:
 
 > Arabisch · Brasilianisches Portugiesisch · Bulgarisch · Tschechisch · Niederländisch · Englisch · Finnisch · Französisch · Deutsch · Griechisch · Hindi · Ungarisch · Italienisch · Japanisch · Koreanisch · Laotisch · Polnisch · Russisch · Vereinfachtes Chinesisch · Spanisch · Traditionelles Chinesisch · Türkisch · Vietnamesisch
 
@@ -121,10 +121,10 @@ Danach erstellen:
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-Die erzeugte Binärdatei liegt unter `target/release/Tascad` (unter Windows `Tascad.exe`).
+Die erzeugte Binärdatei liegt unter `target/release/Tascad` (unter Windows `TasCAD.exe`).
 
 ### Web
 
@@ -146,10 +146,10 @@ trunk serve
 Die Desktop-Binärdatei unterstützt einmalige Konvertierung und einen dauerhaften Server ohne Oberfläche:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 Der Server tauscht über Standardein-/ausgabe oder einen lokalen TCP-Socket je Zeile ein JSON-Objekt aus. Siehe [Automatisierungsanleitung](../automation/README.md).
@@ -183,14 +183,14 @@ Fehlerberichte, fokussierte Pull Requests, Übersetzungen, Dokumentationsverbess
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="Sterne und Versionsdownloads von Tascad" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="Sterne und Versionsdownloads von Tas CAD" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
 ## Projekt unterstützen
 
-Wenn Tascad bei der Arbeit hilft, unterstütze die weitere Entwicklung über [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) oder [Patreon](https://www.patreon.com/Chetifsuii).
+Wenn Tas CAD bei der Arbeit hilft, unterstütze die weitere Entwicklung über [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) oder [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## Lizenz
 
-Tascad wird unter der [GNU General Public License v3.0](../../LICENSE) bereitgestellt.
+Tas CAD wird unter der [GNU General Public License v3.0](../../LICENSE) bereitgestellt.

@@ -2,8 +2,8 @@
   <a href="../../README.md">English</a> · <a href="README.bg.md">Български</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.cs.md">Čeština</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.fr.md">Français</a> · <a href="README.fi.md">Suomi</a> · <a href="README.de.md">Deutsch</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.hu.md">Magyar</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.lo.md">ລາວ</a> · <a href="README.pl.md">Polski</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a> · <a href="README.uz.md">Özbekça</a>
 </p>
 
-<p align="center"><img src="../../assets/logo.svg" width="112" alt="شعار Tascad"></p>
-<h1 align="center">Tascad</h1>
+<p align="center"><img src="../../assets/logo.svg" width="112" alt="شعار Tas CAD"></p>
+<h1 align="center">Tas CAD</h1>
 <p align="center" dir="rtl">تطبيق مفتوح المصدر للرسم ثنائي الأبعاد والنمذجة ثلاثية الأبعاد على سطح المكتب والويب، مبني بلغة Rust.</p>
 
 <p align="center">
@@ -19,11 +19,11 @@
   <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>الانضمام إلى النقاش</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="مساحة عمل Tascad" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="مساحة عمل Tas CAD" width="100%"></p>
 
 ## نظرة عامة
 
-Tascad تطبيق متعدد المنصات للرسم التقني والعمل على التخطيطات ونمذجة المجسمات. يقرأ رسومات DWG وDXF ويكتبها مباشرة، ويشترك إصدار سطح المكتب وإصدار المتصفح في نواة التحرير نفسها.
+Tas CAD تطبيق متعدد المنصات للرسم التقني والعمل على التخطيطات ونمذجة المجسمات. يقرأ رسومات DWG وDXF ويكتبها مباشرة، ويشترك إصدار سطح المكتب وإصدار المتصفح في نواة التحرير نفسها.
 
 المشروع قيد التطوير النشط. احتفظ بنسخ احتياطية من رسومات الإنتاج المهمة، وأبلغ عن المشكلات القابلة لإعادة الإنتاج عبر [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
@@ -36,7 +36,7 @@ Tascad تطبيق متعدد المنصات للرسم التقني والعمل
 - **تصيير عبر GPU** — إطارات عرض ثنائية وثلاثية الأبعاد مسرّعة بواسطة `wgpu` مع كاميرات متعامدة ومنظورية.
 - **سير عمل قابل للتوسعة** — إضافات أصلية ونصوص أوامر وتحويل من دون واجهة وواجهة JSON للأتمتة تعتمد على الأسطر.
 
-<p align="center"><img src="../../site/modeling.png" alt="نموذج ثلاثي الأبعاد في Tascad" width="100%"></p>
+<p align="center"><img src="../../site/modeling.png" alt="نموذج ثلاثي الأبعاد في Tas CAD" width="100%"></p>
 
 ## سير عمل الملفات
 
@@ -91,7 +91,7 @@ chmod +x Tascad-*-linux-x86_64.AppImage
 
 ## اللغات
 
-يمكن لـ Tascad اتباع لغة النظام أو استخدام إحدى لغات الواجهة التالية البالغ عددها 23 لغة:
+يمكن لـ Tas CAD اتباع لغة النظام أو استخدام إحدى لغات الواجهة التالية البالغ عددها 23 لغة:
 
 > العربية · البرتغالية البرازيلية · البلغارية · التشيكية · الهولندية · الإنجليزية · الفنلندية · الفرنسية · الألمانية · اليونانية · الهندية · المجرية · الإيطالية · اليابانية · الكورية · اللاوية · البولندية · الروسية · الصينية المبسطة · الإسبانية · الصينية التقليدية · التركية · الفيتنامية
 
@@ -121,10 +121,10 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-يُكتب الملف التنفيذي الناتج في `target/release/Tascad` (`Tascad.exe` على Windows).
+يُكتب الملف التنفيذي الناتج في `target/release/Tascad` (`TasCAD.exe` على Windows).
 
 ### الويب
 
@@ -146,10 +146,10 @@ trunk serve
 يدعم الملف التنفيذي لسطح المكتب التحويل لمرة واحدة وخادماً دائماً من دون واجهة:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 يتبادل الخادم كائن JSON واحداً في كل سطر عبر الإدخال/الإخراج القياسي أو مقبس TCP محلي. راجع [دليل الأتمتة](../automation/README.md).
@@ -183,14 +183,14 @@ Tascad --mcp
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="نجوم Tascad وتنزيلات الإصدارات" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="نجوم Tas CAD وتنزيلات الإصدارات" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
 ## دعم المشروع
 
-إذا ساعدك Tascad في عملك، فادعم استمرار التطوير عبر [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) أو [Patreon](https://www.patreon.com/Chetifsuii).
+إذا ساعدك Tas CAD في عملك، فادعم استمرار التطوير عبر [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) أو [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## الترخيص
 
-يُوزّع Tascad بموجب [رخصة جنو العمومية الإصدار 3.0](../../LICENSE).
+يُوزّع Tas CAD بموجب [رخصة جنو العمومية الإصدار 3.0](../../LICENSE).

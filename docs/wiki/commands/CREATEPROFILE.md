@@ -15,4 +15,4 @@ related: CREATEALIGNMENT, CREATESURFACEPROFILE
 - The profile is a native layout profile of tangents with symmetric parabolic curves.
 - With fixed entities the curves must not overlap or pass the PVIs beside them.
 - A drawing that lacks the profile style gets it.
-- The alignment must be one Tascad can write again: an alignment changed by another program is refused.
+- The alignment must be one Tas CAD can write again: an alignment changed by another program is refused.

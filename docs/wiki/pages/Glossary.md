@@ -20,7 +20,7 @@
 
 **Current layer.** The layer new objects are placed on.
 
-**DWG / DXF.** The drawing file formats Tascad reads and writes. DWG is binary and compact; DXF is a text exchange format.
+**DWG / DXF.** The drawing file formats Tas CAD reads and writes. DWG is binary and compact; DXF is a text exchange format.
 
 **Dynamic block.** A block whose references change shape through grips: stretch, flip, show different states.
 

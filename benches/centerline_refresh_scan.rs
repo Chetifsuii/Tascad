@@ -1,4 +1,4 @@
-//! Tascad centre-line / centre-mark associative refresh benchmark.
+//! Tas CAD centre-line / centre-mark associative refresh benchmark.
 //!
 //! Once a drawing holds a single associative centre line or centre mark, every
 //! geometry edit walks every entity looking for centre carriers: the refresh

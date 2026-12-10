@@ -14,4 +14,4 @@ related: SSMPOLLTIME, SHEETSET
 | 2 | As 1, and checked again every [`SSMPOLLTIME`](SSMPOLLTIME-System-Variable) seconds. |
 
 ## Notes
-- A sheet is marked when its drawing file is missing, or when the drawing is open in another program or in a tab of Tascad.
+- A sheet is marked when its drawing file is missing, or when the drawing is open in another program or in a tab of Tas CAD.

@@ -14,5 +14,5 @@ related: HATCH, HPASSOC
 | 2 | The panel is shown. |
 
 ## Notes
-- 1 and 2 behave the same in Tascad.
+- 1 and 2 behave the same in Tas CAD.
 - The panel floats at the top left of the drawing area.

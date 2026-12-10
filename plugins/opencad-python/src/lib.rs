@@ -1,4 +1,4 @@
-//! Python scripting plugin for Tascad.
+//! Python scripting plugin for Tas CAD.
 //!
 //! Phase 1.2 of `ROADMAP.md`: a read-only `ocs` module (`ocs.selection()`,
 //! `ocs.get(handle)`) plus `PY_EVAL <expr>` to evaluate one inline Python
@@ -27,7 +27,7 @@ static MANIFEST: PluginManifest = PluginManifest {
     id: PLUGIN_ID,
     name: "Python Scripting",
     version: env!("CARGO_PKG_VERSION"),
-    description: "Embedded Python scripting (RustPython) for Tascad.",
+    description: "Embedded Python scripting (RustPython) for Tas CAD.",
     api_version: ApiVersion::CURRENT,
     ribbon_order: 60,
     xdata_apps: &[],

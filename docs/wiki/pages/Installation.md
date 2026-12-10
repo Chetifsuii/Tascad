@@ -1,6 +1,6 @@
 # Installation
 
-Tascad comes as a desktop program for Windows, Linux and macOS, and as a web app that runs in the browser. Both open the same drawings with the same editing tools. The desktop program adds file associations, printing to system printers, PDF output, plugins, command scripts and command-line automation.
+Tas CAD comes as a desktop program for Windows, Linux and macOS, and as a web app that runs in the browser. Both open the same drawings with the same editing tools. The desktop program adds file associations, printing to system printers, PDF output, plugins, command scripts and command-line automation.
 
 All downloads are on the [download page](https://www.tascad.com/download/), which always points at the latest release. Every release and its files are also listed on the [releases page](https://github.com/Chetifsuii/Tascad/releases).
 
@@ -57,7 +57,7 @@ Settings, the alias file, shortcuts and your own patterns and linetypes are kept
 
 | System | Folder |
 |---|---|
-| Windows | `%APPDATA%\Tascad` |
+| Windows | `%APPDATA%\Tas CAD` |
 | Linux | `~/.config/Tascad` (or `$XDG_CONFIG_HOME/Tascad`) |
 | macOS | `~/Library/Application Support/Tascad` |
 
@@ -72,7 +72,7 @@ The program is written in Rust. With a current stable Rust toolchain installed:
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
 Linux needs the usual graphics and font development packages; the [README](https://github.com/Chetifsuii/Tascad#build-from-source) lists them, together with the steps for the web build.

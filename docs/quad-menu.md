@@ -40,7 +40,7 @@ Key BricsCAD behaviors we replicate (phase 1 unless marked otherwise):
   display options), `QUADDISPLAY` sysvar with flags: *on hover*, *on select*,
   *on right-click*, *suppress hover-quad when a selection exists*. The hover
   variant requires hover highlighting to be active (our `SELECTIONPREVIEW`
-  analogue), which Tascad already has.
+  analogue), which Tas CAD already has.
 - **Tab-cycling** of several coincident entities under the cursor, and Ctrl-driven
   subentity targeting (dimension arrow/text, solid edges/faces) — **deferred**
   (phase 4).
@@ -50,7 +50,7 @@ via CUI/workspace customization; we do it via the plugin IPC layer (§4).
 
 ---
 
-## 2. What Tascad already has (fits naturally)
+## 2. What Tas CAD already has (fits naturally)
 
 | Need                       | Existing machinery (path)                                                                                     |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------- |

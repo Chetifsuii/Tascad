@@ -1,4 +1,4 @@
-//! Tascad incremental block-invalidation benchmark suite.
+//! Tas CAD incremental block-invalidation benchmark suite.
 //!
 //! Measures end-to-end app update + next-frame `Scene::entity_wires()` rebuild
 //! across paths targeted by scoped block invalidation:

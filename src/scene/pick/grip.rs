@@ -102,7 +102,7 @@ fn marker_distance(shape: GripShape, screen: Vec2, dir: Option<[f32; 2]>, cursor
 
 // ── Active drag state ─────────────────────────────────────────────────────
 
-/// Stored on `Tascad` while a grip is being dragged.
+/// Stored on `Tas CAD` while a grip is being dragged.
 #[derive(Clone, Debug)]
 pub struct GripEdit {
     /// Handle of the entity being edited.

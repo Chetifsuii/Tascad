@@ -1,4 +1,4 @@
-//! Tascad associative-refresh dedup benchmark suite.
+//! Tas CAD associative-refresh dedup benchmark suite.
 //!
 //! Every geometry edit funnels through `bump_entities_with_solve_policy`.
 //! Each associative family (centre lines, centre marks, dimensions, hatches,

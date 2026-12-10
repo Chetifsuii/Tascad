@@ -319,7 +319,7 @@ impl TransmittalPackage {
 
     pub fn finish(mut self) -> Self {
         let mut report = format!(
-            "Tascad transmittal report\n\
+            "Tas CAD transmittal report\n\
              ================================\n\
              Drawing: {}\n\n",
             self.drawing_name

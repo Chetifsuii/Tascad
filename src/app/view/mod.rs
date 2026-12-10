@@ -4149,7 +4149,7 @@ bg={bg_ms:.1}ms n={view_count}"
             }
             None => modal_underlay,
         };
-        // Shared CAD colour picker. Indexed ACI colours use Tascad's own
+        // Shared CAD colour picker. Indexed ACI colours use Tas CAD's own
         // dialog; True Color keeps the existing iced_aw gradient picker.
         // Which part of the widget tree the frame went into. Reported as a
         // breakdown rather than one number, because a first switch to a paper
@@ -5219,7 +5219,7 @@ fn start_page_content<'a>(
     active: super::StartSection,
     templates: Option<&'a [std::path::PathBuf]>,
 ) -> Element<'a, Message> {
-    let headline = text("Tascad")
+    let headline = text("Tas CAD")
         .size(crate::ui::style::start_metrics::HEADLINE)
         .style(start_primary_style);
 
@@ -5352,7 +5352,7 @@ fn start_page_content<'a>(
     {
         // Filled with the active theme's primary colour.
         secondary_items.push(
-            button(text(crate::t!("Tascad Web")).size(crate::ui::style::start_metrics::ACTION_TEXT))
+            button(text(crate::t!("Tas CAD Web")).size(crate::ui::style::start_metrics::ACTION_TEXT))
                 .on_press(Message::RibbonToolClick {
                     tool_id: "WEBVERSION".to_string(),
                     event: crate::modules::ModuleEvent::Command("WEBVERSION".to_string()),

@@ -500,7 +500,7 @@ fn run_mesh_lifecycle(case: &MeshCase) {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -2570,7 +2570,7 @@ fn staged_python_point_pick_and_cancel_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -2724,7 +2724,7 @@ fn staged_python_drag_previews_and_resumes_the_script_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let script = std::env::temp_dir().join(format!("ocs_py_drag_{}.py", std::process::id()));
     std::fs::write(
@@ -2848,7 +2848,7 @@ fn staged_python_typed_line_leaves_the_requested_point_prompt_open() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let _serial = crate::plugin::external::PROCESS_TESTS_LOCK
         .lock()
@@ -2901,7 +2901,7 @@ fn staged_python_tabs_isolate_tokens_and_notifications() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;

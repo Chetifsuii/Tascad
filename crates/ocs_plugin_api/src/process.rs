@@ -2064,7 +2064,7 @@ mod tests {
 
     #[test]
     fn distinct_runner_path_appends_suffix() {
-        let host = PathBuf::from("/app/Tascad.exe");
+        let host = PathBuf::from("/app/TasCAD.exe");
         let runner = distinct_runner_path(&host);
         assert_eq!(
             runner,

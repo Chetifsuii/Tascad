@@ -27,8 +27,8 @@ fn rgb(hex: u32) -> Color {
     )
 }
 
-/// Display name of the bright Tascad theme (the default).
-pub const TASCAD_LIGHT: &str = "Tascad Light";
+/// Display name of the bright Tas CAD theme (the default).
+pub const TASCAD_LIGHT: &str = "Tas CAD Light";
 
 /// Model-space canvas for [`TASCAD_LIGHT`]: a soft off-white.
 pub const TASCAD_LIGHT_CANVAS: [u8; 3] = [0xF7, 0xF9, 0xFC];

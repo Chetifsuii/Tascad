@@ -258,7 +258,7 @@ impl PublishPdf {
         self.write_object(catalog_id, &Object::Dictionary(catalog))?;
         let info = Dictionary::from_iter([
             ("Title", text_string(title)),
-            ("Producer", Object::string_literal("Tascad")),
+            ("Producer", Object::string_literal("Tas CAD")),
         ]);
         let info_id = self.reserve();
         self.write_object(info_id, &Object::Dictionary(info))?;

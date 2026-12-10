@@ -309,7 +309,7 @@ fn external_card<'a>(
     }
     if p.bundled {
         actions = actions.push(
-            text(t!("Bundled with Tascad"))
+            text(t!("Bundled with Tas CAD"))
                 .size(11)
                 .style(muted_style),
         );
@@ -648,7 +648,7 @@ fn registry_error_message(error: &str) -> (Cow<'static, str>, Cow<'static, str>)
         (
             t!("Unable to verify the server certificate"),
             t!(
-                "Tascad could not trust the certificate presented for the plugin registry. Check your system certificate and proxy settings, then retry."
+                "Tas CAD could not trust the certificate presented for the plugin registry. Check your system certificate and proxy settings, then retry."
             ),
         )
     } else if error.contains("timed out") || error.contains("timeout") {
@@ -757,7 +757,7 @@ fn marketplace_section<'a>(
         col = col.push(notice);
     }
 
-    // Curated registry entries (from the Tascad repo).
+    // Curated registry entries (from the Tas CAD repo).
     for e in m.registry {
         // A plugin installed just now keeps its card, its button a Restart.
         if (repository_is_installed(&e.repo, Some(&e.name), externals)
@@ -1177,7 +1177,7 @@ pub fn view_web_notice<'a>() -> Element<'a, Message> {
                 .width(Length::Fit)
                 .align_x(iced::alignment::Horizontal::Center),
             text(t!(
-                "Tascad plugins are native packages and cannot run inside a browser. Download the desktop app to browse, install, and use plugins."
+                "Tas CAD plugins are native packages and cannot run inside a browser. Download the desktop app to browse, install, and use plugins."
             ))
             .size(13)
             .width(Length::Fit)

@@ -1,4 +1,4 @@
-//! "Make Tascad the default for .dwg / .dxf" — the platform-specific
+//! "Make Tas CAD the default for .dwg / .dxf" — the platform-specific
 //! plumbing behind the one-time first-launch prompt (see `app::update`'s
 //! `AssocPrompt*` handlers).
 //!
@@ -10,7 +10,7 @@
 //!     per-app default-programs dialog via
 //!     `IApplicationAssociationRegistrationUI::LaunchAdvancedAssociationUI`,
 //!     passing the RegisteredApplications name the MSI registered
-//!     ("Tascad"). The user confirms there.
+//!     ("Tas CAD"). The user confirms there.
 //!   * Linux — `xdg-mime default` writes the association into the user's
 //!     `mimeapps.list`; no separate consent step. The .desktop file already
 //!     declares the matching `MimeType=` entries.
@@ -186,7 +186,7 @@ mod windows_impl {
     }
 
     // Must match the RegisteredApplications value name in packaging/windows/main.wxs.
-    const APP_REGISTRY_NAME: &str = "Tascad";
+    const APP_REGISTRY_NAME: &str = "Tas CAD";
 
     pub(super) fn set_default() -> Result<String, String> {
         unsafe {
@@ -248,7 +248,7 @@ mod windows_impl {
             .spawn()
             .ok()?;
         Some(
-            "Opened Settings → Default apps — choose Tascad for .dwg / .dxf there."
+            "Opened Settings → Default apps — choose Tas CAD for .dwg / .dxf there."
                 .to_string(),
         )
     }
@@ -263,11 +263,11 @@ mod windows_impl {
     /// (they point at now-deleted ProgIDs, which Windows simply ignores).
     pub(super) fn unregister_handler() -> Result<(), String> {
         for key in [
-            r"Software\Classes\Applications\Tascad.exe",
+            r"Software\Classes\Applications\TasCAD.exe",
             r"Software\Classes\Tascad.DWG",
             r"Software\Classes\Tascad.DXF",
             r"Software\Classes\Tascad.BAK",
-            r"Software\Tascad",
+            r"Software\Tas CAD",
         ] {
             let w = wide(key);
             unsafe {
@@ -349,7 +349,7 @@ mod windows_impl {
         }
         let dll = dll.to_string_lossy();
         let clsid_base = format!(r"Software\Classes\CLSID\{THUMB_CLSID}");
-        set_string(&clsid_base, None, "Tascad DWG Thumbnail Provider")?;
+        set_string(&clsid_base, None, "Tas CAD DWG Thumbnail Provider")?;
         set_string(&format!(r"{clsid_base}\InprocServer32"), None, &dll)?;
         set_string(
             &format!(r"{clsid_base}\InprocServer32"),
@@ -384,22 +384,22 @@ mod windows_impl {
 
     /// Register the running .exe (per-user, HKCU) so the portable build matches
     /// what the MSI provides machine-wide:
-    ///   * an `Applications\Tascad.exe` entry → listed under "Open with";
+    ///   * an `Applications\TasCAD.exe` entry → listed under "Open with";
     ///   * ProgIDs + a Capabilities / RegisteredApplications block → the app is
     ///     a default-app candidate, so the in-app "set as default" prompt's OS
-    ///     dialog (LaunchAdvancedAssociationUI "Tascad") finds it.
+    ///     dialog (LaunchAdvancedAssociationUI "Tas CAD") finds it.
     pub(super) fn register_handler() -> Result<(), String> {
         let exe = std::env::current_exe().map_err(|e| e.to_string())?;
         let exe = exe.to_string_lossy().to_string();
 
         // ── "Open with" exe listing ─────────────────────────────────────────
-        const APP_BASE: &str = r"Software\Classes\Applications\Tascad.exe";
+        const APP_BASE: &str = r"Software\Classes\Applications\TasCAD.exe";
         set_string(
             &format!(r"{APP_BASE}\shell\open\command"),
             None,
             &format!("\"{exe}\" \"%1\""),
         )?;
-        set_string(APP_BASE, Some("FriendlyAppName"), "Tascad")?;
+        set_string(APP_BASE, Some("FriendlyAppName"), "Tas CAD")?;
         // DefaultIcon is what Windows uses to show the app icon in the
         // "Open with" context-menu list and the "Choose another app" picker.
         set_string(
@@ -447,9 +447,9 @@ mod windows_impl {
         // Mirrors the MSI's DefaultPrograms component, but per-user, so the
         // portable build is a Default-Apps candidate too. The value name in
         // RegisteredApplications must equal the name passed to
-        // LaunchAdvancedAssociationUI ("Tascad").
-        const CAP: &str = r"Software\Tascad\Capabilities";
-        set_string(CAP, Some("ApplicationName"), "Tascad")?;
+        // LaunchAdvancedAssociationUI ("Tas CAD").
+        const CAP: &str = r"Software\Tas CAD\Capabilities";
+        set_string(CAP, Some("ApplicationName"), "Tas CAD")?;
         set_string(
             CAP,
             Some("ApplicationDescription"),
@@ -472,8 +472,8 @@ mod windows_impl {
         )?;
         set_string(
             r"Software\RegisteredApplications",
-            Some("Tascad"),
-            r"Software\Tascad\Capabilities",
+            Some("Tas CAD"),
+            r"Software\Tas CAD\Capabilities",
         )?;
         Ok(())
     }
@@ -521,7 +521,7 @@ mod linux_impl {
     const PACKAGED_DESKTOP_ENTRY: &str = include_str!("../../packaging/Tascad.desktop");
 
     /// The packaged .desktop entry with `Exec=` pointed at `exec`. The
-    /// packaged `Exec=Tascad` relies on PATH, which a portable binary
+    /// packaged `Exec=TasCAD` relies on PATH, which a portable binary
     /// or an AppImage is not on.
     fn desktop_entry(exec: &str) -> String {
         let mut entry = String::with_capacity(PACKAGED_DESKTOP_ENTRY.len() + exec.len());
@@ -778,7 +778,7 @@ mod linux_impl {
             .status()
             .map_err(|e| format!("could not run xdg-mime: {e}"))?;
         if status.success() {
-            Ok("Tascad is now the default for .dwg and .dxf files.".to_string())
+            Ok("Tas CAD is now the default for .dwg and .dxf files.".to_string())
         } else {
             Err(format!("xdg-mime exited with {status}"))
         }
@@ -891,7 +891,7 @@ mod macos_impl {
         }
         unsafe { CFRelease(bundle as *const c_void) };
         match last_err {
-            None => Ok("Tascad is now the default for .dwg and .dxf files.".to_string()),
+            None => Ok("Tas CAD is now the default for .dwg and .dxf files.".to_string()),
             Some(e) => Err(e),
         }
     }

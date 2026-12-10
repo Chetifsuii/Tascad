@@ -16,7 +16,7 @@ fn staged_python_plugin_line_lifecycle_over_real_ipc() {
         plugin_path.display()
     );
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
 
     let mut app = Tascad::new_for_test();
@@ -162,7 +162,7 @@ fn staged_python_tolerance_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -359,7 +359,7 @@ fn staged_python_shape_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
 
     let shx_path = std::env::temp_dir().join(format!("ocs_host_shape_{}.shx", std::process::id()));
@@ -568,7 +568,7 @@ fn staged_python_attribute_definition_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
 
     let mut app = Tascad::new_for_test();
@@ -844,7 +844,7 @@ fn staged_python_attribute_entity_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -1089,7 +1089,7 @@ fn staged_python_hatch_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -1348,7 +1348,7 @@ fn staged_python_leader_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -1699,7 +1699,7 @@ fn staged_python_mline_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -2021,7 +2021,7 @@ fn staged_python_dimension_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -2411,7 +2411,7 @@ fn staged_python_multileader_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;
@@ -2682,7 +2682,7 @@ fn staged_python_table_lifecycle_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tascad executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built Tas CAD executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let mut app = Tascad::new_for_test();
     app.tabs[0].is_start = false;

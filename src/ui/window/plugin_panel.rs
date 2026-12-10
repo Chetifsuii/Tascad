@@ -2,7 +2,7 @@
 //!
 //! Renders persistent dockable side panels defined by plugins into native iced
 //! widget trees with title bar, collapse pins, inputs, buttons, collapsible sections,
-//! and data tables, integrated with Tascad's docking system.
+//! and data tables, integrated with Tas CAD's docking system.
 
 use iced::widget::{
     Space, button, checkbox, column, container, pick_list, row, scrollable, text, text_input,

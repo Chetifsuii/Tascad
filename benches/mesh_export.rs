@@ -1,4 +1,4 @@
-//! Tascad mesh export benchmark (IO5/IO6).
+//! Tas CAD mesh export benchmark (IO5/IO6).
 //!
 //! STL export gathers every triangle into an intermediate `Vec<Tri>` before
 //! serializing, and the STEP writer builds a `format!`ed `String` per

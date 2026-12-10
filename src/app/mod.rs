@@ -1834,7 +1834,7 @@ pub(super) struct Tascad {
     /// Startup load failures keyed by plugin id. The Plugin Manager uses these
     /// to distinguish an installed-but-failed package from one awaiting restart.
     plugin_load_errors: rustc_hash::FxHashMap<String, String>,
-    /// Curated plugin registry fetched from the Tascad repo.
+    /// Curated plugin registry fetched from the Tas CAD repo.
     plugin_registry: Vec<crate::plugin::external::RegistryEntry>,
     /// True while the curated registry request is in flight.
     plugin_registry_loading: bool,
@@ -3564,7 +3564,7 @@ impl Tascad {
             })
             .ok(),
             plotstyle_panel_baseline: None,
-            // Color scheme (default: Tascad Light)
+            // Color scheme (default: Tas CAD Light)
             active_theme: crate::ui::style::studio_theme::tascad_light(),
             ui_theme: config::UiThemeConfig::default(),
             theme_color_inputs: config::UiThemePalette::default().hex_values(),

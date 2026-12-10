@@ -107,7 +107,7 @@ fn set_panel_pallet_icons(&mut self, entries: &[PalletIcon { panel_id: String, i
 
 ## Verification
 
-- WSL `cargo check -p Tascad` + the new dock test.
+- WSL `cargo check -p Tas CAD` + the new dock test.
 - Windows release build from the same branch, then the `firetest-ocsgui`
   skill: `state plugin_panels` before/after menu toggles prove presence
   (`on_screen`/`location`/`visible`) exactly like host-owned panels.

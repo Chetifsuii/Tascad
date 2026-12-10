@@ -1,4 +1,4 @@
-//! Tascad UI label translation benchmark.
+//! Tas CAD UI label translation benchmark.
 //!
 //! Every `t!` call resolves a source string to a catalog id (memoized since
 //! `14ca1b07a`) and then renders that id through Fluent, which walks the

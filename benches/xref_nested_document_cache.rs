@@ -1,4 +1,4 @@
-//! Tascad nested-xref document cache benchmark suite.
+//! Tas CAD nested-xref document cache benchmark suite.
 //!
 //! Full deep clone vs `Arc` sharing.
 //!

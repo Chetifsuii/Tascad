@@ -2,8 +2,8 @@
   <a href="../../README.md">English</a> · <a href="README.bg.md">Български</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.cs.md">Čeština</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.fr.md">Français</a> · <a href="README.fi.md">Suomi</a> · <a href="README.de.md">Deutsch</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.hu.md">Magyar</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.lo.md">ລາວ</a> · <a href="README.pl.md">Polski</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a> · <a href="README.uz.md">Özbekça</a>
 </p>
 
-<p align="center"><img src="../../assets/logo.svg" width="112" alt="Logotipo do Tascad"></p>
-<h1 align="center">Tascad</h1>
+<p align="center"><img src="../../assets/logo.svg" width="112" alt="Logotipo do Tas CAD"></p>
+<h1 align="center">Tas CAD</h1>
 <p align="center">Desenho 2D e modelagem 3D de código aberto para desktop e web, desenvolvido em Rust.</p>
 
 <p align="center">
@@ -19,11 +19,11 @@
   <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Participar da discussão</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Área de trabalho do Tascad" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Área de trabalho do Tas CAD" width="100%"></p>
 
 ## Visão geral
 
-Tascad é um aplicativo multiplataforma para desenho técnico, trabalho com layouts e modelagem de sólidos. Ele lê e grava desenhos DWG e DXF nativamente, com um núcleo de edição compartilhado entre as versões desktop e web.
+Tas CAD é um aplicativo multiplataforma para desenho técnico, trabalho com layouts e modelagem de sólidos. Ele lê e grava desenhos DWG e DXF nativamente, com um núcleo de edição compartilhado entre as versões desktop e web.
 
 O projeto está em desenvolvimento ativo. Mantenha cópias de segurança de desenhos de produção importantes e relate problemas reproduzíveis pelo [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
@@ -36,7 +36,7 @@ O projeto está em desenvolvimento ativo. Mantenha cópias de segurança de dese
 - **Renderização por GPU** — viewports 2D e 3D aceleradas por `wgpu`, com câmeras ortográfica e em perspectiva.
 - **Fluxos extensíveis** — plugins nativos, scripts de comandos, conversão sem interface e API de automação JSON baseada em linhas.
 
-<p align="center"><img src="../../site/modeling.png" alt="Modelo 3D no Tascad" width="100%"></p>
+<p align="center"><img src="../../site/modeling.png" alt="Modelo 3D no Tas CAD" width="100%"></p>
 
 ## Fluxos de arquivos
 
@@ -91,7 +91,7 @@ O aplicativo possui assinatura ad hoc, mas atualmente não é notarizado pela Ap
 
 ## Idiomas
 
-Tascad pode seguir o idioma do sistema ou usar um destes 23 idiomas de interface:
+Tas CAD pode seguir o idioma do sistema ou usar um destes 23 idiomas de interface:
 
 > Árabe · Português do Brasil · Búlgaro · Tcheco · Holandês · Inglês · Finlandês · Francês · Alemão · Grego · Hindi · Húngaro · Italiano · Japonês · Coreano · Laosiano · Polonês · Russo · Chinês simplificado · Espanhol · Chinês tradicional · Turco · Vietnamita
 
@@ -121,10 +121,10 @@ Depois compile:
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-O binário resultante é gravado em `target/release/Tascad` (`Tascad.exe` no Windows).
+O binário resultante é gravado em `target/release/Tascad` (`TasCAD.exe` no Windows).
 
 ### Web
 
@@ -146,10 +146,10 @@ trunk serve
 O binário desktop oferece conversão única e um servidor persistente sem interface:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 O servidor troca um objeto JSON por linha pela entrada/saída padrão ou por um socket TCP local. Consulte o [guia de automação](../automation/README.md).
@@ -183,14 +183,14 @@ Relatos de erros, pull requests focados, traduções, melhorias na documentaçã
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="Estrelas e downloads de versões do Tascad" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="Estrelas e downloads de versões do Tas CAD" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
 ## Apoie o projeto
 
-Se o Tascad ajuda no seu trabalho, apoie o desenvolvimento contínuo pelo [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) ou [Patreon](https://www.patreon.com/Chetifsuii).
+Se o Tas CAD ajuda no seu trabalho, apoie o desenvolvimento contínuo pelo [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) ou [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## Licença
 
-Tascad é distribuído sob a [Licença Pública Geral GNU v3.0](../../LICENSE).
+Tas CAD é distribuído sob a [Licença Pública Geral GNU v3.0](../../LICENSE).

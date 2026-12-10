@@ -1,4 +1,4 @@
-//! Tascad COMMANDS benchmark suite (`harness = false`).
+//! Tas CAD COMMANDS benchmark suite (`harness = false`).
 //! Currently: EXPLODE (geometry pipeline + scene apply).
 
 #[path = "support/harness.rs"]
@@ -412,7 +412,7 @@ fn bench_flatten_scene_apply(runner: &mut BenchmarkRunner) {
 }
 
 fn main() {
-    println!("\nInitializing Tascad Command Benchmarks...");
+    println!("\nInitializing Tas CAD Command Benchmarks...");
     let mut runner = BenchmarkRunner::new(
         format!("{:^120}", "TASCAD COMMAND BENCHMARK REPORT"),
         "cad_command_metrics.json",

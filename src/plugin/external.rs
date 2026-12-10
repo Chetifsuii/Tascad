@@ -96,7 +96,7 @@ pub fn plugins_dir() -> Option<PathBuf> {
         p
     };
     let mut p = base;
-    p.push("Tascad");
+    p.push("Tas CAD");
     p.push("plugins");
     Some(p)
 }
@@ -1044,7 +1044,7 @@ acadrust_source = "git+https://github.com/HakanSeven12/opencadcodec.git?rev=0908
 
     /// Integration smoke test for the out-of-process plugin path.
     /// Set `OCS_TEST_PLUGIN` to the built cdylib path and make sure the
-    /// `Tascad` binary is built; the test uses it as the runner host.
+    /// `Tas CAD` binary is built; the test uses it as the runner host.
     #[test]
     fn with_manager_reentry_survives_the_first_write_boundary() {
         // The FIRST-WRITE-BOUNDARY hang class (v13 AppHangB1, the consumer's

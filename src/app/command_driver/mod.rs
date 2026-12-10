@@ -8,7 +8,7 @@
 //!
 //! # Handler signature rule (T5)
 //!
-//! Router arms stay thin: each forwards to a `handle_*` method on `Tascad`.
+//! Router arms stay thin: each forwards to a `handle_*` method on `Tas CAD`.
 //! - Payloads with **3 or fewer fields** are destructured at the router and passed
 //!   as individual arguments.
 //! - **Wide payloads** (more than 3 fields) are passed whole via

@@ -1,6 +1,6 @@
 # Entity tessellation paths
 
-How each opencadcodec `EntityType` becomes drawable geometry in Tascad.
+How each opencadcodec `EntityType` becomes drawable geometry in Tas CAD.
 
 There are **three ways** an entity gets there, and they must not be conflated:
 

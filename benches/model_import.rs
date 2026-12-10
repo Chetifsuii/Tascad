@@ -1,4 +1,4 @@
-//! Tascad model import benchmark suite.
+//! Tas CAD model import benchmark suite.
 //!
 //! STEP, IGES and SAT imports read and parse the model off the UI thread and
 //! place it when the result arrives. This measures both halves through the

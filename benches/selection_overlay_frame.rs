@@ -1,4 +1,4 @@
-//! Tascad selection overlay frame benchmark suite.
+//! Tas CAD selection overlay frame benchmark suite.
 //!
 //! Times one static overlay layer two ways over the same fixture: rebuilding
 //! the constraint-glyph pills into a fresh frame every frame (the pre-cache

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center"><img src="../../assets/logo.svg" width="112" alt="Tascadn logo"></p>
-<h1 align="center">Tascad</h1>
+<h1 align="center">Tas CAD</h1>
 <p align="center">Avoimen lähdekoodin 2D-piirtäminen ja 3D-mallinnus työpöydälle ja verkkoon, toteutettu Rustilla.</p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 ## Yleiskatsaus
 
-Tascad on monialustainen sovellus tekniseen piirtämiseen, asettelutyöhön ja solidimallinnukseen. Se lukee ja kirjoittaa DWG- ja DXF-piirustuksia suoraan, ja työpöytä- sekä selainversiot käyttävät samaa muokkausydintä.
+Tas CAD on monialustainen sovellus tekniseen piirtämiseen, asettelutyöhön ja solidimallinnukseen. Se lukee ja kirjoittaa DWG- ja DXF-piirustuksia suoraan, ja työpöytä- sekä selainversiot käyttävät samaa muokkausydintä.
 
 Projektia kehitetään aktiivisesti. Säilytä tärkeistä tuotantopiirustuksista varmuuskopiot ja ilmoita toistettavista ongelmista [GitHub Issuesissa](https://github.com/Chetifsuii/Tascad/issues).
 
@@ -91,7 +91,7 @@ Sovellus on allekirjoitettu ad hoc -allekirjoituksella, mutta Apple ei ole täll
 
 ## Kielet
 
-Tascad voi seurata järjestelmän kieltä tai käyttää jotakin näistä 23 käyttöliittymäkielestä:
+Tas CAD voi seurata järjestelmän kieltä tai käyttää jotakin näistä 23 käyttöliittymäkielestä:
 
 > Arabia · Brasilianportugali · Bulgaria · Tšekki · Hollanti · Englanti · Suomi · Ranska · Saksa · Kreikka · Hindi · Unkari · Italia · Japani · Korea · Lao · Puola · Venäjä · Yksinkertaistettu kiina · Espanja · Perinteinen kiina · Turkki · Vietnam
 
@@ -121,10 +121,10 @@ Käännä sitten:
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-Tuloksena syntyvä ohjelmatiedosto kirjoitetaan polkuun `target/release/Tascad` (Windowsissa `Tascad.exe`).
+Tuloksena syntyvä ohjelmatiedosto kirjoitetaan polkuun `target/release/Tascad` (Windowsissa `TasCAD.exe`).
 
 ### Web
 
@@ -146,10 +146,10 @@ trunk serve
 Työpöytäohjelma tukee kertaluonteista muunnosta ja pysyvää käyttöliittymätöntä palvelinta:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 Palvelin vaihtaa yhden JSON-objektin riviä kohti vakiotulon/-lähdön tai paikallisen TCP-pistokkeen kautta. Katso [automaatio-opas](../automation/README.md).
@@ -189,7 +189,7 @@ Virheraportit, rajatut pull requestit, käännökset, dokumentaatioparannukset j
 
 ## Tue projektia
 
-Jos Tascad auttaa työssäsi, tue jatkokehitystä [GitHub Sponsorsin](https://github.com/sponsors/Chetifsuii) tai [Patreonin](https://www.patreon.com/Chetifsuii) kautta.
+Jos Tas CAD auttaa työssäsi, tue jatkokehitystä [GitHub Sponsorsin](https://github.com/sponsors/Chetifsuii) tai [Patreonin](https://www.patreon.com/Chetifsuii) kautta.
 
 ## Lisenssi
 

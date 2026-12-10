@@ -1,6 +1,6 @@
 # Translating
 
-Tascad's interface texts are kept in [Fluent](https://projectfluent.org/) (`.ftl`) files, one per language, under [`locales/`](https://github.com/Chetifsuii/Tascad/tree/main/locales) in the repository:
+Tas CAD's interface texts are kept in [Fluent](https://projectfluent.org/) (`.ftl`) files, one per language, under [`locales/`](https://github.com/Chetifsuii/Tascad/tree/main/locales) in the repository:
 
 ```text
 locales/en-US/tascad.ftl   the source catalog, in English

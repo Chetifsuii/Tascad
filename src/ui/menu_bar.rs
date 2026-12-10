@@ -699,7 +699,7 @@ const MENUS: &[(&str, &[Entry])] = &[
             Cmd("Send Feedback", "FEEDBACK", ""),
             Sep,
             Cmd("Check for Updates...", "CHECKFORUPDATES", ""),
-            Cmd("About Tascad", "ABOUT", ""),
+            Cmd("About Tas CAD", "ABOUT", ""),
         ],
     ),
 ];

@@ -1,4 +1,4 @@
-//! Tascad dynamic block visibility-state switch benchmark.
+//! Tas CAD dynamic block visibility-state switch benchmark.
 //!
 //! Measures switching a dynamic block's visibility state followed by the
 //! next-frame `Scene::entity_wires()` rebuild on a large drawing.

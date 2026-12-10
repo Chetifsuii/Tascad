@@ -256,7 +256,7 @@ fn build_3d_solid_scene_fixture() -> (Scene, Mat4, DVec3, Rectangle, Vec<ScreenP
 
 fn main() {
     let mut runner = BenchmarkRunner::new(
-        "Tascad 2D/3D Spatial Indexing & Hit-Testing Benchmark",
+        "Tas CAD 2D/3D Spatial Indexing & Hit-Testing Benchmark",
         "spatial_index_metrics.json",
     );
 

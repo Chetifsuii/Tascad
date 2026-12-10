@@ -5107,7 +5107,7 @@ impl crate::scene::model::object::PropSection {
     /// `pub` so the external `cargo bench` harness
     /// (`benches/properties_selection_aggregation.rs`, a separate crate) can
     /// time the real selection-rebuild aggregation entry. The
-    /// `app::properties` module is private and `Tascad` itself is
+    /// `app::properties` module is private and `Tas CAD` itself is
     /// `pub(super)`, so neither the free `aggregate_sections` function nor an
     /// inherent app method is reachable externally; this bridge rides on the
     /// publicly reachable `PropSection` type instead (`#[doc(hidden)]` so it

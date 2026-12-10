@@ -1,4 +1,4 @@
-//! Tascad dependency-index rebuild benchmark.
+//! Tas CAD dependency-index rebuild benchmark.
 //!
 //! Any edit that can move an entity between style targets (add, erase, paste,
 //! undo, a layer or style change) drops `Scene`'s dependency index, and the

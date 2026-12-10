@@ -1,4 +1,4 @@
-//! Loopback REST channel hosted by the GUI process. `Tascad.exe
+//! Loopback REST channel hosted by the GUI process. `TasCAD.exe
 //! "<file>" --http <port>` boots the normal editor AND serves this bridge, so
 //! a client gets the full REST surface of `--http` — create, move, plot,
 //! query, everything the headless server does — aimed at the drawing the
@@ -64,7 +64,7 @@ fn listen(
 ) -> std::io::Result<()> {
     let listener = TcpListener::bind(("127.0.0.1", port))?;
     bound_port.store(listener.local_addr()?.port(), Ordering::SeqCst);
-    eprintln!("Tascad GUI REST listening on http://127.0.0.1:{port}/api/v1");
+    eprintln!("Tas CAD GUI REST listening on http://127.0.0.1:{port}/api/v1");
     rest::announce_token();
     // Independent workers: a `getpoint` or `user_select` request stays
     // open until the person answers, and must not block the other reads

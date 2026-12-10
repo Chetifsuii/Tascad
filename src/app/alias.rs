@@ -184,7 +184,7 @@ pub(super) fn to_pgp(map: &FxHashMap<String, String>) -> String {
     let mut rows: Vec<(&String, &String)> = map.iter().collect();
     rows.sort_by(|a, b| a.0.cmp(b.0));
     let mut out = String::from(
-        "; Tascad command aliases.\n\
+        "; Tas CAD command aliases.\n\
          ; Format:  ALIAS,*COMMAND   (lines starting with ';' are comments)\n\
          ; Edit here or via the ALIASEDIT command. One alias per line.\n\n",
     );

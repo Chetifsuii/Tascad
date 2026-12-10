@@ -1,4 +1,4 @@
-//! Tascad's own subassembly packages, built in code and written to the user's
+//! Tas CAD's own subassembly packages, built in code and written to the user's
 //! documents so that the host application finds them by the path the drawing names.
 
 use document::classes::civil::pkt::{
@@ -8,11 +8,11 @@ use document::classes::civil::pkt::{
 use document::classes::civil::PktSource;
 
 /// The folder under the user's documents that holds the packages.
-const FOLDER: [&str; 2] = ["Tascad", "Subassemblies"];
+const FOLDER: [&str; 2] = ["Tas CAD", "Subassemblies"];
 
 /// One package of a road's half section.
 fn package(name: &str, description: &str, parameters: Vec<pkt::PktParameter>, acts: Vec<pkt::PktActivity>) -> PktPackage {
-    let mut p = PktPackage::new_package(name, &new_part_name(&format!("Tascad {name} 1")));
+    let mut p = PktPackage::new_package(name, &new_part_name(&format!("Tas CAD {name} 1")));
     p.description = description.into();
     p.parameters = parameters;
     (p.flowchart, p.start) = chain(acts);
@@ -101,7 +101,7 @@ mod tests {
     #[test]
     fn names_the_written_folder_under_the_profile() {
         let home = Path::new("/home/u");
-        assert_eq!(host_path(&home.join("OneDrive/Documents/Tascad/Subassemblies/OCSRoad.pkt"), Some(home)), "%USERPROFILE%\\OneDrive\\Documents\\Tascad\\Subassemblies\\OCSRoad.pkt");
+        assert_eq!(host_path(&home.join("OneDrive/Documents/Tascad/Subassemblies/OCSRoad.pkt"), Some(home)), "%USERPROFILE%\\OneDrive\\Documents\\Tas CAD\\Subassemblies\\OCSRoad.pkt");
         assert_eq!(host_path(Path::new("/data/docs/OCSRoad.pkt"), Some(home)), "\\data\\docs\\OCSRoad.pkt");
     }
 }

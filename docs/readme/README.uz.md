@@ -25,10 +25,10 @@
 </p>
 
 <p align="center">
-  <img src="../../assets/logo.svg" width="112" alt="Tascad logotipi">
+  <img src="../../assets/logo.svg" width="112" alt="Tas CAD logotipi">
 </p>
 
-<h1 align="center">Tascad</h1>
+<h1 align="center">Tas CAD</h1>
 
 <p align="center">
   Rust tilida yaratilgan, kompyuter va veb uçun oçiq kodli 2D çizmaçilik va 3D modellaştiriş dasturi.
@@ -50,12 +50,12 @@
 </p>
 
 <p align="center">
-  <img src="../../site/workspace.png" alt="Tascad işçi maydoni" width="100%">
+  <img src="../../site/workspace.png" alt="Tas CAD işçi maydoni" width="100%">
 </p>
 
 ## Umumiy ma’lumot
 
-Tascad — texnik çizmaçilik, maket tuziş va qattiq jismli modellaştiriş uçun kross-platforma dastur. U DWG va DXF çizmalarini töğridan-töğri öqiydi hamda yozadi; kompyuter va brauzer versiyalari bitta umumiy tahrirlaş yadrosidan foydalanadi.
+Tas CAD — texnik çizmaçilik, maket tuziş va qattiq jismli modellaştiriş uçun kross-platforma dastur. U DWG va DXF çizmalarini töğridan-töğri öqiydi hamda yozadi; kompyuter va brauzer versiyalari bitta umumiy tahrirlaş yadrosidan foydalanadi.
 
 Loyiha faol işlab çiqiş bosqiçida. Muhim işlab çiqariş çizmalarining zaxira nusxalarini saqlang va takrorlanadigan muammolar haqida [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) orqali xabar bering.
 
@@ -69,7 +69,7 @@ Loyiha faol işlab çiqiş bosqiçida. Muhim işlab çiqariş çizmalarining zax
 - **Kengaytiriluvçan iş jarayonlari** — mahalliy plaginlar, buyruq skriptlari, interfeyssiz konvertatsiya va satrga asoslangan JSON avtomatlaştiriş API si.
 
 <p align="center">
-  <img src="../../site/modeling.png" alt="Tascad dagi 3D model" width="100%">
+  <img src="../../site/modeling.png" alt="Tas CAD dagi 3D model" width="100%">
 </p>
 
 ## Fayllar bilan işlaş
@@ -151,7 +151,7 @@ Ilova ad-hoc tarzda imzolangan, ammo hozirça Apple tomonidan notarial tasdiqlan
 
 ## Tillar
 
-Tascad tizim tiliga amal qilişi yoki quyidagi 24 ta interfeys tilidan istalgan birida işlaşi mumkin:
+Tas CAD tizim tiliga amal qilişi yoki quyidagi 24 ta interfeys tilidan istalgan birida işlaşi mumkin:
 
 > Arab · Bolgar · Çex · Fin · Fransuz · Golland · Grek · Hind · Ingliz · Ispan · Italyan · Koreys · Laos · Nemis · Özbek · Polyak · Portugal (Braziliya) · Rus · Soddalaştirilgan Xitoy · An’anaviy Xitoy · Turk · Venger · Vyetnam · Yapon
 
@@ -181,10 +181,10 @@ Söngra yiğing va işga tuşiring:
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-Tayyor binar fayl `target/release/Tascad` (Windows da `Tascad.exe`) manziliga yoziladi.
+Tayyor binar fayl `target/release/Tascad` (Windows da `TasCAD.exe`) manziliga yoziladi.
 
 ### Veb
 
@@ -206,14 +206,14 @@ trunk serve
 Kompyuter binar fayli bir martalik konvertatsiyani, doimiy interfeyssiz serverni va AI ilovalari uçun mijozdan mustaqil MCP nuqtasini qöllab-quvvatlaydi:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --export input-r12.dxf output.dwg --target-version R14
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --export input-r12.dxf output.dwg --target-version R14
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
-Avtomatlaştiriş serveri standart kiritiş/çiqariş yoki mahalliy TCP soketi orqali har satrda bitta JSON obyekti almaşadi. Mustaqil MCP nuqtasi jonli kompyuter muharririni ayni vositalar orqali har qanday mos mijozga taqdim etadi. Uning `audit` va `save_verified` amallari aniq DWG/DXF maqsadli versiyasini, yöqotişli yozuvlarni va xom DXF tutqiç havolalarini tekşiradi, natijani qayta oçadi, semantik manifestni taqqoslaydi va SHA-256 xeşini qaytaradi. Mijozni ulaş uçun uni `Tascad --mcp` ni işga tuşiradigan qilib sozlang. Batafsil ma’lumot uçun [MCP boşqaruv qöllanmasiga](../../docs/automation/README.md) qarang.
+Avtomatlaştiriş serveri standart kiritiş/çiqariş yoki mahalliy TCP soketi orqali har satrda bitta JSON obyekti almaşadi. Mustaqil MCP nuqtasi jonli kompyuter muharririni ayni vositalar orqali har qanday mos mijozga taqdim etadi. Uning `audit` va `save_verified` amallari aniq DWG/DXF maqsadli versiyasini, yöqotişli yozuvlarni va xom DXF tutqiç havolalarini tekşiradi, natijani qayta oçadi, semantik manifestni taqqoslaydi va SHA-256 xeşini qaytaradi. Mijozni ulaş uçun uni `Tas CAD --mcp` ni işga tuşiradigan qilib sozlang. Batafsil ma’lumot uçun [MCP boşqaruv qöllanmasiga](../../docs/automation/README.md) qarang.
 
 ## Plaginlar
 
@@ -248,7 +248,7 @@ Ilova tarjimalari `locales/*/tascad.ftl` fayllarida saqlanadi; manba yorliqlari 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="Tascad yulduzçalar tarixi" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="Tas CAD yulduzçalar tarixi" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
@@ -258,14 +258,14 @@ Ilova tarjimalari `locales/*/tascad.ftl` fayllarida saqlanadi; manba yorliqlari 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/download-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/download-history-light.svg">
-    <img alt="Tascad reliz yuklab olişlari tarixi" src="https://www.tascad.com/download-history-light.svg">
+    <img alt="Tas CAD reliz yuklab olişlari tarixi" src="https://www.tascad.com/download-history-light.svg">
   </picture>
 </a>
 
 ## Loyihani qöllab-quvvatlaş
 
-Agar Tascad işingizda yordam bersa, [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) yoki [Patreon](https://www.patreon.com/Chetifsuii) orqali loyiha rivojini qöllab-quvvatlang.
+Agar Tas CAD işingizda yordam bersa, [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) yoki [Patreon](https://www.patreon.com/Chetifsuii) orqali loyiha rivojini qöllab-quvvatlang.
 
 ## Litsenziya
 
-Tascad [GNU General Public License v3.0](../../LICENSE) litsenziyasi ostida tarqatiladi.
+Tas CAD [GNU General Public License v3.0](../../LICENSE) litsenziyasi ostida tarqatiladi.

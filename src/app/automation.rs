@@ -1,4 +1,4 @@
-//! Headless automation server (`Tascad --serve`).
+//! Headless automation server (`Tas CAD --serve`).
 //!
 //! Drives the app without a GUI over a line-based JSON protocol: one request
 //! object per line on stdin, one response object per line on stdout. State (the
@@ -202,7 +202,7 @@ fn serve_socket_with_idle(
     };
     let bound = listener.local_addr().map(|a| a.port()).unwrap_or(port);
     bound_port.store(bound, std::sync::atomic::Ordering::SeqCst);
-    eprintln!("Tascad --serve listening on 127.0.0.1:{bound}");
+    eprintln!("Tas CAD --serve listening on 127.0.0.1:{bound}");
     crate::rest::announce_token();
     for stream in listener.incoming().flatten() {
         let _ = stream.set_read_timeout(Some(idle));

@@ -42,7 +42,7 @@ pub fn gui_config() -> GuiConfig {
     GUI_CONFIG.get().cloned().unwrap_or_default()
 }
 
-/// The Tascad config directory (not created). `None` when the platform
+/// The Tas CAD config directory (not created). `None` when the platform
 /// config base can't be resolved (e.g. no `HOME`). Callers `join` their own
 /// file name onto it and `create_dir_all` its parent before writing.
 #[cfg(not(target_arch = "wasm32"))]
@@ -71,7 +71,7 @@ pub fn config_dir() -> Option<PathBuf> {
         p
     };
     let mut p = base;
-    p.push("Tascad");
+    p.push("Tas CAD");
     Some(p)
 }
 

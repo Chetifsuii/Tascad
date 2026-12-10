@@ -82,7 +82,7 @@ pub enum TrackingKind {
     PlusZ,
     MinusZ,
 }
-/// Every OSNAP mode — mirrors the Tascad list.
+/// Every OSNAP mode — mirrors the Tas CAD list.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum SnapType {
     Endpoint,

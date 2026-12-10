@@ -1,4 +1,4 @@
-//! Tascad grid overlay rebuild benchmark suite.
+//! Tas CAD grid overlay rebuild benchmark suite.
 //!
 //! `grid_segments` rebuild cost on the camera-motion hot path.
 //!

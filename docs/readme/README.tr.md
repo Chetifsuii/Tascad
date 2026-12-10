@@ -2,9 +2,9 @@
   <a href="../../README.md">English</a> · <a href="README.bg.md">Български</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.cs.md">Čeština</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.fr.md">Français</a> · <a href="README.fi.md">Suomi</a> · <a href="README.de.md">Deutsch</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.hu.md">Magyar</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.lo.md">ລາວ</a> · <a href="README.pl.md">Polski</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a> · <a href="README.uz.md">Özbekça</a>
 </p>
 
-<p align="center"><img src="../../assets/logo.svg" width="112" alt="Tascad logosu"></p>
+<p align="center"><img src="../../assets/logo.svg" width="112" alt="Tas CAD logosu"></p>
 
-<h1 align="center">Tascad</h1>
+<h1 align="center">Tas CAD</h1>
 
 <p align="center">Rust ile geliştirilen, masaüstü ve web için açık kaynaklı 2B çizim ve 3B modelleme uygulaması.</p>
 
@@ -21,11 +21,11 @@
   <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Tartışmalara katıl</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Tascad çalışma alanı" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Tas CAD çalışma alanı" width="100%"></p>
 
 ## Genel bakış
 
-Tascad; teknik çizim, pafta düzenleme ve katı modelleme için platformlar arası bir uygulamadır. DWG ve DXF çizimlerini doğrudan okur ve yazar; masaüstü ile tarayıcı sürümleri aynı düzenleme çekirdeğini paylaşır.
+Tas CAD; teknik çizim, pafta düzenleme ve katı modelleme için platformlar arası bir uygulamadır. DWG ve DXF çizimlerini doğrudan okur ve yazar; masaüstü ile tarayıcı sürümleri aynı düzenleme çekirdeğini paylaşır.
 
 Proje aktif olarak geliştirilmektedir. Önemli üretim çizimlerinin yedeklerini saklayın ve tekrarlanabilir sorunları [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) üzerinden bildirin.
 
@@ -38,7 +38,7 @@ Proje aktif olarak geliştirilmektedir. Önemli üretim çizimlerinin yedeklerin
 - **GPU ile görüntüleme** — `wgpu` üzerinden hızlandırılmış 2B ve 3B görünüm pencereleri; ortografik ve perspektif kameralar.
 - **Genişletilebilir iş akışları** — yerel eklentiler, komut betikleri, arayüzsüz dönüştürme ve satır tabanlı JSON otomasyon API'si.
 
-<p align="center"><img src="../../site/modeling.png" alt="Tascad içinde 3B model" width="100%"></p>
+<p align="center"><img src="../../site/modeling.png" alt="Tas CAD içinde 3B model" width="100%"></p>
 
 ## Dosya iş akışları
 
@@ -93,7 +93,7 @@ Uygulama geçici imzaya sahiptir ancak şu anda Apple tarafından noterlenmemiş
 
 ## Diller
 
-Tascad sistem dilini izleyebilir veya şu 23 arayüz dilinden birini kullanabilir:
+Tas CAD sistem dilini izleyebilir veya şu 23 arayüz dilinden birini kullanabilir:
 
 > Arapça · Brezilya Portekizcesi · Bulgarca · Çekçe · Felemenkçe · İngilizce · Fince · Fransızca · Almanca · Yunanca · Hintçe · Macarca · İtalyanca · Japonca · Korece · Laoca · Lehçe · Rusça · Basitleştirilmiş Çince · İspanyolca · Geleneksel Çince · Türkçe · Vietnamca
 
@@ -123,10 +123,10 @@ Ardından derleyin:
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-Oluşturulan ikili dosya `target/release/Tascad` konumuna yazılır (Windows'ta `Tascad.exe`).
+Oluşturulan ikili dosya `target/release/Tascad` konumuna yazılır (Windows'ta `TasCAD.exe`).
 
 ### Web
 
@@ -148,10 +148,10 @@ trunk serve
 Masaüstü ikili dosyası tek seferlik dönüştürmeyi ve kalıcı arayüzsüz sunucuyu destekler:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 Sunucu standart giriş/çıkış veya yerel TCP soketi üzerinden satır başına bir JSON nesnesi alışverişi yapar. [Otomasyon kılavuzuna](../automation/README.md) bakın.
@@ -185,14 +185,14 @@ Hata bildirimleri, odaklı pull request'ler, çeviriler, belge iyileştirmeleri 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="Tascad yıldızları ve sürüm indirmeleri" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="Tas CAD yıldızları ve sürüm indirmeleri" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
 ## Projeyi destekleyin
 
-Tascad işinize yardımcı oluyorsa geliştirmeyi [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) veya [Patreon](https://www.patreon.com/Chetifsuii) üzerinden destekleyin.
+Tas CAD işinize yardımcı oluyorsa geliştirmeyi [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) veya [Patreon](https://www.patreon.com/Chetifsuii) üzerinden destekleyin.
 
 ## Lisans
 
-Tascad, [GNU Genel Kamu Lisansı v3.0](../../LICENSE) kapsamında dağıtılır.
+Tas CAD, [GNU Genel Kamu Lisansı v3.0](../../LICENSE) kapsamında dağıtılır.

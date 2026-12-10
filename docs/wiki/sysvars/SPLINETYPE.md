@@ -10,4 +10,4 @@ related: SPLINESEGS, PEDIT
 Any whole number is accepted.
 
 ## Notes
-- Stored with the drawing; it does not change anything in Tascad yet. The Fit/Smooth row of the Properties panel lets you choose Quadratic or Cubic directly.
+- Stored with the drawing; it does not change anything in Tas CAD yet. The Fit/Smooth row of the Properties panel lets you choose Quadratic or Cubic directly.

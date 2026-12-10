@@ -79,7 +79,7 @@ fn deliver_or_launch(files: &[String]) {
         }
         Ok(_) => {}
         Err(err) => {
-            eprintln!("Tascad launcher: failed to launch the GUI: {err}");
+            eprintln!("Tas CAD launcher: failed to launch the GUI: {err}");
         }
     }
     reassert_accessory_policy();
@@ -169,7 +169,7 @@ fn main() {
         let error = std::process::Command::new(real_binary_path())
             .args(args)
             .exec();
-        eprintln!("Tascad launcher: failed to execute the application: {error}");
+        eprintln!("Tas CAD launcher: failed to execute the application: {error}");
         std::process::exit(1);
     }
 

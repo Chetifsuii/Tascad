@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Tascad
-Exec=Tascad %F
+Name=Tas CAD
+Exec=TasCAD %F
 Icon=io.github.Chetifsuii.Tascad
 Terminal=false
 Type=Application

@@ -1,4 +1,4 @@
-//! Tascad post-edit overlay interaction candidate benchmark suite.
+//! Tas CAD post-edit overlay interaction candidate benchmark suite.
 //!
 //! After any geometry edit, `geometry_epoch` advances while the large
 //! resident interaction index is kept as an immutable base plus a small

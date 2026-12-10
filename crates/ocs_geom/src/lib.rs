@@ -1,4 +1,4 @@
-//! Tascad's 2D curve algebra and the 3D space a curve lives in, taken
+//! Tas CAD's 2D curve algebra and the 3D space a curve lives in, taken
 //! from opencadkernel when its B-rep layer went to Solidcore.
 //!
 //! ```text

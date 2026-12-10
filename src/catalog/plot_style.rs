@@ -427,7 +427,7 @@ pub(crate) fn parse_external_table(
     Ok(table)
 }
 
-/// Where Tascad finds plot style tables: on disk, in this session's
+/// Where Tas CAD finds plot style tables: on disk, in this session's
 /// registry, and among the shipped ones.
 pub trait PlotStyleTableExt: Sized {
     fn load(path: &Path) -> Result<Self, String>;

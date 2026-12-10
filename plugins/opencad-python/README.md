@@ -1,6 +1,6 @@
 # opencad-python
 
-Python scripting for Tascad, shipped as a bundled first-party plugin. Embeds
+Python scripting for Tas CAD, shipped as a bundled first-party plugin. Embeds
 [RustPython](https://github.com/RustPython/RustPython) and exposes an `ocs`
 module wrapping `HostApi`, so `PY_`-prefixed commands can run Python against
 the open document.

@@ -1,4 +1,4 @@
-//! High-performance text search and replacement operations for Tascad.
+//! High-performance text search and replacement operations for Tas CAD.
 //!
 //! Provides headless, control-bridge, and MCP-accessible text querying and batch
 //! replacement across Text, MText, Dimension, AttributeDefinition, and Insert entities.

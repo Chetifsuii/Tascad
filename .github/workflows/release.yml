@@ -98,7 +98,7 @@ jobs:
           mkdir -p AppDir/usr/share/applications
           mkdir -p AppDir/usr/share/icons/hicolor/256x256/apps
           mkdir -p AppDir/usr/share/metainfo
-          cp target/release/Tascad AppDir/usr/bin/Tascad
+          cp target/release/TasCAD AppDir/usr/bin/TasCAD
           cp packaging/Tascad.desktop AppDir/usr/share/applications/io.github.Chetifsuii.Tascad.desktop
           cp packaging/io.github.Chetifsuii.Tascad.metainfo.xml AppDir/usr/share/metainfo/
           rsvg-convert -w 256 -h 256 assets/logo.svg \
@@ -150,7 +150,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ASSET=Tascad-${{ env.RELEASE_TAG }}-linux-${{ matrix.arch }}.AppImage
+          ASSET=TasCAD-${{ env.RELEASE_TAG }}-linux-${{ matrix.arch }}.AppImage
           FILES=("$ASSET")
           [ -f "$ASSET.zsync" ] && FILES+=("$ASSET.zsync")
           gh release upload ${{ env.RELEASE_TAG }} "${FILES[@]}" --clobber --repo ${{ github.repository }}
@@ -303,7 +303,7 @@ jobs:
           cargo build --locked --release --target ${{ matrix.target }} -p dwg-thumbnailer-win
           # Later steps read the build from the host layout.
           mkdir -p target/release
-          cp target/${{ matrix.target }}/release/Tascad.exe target/release/
+          cp target/${{ matrix.target }}/release/TasCAD.exe target/release/
           cp target/${{ matrix.target }}/release/dwg_thumbnailer_win.dll target/release/
 
       # Forks do not inherit repository secrets, so every signing step is
@@ -319,7 +319,7 @@ jobs:
           endpoint: ${{ secrets.AZURE_ENDPOINT }}
           signing-account-name: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           certificate-profile-name: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
-          files: ${{ github.workspace }}\target\release\Tascad.exe
+          files: ${{ github.workspace }}\target\release\TasCAD.exe
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
@@ -346,7 +346,7 @@ jobs:
           if (-not $signtool) { throw "signtool.exe not found in the Windows SDK" }
           & $signtool sign /fd SHA256 /tr https://timestamp.digicert.com /td SHA256 `
             /f (Join-Path $env:RUNNER_TEMP "signing.pfx") /p $env:WINDOWS_PFX_PASSWORD `
-            (Resolve-Path target\release\Tascad.exe).Path
+            (Resolve-Path target\release\TasCAD.exe).Path
           if ($LASTEXITCODE -ne 0) { throw "signtool failed for the executable" }
 
       - name: Note unsigned executable
@@ -365,7 +365,7 @@ jobs:
           $version = "${{ steps.version.outputs.msi }}"
           $candle = Join-Path $env:WIX "bin\candle.exe"
           $light  = Join-Path $env:WIX "bin\light.exe"
-          $exePath  = (Resolve-Path target\release\Tascad.exe).Path
+          $exePath  = (Resolve-Path target\release\TasCAD.exe).Path
           $iconPath = (Resolve-Path packaging\windows\AppIcon.ico).Path
           # GPL-3 license RTF shown on the installer's EULA page.
           $licensePath = (Resolve-Path packaging\windows\License.rtf).Path
@@ -377,7 +377,7 @@ jobs:
           # candle writes one .wixobj per source into this directory (the
           # trailing slash tells it -out is a folder, not a single file).
           $objDir   = Join-Path $PWD "packaging\windows\"
-          $msiPath  = Join-Path $PWD "Tascad.msi"
+          $msiPath  = Join-Path $PWD "TasCAD.msi"
           & $candle -arch ${{ matrix.wix_arch }} `
             "-dVersion=$version" `
             "-dSource=$exePath" `
@@ -404,7 +404,7 @@ jobs:
           endpoint: ${{ secrets.AZURE_ENDPOINT }}
           signing-account-name: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           certificate-profile-name: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
-          files: ${{ github.workspace }}\Tascad.msi
+          files: ${{ github.workspace }}\TasCAD.msi
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
@@ -421,7 +421,7 @@ jobs:
           if (-not $signtool) { throw "signtool.exe not found in the Windows SDK" }
           & $signtool sign /fd SHA256 /tr https://timestamp.digicert.com /td SHA256 `
             /f (Join-Path $env:RUNNER_TEMP "signing.pfx") /p $env:WINDOWS_PFX_PASSWORD `
-            (Resolve-Path Tascad.msi).Path
+            (Resolve-Path TasCAD.msi).Path
           if ($LASTEXITCODE -ne 0) { throw "signtool failed for the MSI" }
 
       - name: Note unsigned MSI
@@ -437,10 +437,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "${{ env.RELEASE_TAG }}"
-          $exe = "Tascad-$tag-windows-${{ matrix.arch }}-portable.exe"
-          $msi = "Tascad-$tag-windows-${{ matrix.arch }}-installer.msi"
-          Move-Item target\release\Tascad.exe $exe
-          Move-Item Tascad.msi $msi
+          $exe = "TasCAD-$tag-windows-${{ matrix.arch }}-portable.exe"
+          $msi = "TasCAD-$tag-windows-${{ matrix.arch }}-installer.msi"
+          Move-Item target\release\TasCAD.exe $exe
+          Move-Item TasCAD.msi $msi
           gh release upload $tag `
             $exe $msi `
             --clobber --repo ${{ github.repository }}
@@ -550,13 +550,13 @@ jobs:
 
       - name: Assemble .app bundle
         run: |
-          APP=Tascad.app
+          APP=TasCAD.app
           rm -rf "$APP"
           mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/PlugIns"
           # Finder opens the launcher, which relays files to the sibling GUI.
-          cp target/${{ matrix.target }}/release/ocs_launcher "$APP/Contents/MacOS/Tascad"
-          cp target/${{ matrix.target }}/release/Tascad "$APP/Contents/MacOS/Tascad-App"
-          chmod +x "$APP/Contents/MacOS/Tascad" "$APP/Contents/MacOS/Tascad-App"
+          cp target/${{ matrix.target }}/release/ocs_launcher "$APP/Contents/MacOS/TasCAD"
+          cp target/${{ matrix.target }}/release/TasCAD "$APP/Contents/MacOS/TasCAD-App"
+          chmod +x "$APP/Contents/MacOS/TasCAD" "$APP/Contents/MacOS/TasCAD-App"
           cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
           cp DWG.icns DXF.icns "$APP/Contents/Resources/"
           # First-party Python scripting plugin. It remains out of process and
@@ -582,15 +582,15 @@ jobs:
 
       - name: Ad-hoc code-sign the bundle
         run: |
-          codesign --force --sign - --timestamp=none Tascad.app/Contents/MacOS/Tascad-App
+          codesign --force --sign - --timestamp=none TasCAD.app/Contents/MacOS/TasCAD-App
           codesign --force --sign - --timestamp=none \
             --entitlements crates/dwg-thumbnailer/macos/entitlements.plist \
-            Tascad.app/Contents/PlugIns/DWGThumbnail.appex
-          codesign --force --sign - --timestamp=none Tascad.app
-          codesign --verify --deep --strict --verbose=2 Tascad.app
+            TasCAD.app/Contents/PlugIns/DWGThumbnail.appex
+          codesign --force --sign - --timestamp=none TasCAD.app
+          codesign --verify --deep --strict --verbose=2 TasCAD.app
           # --xml keeps newer codesign builds from prefixing text headers,
           # which made the entitlements parse fail with InvalidFileException.
-          codesign -d --entitlements - --xml Tascad.app/Contents/PlugIns/DWGThumbnail.appex \
+          codesign -d --entitlements - --xml TasCAD.app/Contents/PlugIns/DWGThumbnail.appex \
             | python3 -c 'import io, plistlib, sys; ent = plistlib.load(io.BytesIO(sys.stdin.buffer.read())); print("entitlements:", ent); assert ent.get("com.apple.security.app-sandbox") is True'
 
       # The check script comes from the workflow's own commit, so rebuilding
@@ -613,7 +613,7 @@ jobs:
           # Rosetta translates the Intel build on its first start, which
           # takes far longer than a native start.
           OCS_HANDSHAKE_TIMEOUT: ${{ matrix.arch == 'x86_64' && '180' || '10' }}
-        run: python3 ci-scripts/docs/automation/mcp_handshake.py Tascad.app/Contents/MacOS/Tascad
+        run: python3 ci-scripts/docs/automation/mcp_handshake.py TasCAD.app/Contents/MacOS/TasCAD
 
       # Stage the app beside an /Applications symlink so the mounted image
       # offers drag-to-install (#769), matching packaging/build_macos_signed.sh.
@@ -621,32 +621,32 @@ jobs:
         run: |
           rm -rf dmg-staging
           mkdir dmg-staging
-          cp -R Tascad.app dmg-staging/
+          cp -R TasCAD.app dmg-staging/
           ln -s /Applications dmg-staging/Applications
           set +e
           for attempt in 1 2 3 4 5; do
             hdiutil detach "/Volumes/Tascad" >/dev/null 2>&1 || true
-            rm -f Tascad.dmg
+            rm -f TasCAD.dmg
             hdiutil create \
-              -volname "Tascad" \
+              -volname "Tas CAD" \
               -srcfolder dmg-staging \
               -ov -format UDZO \
-              Tascad.dmg && break
+              TasCAD.dmg && break
             echo "hdiutil create failed (attempt $attempt) — retrying in 5s"
             sleep 5
           done
           set -e
-          test -f Tascad.dmg
+          test -f TasCAD.dmg
           rm -rf dmg-staging
 
       - name: Verify .dmg layout
         run: |
           MNT=$(mktemp -d)
-          hdiutil attach -readonly -nobrowse -mountpoint "$MNT" Tascad.dmg
+          hdiutil attach -readonly -nobrowse -mountpoint "$MNT" TasCAD.dmg
           ls -la "$MNT"
-          test -d "$MNT/Tascad.app"
+          test -d "$MNT/TasCAD.app"
           test "$(readlink "$MNT/Applications")" = /Applications
-          codesign --verify --deep --strict "$MNT/Tascad.app"
+          codesign --verify --deep --strict "$MNT/TasCAD.app"
           hdiutil detach "$MNT"
 
       - name: Upload .dmg as workflow artifact
@@ -654,7 +654,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Tascad-macos-${{ matrix.arch }}-dmg
-          path: Tascad.dmg
+          path: TasCAD.dmg
           if-no-files-found: error
 
       - name: Upload .dmg to release
@@ -662,8 +662,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ASSET=Tascad-${{ env.RELEASE_TAG }}-macos-${{ matrix.arch }}.dmg
-          mv Tascad.dmg "$ASSET"
+          ASSET=TasCAD-${{ env.RELEASE_TAG }}-macos-${{ matrix.arch }}.dmg
+          mv TasCAD.dmg "$ASSET"
           gh release upload ${{ env.RELEASE_TAG }} "$ASSET" --clobber --repo ${{ github.repository }}
 
       - name: Emit Homebrew cask sha256
@@ -671,7 +671,7 @@ jobs:
         run: |
           VERSION="${{ env.RELEASE_TAG }}"
           VERSION="${VERSION#v}"
-          SHA=$(shasum -a 256 Tascad-${{ env.RELEASE_TAG }}-macos-${{ matrix.arch }}.dmg | awk '{print $1}')
+          SHA=$(shasum -a 256 TasCAD-${{ env.RELEASE_TAG }}-macos-${{ matrix.arch }}.dmg | awk '{print $1}')
           {
             echo "## Homebrew cask bump (${{ matrix.arch }})"
             echo "Update \`packaging/homebrew/tascad.rb\`:"

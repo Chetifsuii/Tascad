@@ -1,4 +1,4 @@
-//! Tascad snap intersection sweep benchmark suite.
+//! Tas CAD snap intersection sweep benchmark suite.
 //!
 //! Drives the production snap evaluation entry (`Snapper::snap`) with
 //! Intersection and ApparentIntersection snapping over indexed wire
@@ -73,7 +73,7 @@ fn cursor_at(step: usize, eye: DVec3, bounds: Rectangle) -> (DVec3, Point) {
 
 fn main() {
     let mut runner = BenchmarkRunner::new(
-        "Tascad Snap Intersection Sweep Benchmark",
+        "Tas CAD Snap Intersection Sweep Benchmark",
         "snap_sweep_metrics.json",
     );
     if !runner.should_run(BENCH_METRIC) {

@@ -1076,7 +1076,7 @@ fn gdi_raster_print(
             (draw_w, draw_h, (page_w - draw_w) / 2, (page_h - draw_h) / 2)
         };
 
-        let doc_name = wide("Tascad Plot");
+        let doc_name = wide("Tas CAD Plot");
         // An optional redirect writes the spooled output to a file instead of
         // the physical tray — how "Microsoft Print to PDF" prints silently,
         // and how the fallback proves itself in tests without wasting paper.

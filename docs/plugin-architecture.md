@@ -1,11 +1,11 @@
-# Tascad — Plugin Architecture
+# Tas CAD — Plugin Architecture
 
 **Status:** Accepted
-**Author:** Tascad contributors
+**Author:** Tas CAD contributors
 **Date:** June 2026
 
 This document is the **authoritative spec** for how add-on packages integrate
-with Tascad. The model follows [QGIS](https://plugins.qgis.org/)-style
+with Tas CAD. The model follows [QGIS](https://plugins.qgis.org/)-style
 extensibility: a small metadata file, a single entry point, an optional separate
 engine crate, and user-installable packages from a curated index.
 
@@ -23,7 +23,7 @@ engine crate, and user-installable packages from a curated index.
 | Goal | Rationale |
 |------|-----------|
 | **One package, one entry point** | Manifest, ribbon tab and commands ship together in the plugin crate; no edits to the host. |
-| **Stable contract** | Authors target the semver-versioned `ocs_plugin_api` crate, not `Tascad` internals. |
+| **Stable contract** | Authors target the semver-versioned `ocs_plugin_api` crate, not `Tas CAD` internals. |
 | **Out-of-tree by default** | Third-party plugins remain independent; selected first-party plugins may build and ship with OCS. |
 | **DWG round-trip** | Domain data lives on entities as XDATA, not in an opaque side database. |
 | **Engine reuse** | A headless `std`-only engine crate can run in WASM/CLI without the CAD host. |
@@ -42,7 +42,7 @@ engine crate, and user-installable packages from a curated index.
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
-│  Layer A — Host (Tascad)                                     │
+│  Layer A — Host (Tas CAD)                                     │
 │  iced UI · Scene · Document · Undo · Command line                   │
 │  Core ribbon tabs: Home, Model, View, … (NOT plugins)              │
 │  Generic plugin runtime: discovery, spawn, dispatch                │
@@ -69,7 +69,7 @@ engine crate, and user-installable packages from a curated index.
 **Hard rules**
 
 1. The host (`src/plugin/`) imports no plugin code — it only knows the contract.
-2. Engine crates import neither `iced`, `opencadcodec`, nor `Tascad`.
+2. Engine crates import neither `iced`, `opencadcodec`, nor `Tas CAD`.
 3. A plugin never edits host source; it runs entirely from its own crate.
 
 ---

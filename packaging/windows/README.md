@@ -4,11 +4,11 @@ This directory contains the WiX toolset configuration for building the signed Wi
 
 ## Windows Package Manager (WinGet)
 
-Tascad is published to the official Microsoft community repository (`microsoft/winget-pkgs`) under the package identifier:
+Tas CAD is published to the official Microsoft community repository (`microsoft/winget-pkgs`) under the package identifier:
 
 * **Package Identifier:** `HakanSeven.Tascad`
 
-Users can install or upgrade Tascad on Windows via Terminal or PowerShell:
+Users can install or upgrade Tas CAD on Windows via Terminal or PowerShell:
 
 ```powershell
 winget install HakanSeven.Tascad
@@ -16,7 +16,7 @@ winget install HakanSeven.Tascad
 
 ### Version Scheme
 
-Tascad uses calendar-based weekly tags (e.g. `v2026.45`). Because Windows Installer MSI `ProductVersion` restricts the major version component to $\le 255$, `scripts/release.py` maps the year from `2026` to `26` for MSI packages:
+Tas CAD uses calendar-based weekly tags (e.g. `v2026.45`). Because Windows Installer MSI `ProductVersion` restricts the major version component to $\le 255$, `scripts/release.py` maps the year from `2026` to `26` for MSI packages:
 
 * Git release tag: `v2026.45`
 * MSI / WinGet package version: `26.45.0`

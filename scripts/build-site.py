@@ -86,7 +86,7 @@ def build(output):
         )
         schema = {
             "@context": "https://schema.org", "@type": "SoftwareApplication",
-            "name": "Tascad", "url": BASE + path, "inLanguage": locale,
+            "name": "Tas CAD", "url": BASE + path, "inLanguage": locale,
             "description": messages["description"], "applicationCategory": "DesignApplication",
             "operatingSystem": "Windows, Linux, macOS, Web", "isAccessibleForFree": True,
             "license": "https://www.gnu.org/licenses/gpl-3.0.html", "codeRepository": REPO,
@@ -95,7 +95,7 @@ def build(output):
         }
         website_schema = {
             "@context": "https://schema.org", "@type": "WebSite",
-            "name": "Tascad", "alternateName": ["Tascad", "tascad.com"],
+            "name": "Tas CAD", "alternateName": ["Tas CAD", "tascad.com"],
             "url": BASE + "/",
         }
         values = {key: escape(value) for key, value in messages.items()}

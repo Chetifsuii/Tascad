@@ -2,8 +2,8 @@
   <a href="../../README.md">English</a> · <a href="README.bg.md">Български</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.cs.md">Čeština</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.fr.md">Français</a> · <a href="README.fi.md">Suomi</a> · <a href="README.de.md">Deutsch</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.hu.md">Magyar</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.lo.md">ລາວ</a> · <a href="README.pl.md">Polski</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a> · <a href="README.uz.md">Özbekça</a>
 </p>
 
-<p align="center"><img src="../../assets/logo.svg" width="112" alt="Tascad 標誌"></p>
-<h1 align="center">Tascad</h1>
+<p align="center"><img src="../../assets/logo.svg" width="112" alt="Tas CAD 標誌"></p>
+<h1 align="center">Tas CAD</h1>
 <p align="center">使用 Rust 建構、適用於桌面與網頁的開放原始碼二維繪圖和三維建模應用程式。</p>
 
 <p align="center">
@@ -19,11 +19,11 @@
   <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>參與討論</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Tascad 工作區" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Tas CAD 工作區" width="100%"></p>
 
 ## 概覽
 
-Tascad 是用於技術繪圖、配置作業和實體建模的跨平台應用程式。它能原生讀取與寫入 DWG 和 DXF 圖面，桌面版與瀏覽器版共用相同的編輯核心。
+Tas CAD 是用於技術繪圖、配置作業和實體建模的跨平台應用程式。它能原生讀取與寫入 DWG 和 DXF 圖面，桌面版與瀏覽器版共用相同的編輯核心。
 
 本專案正積極開發中。請保留重要生產圖面的備份，並透過 [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues) 回報可重現的問題。
 
@@ -36,7 +36,7 @@ Tascad 是用於技術繪圖、配置作業和實體建模的跨平台應用程�
 - **GPU 轉譯** — 透過 `wgpu` 加速二維和三維視埠，並支援正投影與透視相機。
 - **可擴充工作流程** — 支援原生外掛程式、指令碼、無介面轉換和逐行 JSON 自動化 API。
 
-<p align="center"><img src="../../site/modeling.png" alt="Tascad 中的三維模型" width="100%"></p>
+<p align="center"><img src="../../site/modeling.png" alt="Tas CAD 中的三維模型" width="100%"></p>
 
 ## 檔案工作流程
 
@@ -91,7 +91,7 @@ chmod +x Tascad-*-linux-x86_64.AppImage
 
 ## 語言
 
-Tascad 可以跟隨系統語言，也可以使用以下 23 種介面語言：
+Tas CAD 可以跟隨系統語言，也可以使用以下 23 種介面語言：
 
 > 阿拉伯文 · 巴西葡萄牙文 · 保加利亞文 · 捷克文 · 荷蘭文 · 英文 · 芬蘭文 · 法文 · 德文 · 希臘文 · 北印度文 · 匈牙利文 · 義大利文 · 日文 · 韓文 · 寮文 · 波蘭文 · 俄文 · 簡體中文 · 西班牙文 · 繁體中文 · 土耳其文 · 越南文
 
@@ -121,10 +121,10 @@ sudo apt install libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev \
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-產生的二進位檔位於 `target/release/Tascad`（Windows 上為 `Tascad.exe`）。
+產生的二進位檔位於 `target/release/Tascad`（Windows 上為 `TasCAD.exe`）。
 
 ### 網頁版
 
@@ -146,10 +146,10 @@ trunk serve
 桌面二進位程式支援單次轉換和持續執行的無介面伺服器：
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 伺服器透過標準輸入/輸出或本機 TCP 通訊端逐行交換 JSON 物件。請參閱[自動化指南](../automation/README.md)。
@@ -183,14 +183,14 @@ Tascad --mcp
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="Tascad 星號與版本下載量" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="Tas CAD 星號與版本下載量" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
 ## 支持專案
 
-如果 Tascad 對您的工作有幫助，請透過 [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) 或 [Patreon](https://www.patreon.com/Chetifsuii) 支持持續開發。
+如果 Tas CAD 對您的工作有幫助，請透過 [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) 或 [Patreon](https://www.patreon.com/Chetifsuii) 支持持續開發。
 
 ## 授權
 
-Tascad 依 [GNU General Public License v3.0](../../LICENSE) 散佈。
+Tas CAD 依 [GNU General Public License v3.0](../../LICENSE) 散佈。

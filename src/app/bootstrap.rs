@@ -37,13 +37,13 @@ pub fn run() -> iced::Result {
             let dot = if tab.dirty { "● " } else { "" };
             let name = tab.tab_display_name();
             format!(
-                "{}Tascad {} - {}",
+                "{}Tas CAD {} - {}",
                 dot,
                 env!("OCS_APP_VERSION"),
                 name
             )
         } else {
-            concat!("Tascad ", env!("OCS_APP_VERSION")).to_string()
+            concat!("Tas CAD ", env!("OCS_APP_VERSION")).to_string()
         }
     })
     .theme(|state: &Tascad, _| state.active_theme.clone())
@@ -106,7 +106,7 @@ pub fn run_web() -> iced::Result {
     )
     .subscription(Tascad::subscription)
     .title(|_state: &Tascad| {
-        concat!("Tascad ", env!("OCS_APP_VERSION")).to_string()
+        concat!("Tas CAD ", env!("OCS_APP_VERSION")).to_string()
     })
     .theme(|state: &Tascad| state.active_theme.clone())
     .backend(iced::Backend::Hardware(iced::backend::Api::OpenGL))

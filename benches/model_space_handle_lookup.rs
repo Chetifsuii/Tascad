@@ -1,4 +1,4 @@
-//! Tascad model-space block handle lookup benchmark suite.
+//! Tas CAD model-space block handle lookup benchmark suite.
 //!
 //! `Scene::model_space_block_handle` answers "which block record owns model
 //! space?". It first looks for a Layout object named "Model" (DWG files

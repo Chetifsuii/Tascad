@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build, sign, notarize and package Tascad.app + .dmg for macOS arm64.
+# Build, sign, notarize and package TasCAD.app + .dmg for macOS arm64.
 #
 # Mirrors the `build-macos` job in .github/workflows/release.yml, then goes
 # further: instead of the CI's ad-hoc signature it produces a Developer ID
@@ -15,7 +15,7 @@
 #   NOTARY_PROFILE  notarytool keychain profile. Unset → skip notarization.
 #   VERSION         Bundle version. Default: version from Cargo.toml.
 #
-# Output: dist/Tascad.app and dist/Tascad-v<VERSION>-macos-arm64.dmg
+# Output: dist/TasCAD.app and dist/TasCAD-v<VERSION>-macos-arm64.dmg
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -81,12 +81,12 @@ swiftc \
 sed "s/__VERSION__/$VERSION/g" crates/dwg-thumbnailer/macos/Info.plist > "$EXT/Contents/Info.plist"
 
 echo "==> assemble .app"
-APP="$DIST/Tascad.app"
+APP="$DIST/TasCAD.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/PlugIns"
-cp "target/$TARGET/release/ocs_launcher" "$APP/Contents/MacOS/Tascad"
-cp "target/$TARGET/release/Tascad" "$APP/Contents/MacOS/Tascad-App"
-chmod +x "$APP/Contents/MacOS/Tascad" "$APP/Contents/MacOS/Tascad-App"
+cp "target/$TARGET/release/ocs_launcher" "$APP/Contents/MacOS/TasCAD"
+cp "target/$TARGET/release/TasCAD" "$APP/Contents/MacOS/TasCAD-App"
+chmod +x "$APP/Contents/MacOS/TasCAD" "$APP/Contents/MacOS/TasCAD-App"
 cp "$DIST/AppIcon.icns" "$DIST/DWG.icns" "$DIST/DXF.icns" "$APP/Contents/Resources/"
 cp -R "$EXT" "$APP/Contents/PlugIns/"
 bash plugins/opencad-python/tools/stage-bundled.sh \
@@ -98,7 +98,7 @@ if [ "$DEVELOPER_ID" = "-" ]; then
     # Sign inside out so the extension retains its sandbox entitlement.
     # Ad-hoc signing cannot be notarized.
     codesign --force --sign - --timestamp=none \
-        "$APP/Contents/MacOS/Tascad-App"
+        "$APP/Contents/MacOS/TasCAD-App"
     codesign --force --sign - --timestamp=none \
         "$APP/Contents/Resources/plugins/opencad.python/libopencad_python.dylib"
     codesign --force --sign - --timestamp=none \
@@ -110,7 +110,7 @@ else
     # required for the QuickLook extension. Use hardened runtime
     # and a secure timestamp on every layer for notarization.
     codesign --force --timestamp --options runtime \
-        -s "$DEVELOPER_ID" "$APP/Contents/MacOS/Tascad-App"
+        -s "$DEVELOPER_ID" "$APP/Contents/MacOS/TasCAD-App"
     codesign --force --timestamp --options runtime \
         -s "$DEVELOPER_ID" \
         "$APP/Contents/Resources/plugins/opencad.python/libopencad_python.dylib"

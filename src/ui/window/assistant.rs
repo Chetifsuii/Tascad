@@ -1,5 +1,5 @@
 //! The Assistant pallet (ASSISTANT): a chat panel for an AI agent that drives
-//! this Tascad window.
+//! this Tas CAD window.
 //!
 //! The panel is only the face. The agent is an external service on the same
 //! machine (typically an LLM client using the `--mcp` endpoint), reached over
@@ -698,14 +698,14 @@ fn body<'a>(p: &'a AssistantPalette, theme: &'a Theme) -> Element<'a, Message> {
         Link::Connected if p.status.ocs => (
             true,
             if p.status.drawing.is_empty() {
-                "Connected to Tascad".to_string()
+                "Connected to Tas CAD".to_string()
             } else {
                 p.status.drawing.clone()
             },
         ),
         Link::Connected => (
             false,
-            "Service running, Tascad not reached".to_string(),
+            "Service running, Tas CAD not reached".to_string(),
         ),
         Link::Connecting(n) => (false, n.clone()),
         Link::Down(why) => (false, why.clone()),

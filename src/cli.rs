@@ -17,10 +17,10 @@ use std::path::PathBuf;
 
 use clap::Parser;
 
-/// Tascad command-line options.
+/// Tas CAD command-line options.
 #[derive(Parser, Debug, Default)]
 #[command(
-    name = "Tascad",
+    name = "Tas CAD",
     version = env!("OCS_FULL_VERSION"),
     long_version = concat!(
         env!("OCS_FULL_VERSION"),
@@ -29,7 +29,7 @@ use clap::Parser;
         "\nprofile: ", env!("OCS_BUILD_PROFILE"),
         "\nfeatures: ", env!("OCS_BUILD_FEATURES"),
     ),
-    about = crate::t!("Tascad — 2D/3D CAD editor").into_owned(),
+    about = crate::t!("Tas CAD — 2D/3D CAD editor").into_owned(),
     long_about = None,
 )]
 pub struct Cli {

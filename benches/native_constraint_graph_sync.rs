@@ -1,4 +1,4 @@
-//! Tascad native constraint graph sync benchmark suite.
+//! Tas CAD native constraint graph sync benchmark suite.
 //!
 //! Every non-appearance edit used to rebuild the whole DWG-native associative
 //! constraint graph through `Scene::sync_native_parametric_graph`.

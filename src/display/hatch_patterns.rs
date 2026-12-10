@@ -1,4 +1,4 @@
-// Tascad hatch pattern catalog — built from `assets/patterns/Tascad.pat`.
+// Tas CAD hatch pattern catalog — built from `assets/patterns/Tascad.pat`.
 //
 // Each `PatternEntry` wraps a parsed PAT pattern with:
 //   - `gpu`       — `HatchPattern::Pattern(families)` for the shader

@@ -1,4 +1,4 @@
-//! Tascad parametric constraint refresh benchmark suite.
+//! Tas CAD parametric constraint refresh benchmark suite.
 //!
 //! `Scene::refresh_parametric_constraints_with_initial_policy` is
 //! O(scopes × changes × constraints) on every edit batch.

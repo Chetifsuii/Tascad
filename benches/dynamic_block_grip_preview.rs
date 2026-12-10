@@ -1,4 +1,4 @@
-//! Tascad dynamic block grip-preview benchmark suite.
+//! Tas CAD dynamic block grip-preview benchmark suite.
 //!
 //! Measures the production preview paths for dynamic block grip dragging:
 //! 1. Stretch grip preview (`evaluate_value` + `reference_document_preview`)

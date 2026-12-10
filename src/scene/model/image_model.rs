@@ -1835,7 +1835,7 @@ fn fetch_remote(url: &str) -> Option<Vec<u8>> {
         .get(url)
         .header(
             "User-Agent",
-            concat!("Tascad/", env!("OCS_APP_VERSION")),
+            concat!("Tas CAD/", env!("OCS_APP_VERSION")),
         )
         .call()
         .ok()?;

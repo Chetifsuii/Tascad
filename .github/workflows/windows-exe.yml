@@ -1,0 +1,73 @@
+name: Windows EXE
+
+# Builds the portable Windows executable on a version tag and attaches it to
+# that tag's GitHub Release, so anyone can download
+#   TasCAD-<tag>-windows-x86_64-portable.exe
+# This is deliberately separate from release.yml (which needs WiX, signing
+# secrets and the weekly release machinery) so a fork without any secrets can
+# still ship a working download.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-exe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      # build.rs recurses deeply; release.yml sets the same value.
+      RUST_MIN_STACK: "67108864"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history so build.rs can measure the distance from the tag.
+          fetch-depth: 0
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry and target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --locked --release
+
+      - name: Stage the executable
+        shell: pwsh
+        run: |
+          $tag  = "${{ github.ref_name }}"
+          if (-not $tag -or $tag -eq "") { $tag = "dev" }
+          $name = "TasCAD-$tag-windows-x86_64-portable.exe"
+          Copy-Item "target\release\TasCAD.exe" $name
+          "ASSET=$name" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Get-Item $name | Select-Object Name, Length
+
+      - name: Upload as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TasCAD-windows-x86_64
+          path: TasCAD-*-portable.exe
+          if-no-files-found: error
+
+      - name: Publish to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --title "Tas CAD $tag" --generate-notes
+          }
+          gh release upload $tag $env:ASSET --clobber
+          gh release view $tag --json assets --jq '.assets[].name'

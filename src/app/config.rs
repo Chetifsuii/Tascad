@@ -778,7 +778,7 @@ mod tests {
         assert_eq!(
             resolved.to_string(),
             crate::ui::style::studio_theme::TASCAD_LIGHT,
-            "SYSTEM resolves to the bright Tascad default"
+            "SYSTEM resolves to the bright Tas CAD default"
         );
         // The stored name survives resolution; re-runs re-resolve.
         assert_eq!(cfg.name, "system");

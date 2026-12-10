@@ -1,4 +1,4 @@
-//! Tascad hatch pattern catalog — loaded from `assets/patterns/Tascad.pat`.
+//! Tas CAD hatch pattern catalog — loaded from `assets/patterns/Tascad.pat`.
 //!
 //! PAT line format:  `angle, x0, y0, dx, dy [, dash1, dash2, ...]`
 //!   - `angle`      line direction in degrees

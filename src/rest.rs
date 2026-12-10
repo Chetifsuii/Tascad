@@ -1,6 +1,6 @@
 //! REST transport — the automation API over plain localhost HTTP.
 //!
-//! `Tascad --http 8090` serves the same operation dispatcher as
+//! `Tas CAD --http 8090` serves the same operation dispatcher as
 //! `--serve` behind resource-oriented JSON endpoints that any HTTP client —
 //! curl, Python `urllib`/`requests`, JS `fetch`, C# `HttpClient` — can call
 //! with no SDK and no AI-specific machinery. The REST layer is a thin
@@ -99,7 +99,7 @@ const ENVELOPE_OPS: &[&str] = &[
     "page_setup_set",
 ];
 
-/// Loopback REST channel hosted by the GUI process: `Tascad.exe
+/// Loopback REST channel hosted by the GUI process: `TasCAD.exe
 /// "<file>" --http <port>` boots the editor with a bridge that forwards
 /// requests into the live app (see `app::control::http_bridge`), so a client
 /// can read what the person at the screen selected. `--http` without files
@@ -204,7 +204,7 @@ impl HttpRequest {
 }
 
 /// One request handed from a connection thread to the dispatcher that owns
-/// the private app. `Tascad` is not `Send` (it holds `Rc`/`RefCell`
+/// the private app. `Tas CAD` is not `Send` (it holds `Rc`/`RefCell`
 /// scene state), so — exactly like the GUI-hosted bridge queues envelopes
 /// into the editor — connections funnel JSON through this channel and the
 /// dispatcher (the thread that called `listen`) answers on the per-request
@@ -224,7 +224,7 @@ fn listen(mut app: Tascad, port: u16, bound_port: Arc<AtomicU16>) {
     };
     let bound = listener.local_addr().map(|a| a.port()).unwrap_or(port);
     bound_port.store(bound, Ordering::SeqCst);
-    eprintln!("Tascad REST listening on http://127.0.0.1:{bound}/api/v1");
+    eprintln!("Tas CAD REST listening on http://127.0.0.1:{bound}/api/v1");
     announce_token();
     let (jobs, incoming) = std::sync::mpsc::channel::<Job>();
     // Slow connections occupy independent workers without creating a fresh

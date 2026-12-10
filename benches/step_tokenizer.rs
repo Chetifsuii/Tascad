@@ -1,4 +1,4 @@
-//! Tascad STEP tokenizer benchmark suite.
+//! Tas CAD STEP tokenizer benchmark suite.
 //!
 //! Every numeric token used to run two `str::replace` calls
 //! (`".E" -> ".0E"`, `".e" -> ".0e"`), each allocating a fresh String even

@@ -44,7 +44,7 @@ fn fetch_latest_if_outdated() -> Option<UpdateInfo> {
         .get(RELEASES_API)
         .header(
             "User-Agent",
-            concat!("Tascad/", env!("OCS_APP_VERSION")),
+            concat!("Tas CAD/", env!("OCS_APP_VERSION")),
         )
         .header("Accept", "application/vnd.github+json")
         .call()

@@ -2,8 +2,8 @@
   <a href="../../README.md">English</a> · <a href="README.bg.md">Български</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.cs.md">Čeština</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.fr.md">Français</a> · <a href="README.fi.md">Suomi</a> · <a href="README.de.md">Deutsch</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.hu.md">Magyar</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.lo.md">ລາວ</a> · <a href="README.pl.md">Polski</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a> · <a href="README.uz.md">Özbekça</a>
 </p>
 
-<p align="center"><img src="../../assets/logo.svg" width="112" alt="Logo Tascad"></p>
-<h1 align="center">Tascad</h1>
+<p align="center"><img src="../../assets/logo.svg" width="112" alt="Logo Tas CAD"></p>
+<h1 align="center">Tas CAD</h1>
 <p align="center">Open-source 2D kreslení a 3D modelování pro počítač i web, vytvořené v Rustu.</p>
 
 <p align="center">
@@ -19,11 +19,11 @@
   <a href="https://github.com/Chetifsuii/Tascad/discussions"><strong>Zapojit se do diskuse</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Pracovní plocha Tascad" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Pracovní plocha Tas CAD" width="100%"></p>
 
 ## Přehled
 
-Tascad je multiplatformní aplikace pro technické kreslení, práci s rozvržením a modelování těles. Nativně čte a zapisuje výkresy DWG a DXF; desktopová a prohlížečová verze používají společné editační jádro.
+Tas CAD je multiplatformní aplikace pro technické kreslení, práci s rozvržením a modelování těles. Nativně čte a zapisuje výkresy DWG a DXF; desktopová a prohlížečová verze používají společné editační jádro.
 
 Projekt je aktivně vyvíjen. Důležité produkční výkresy zálohujte a reprodukovatelné problémy hlaste přes [GitHub Issues](https://github.com/Chetifsuii/Tascad/issues).
 
@@ -36,7 +36,7 @@ Projekt je aktivně vyvíjen. Důležité produkční výkresy zálohujte a repr
 - **Vykreslování přes GPU** — akcelerované 2D a 3D pohledy pomocí `wgpu`, s ortografickou a perspektivní kamerou.
 - **Rozšiřitelné postupy** — nativní pluginy, příkazové skripty, bezobslužná konverze a řádkové JSON automatizační API.
 
-<p align="center"><img src="../../site/modeling.png" alt="3D model v Tascad" width="100%"></p>
+<p align="center"><img src="../../site/modeling.png" alt="3D model v Tas CAD" width="100%"></p>
 
 ## Práce se soubory
 
@@ -91,7 +91,7 @@ Aplikace je podepsána ad hoc, ale v současnosti není notářsky ověřena spo
 
 ## Jazyky
 
-Tascad může používat jazyk systému nebo jeden z těchto 23 jazyků rozhraní:
+Tas CAD může používat jazyk systému nebo jeden z těchto 23 jazyků rozhraní:
 
 > Arabština · Brazilská portugalština · Bulharština · Čeština · Nizozemština · Angličtina · Finština · Francouzština · Němčina · Řečtina · Hindština · Maďarština · Italština · Japonština · Korejština · Laoština · Polština · Ruština · Zjednodušená čínština · Španělština · Tradiční čínština · Turečtina · Vietnamština
 
@@ -121,10 +121,10 @@ Poté sestavte:
 ```bash
 git clone https://github.com/Chetifsuii/Tascad.git
 cd Tascad
-cargo build --release --bin Tascad
+cargo build --release --bin TasCAD
 ```
 
-Výsledný program bude v `target/release/Tascad` (ve Windows `Tascad.exe`).
+Výsledný program bude v `target/release/Tascad` (ve Windows `TasCAD.exe`).
 
 ### Web
 
@@ -146,10 +146,10 @@ trunk serve
 Desktopový program podporuje jednorázovou konverzi a trvalý bezobslužný server:
 
 ```bash
-Tascad --export input.dwg output.dxf
-Tascad --serve
-Tascad --serve --port 4242
-Tascad --mcp
+Tas CAD --export input.dwg output.dxf
+Tas CAD --serve
+Tas CAD --serve --port 4242
+Tas CAD --mcp
 ```
 
 Server předává jeden objekt JSON na řádek přes standardní vstup/výstup nebo místní TCP socket. Viz [průvodce automatizací](../automation/README.md).
@@ -183,14 +183,14 @@ Vítáme hlášení chyb, cílené pull requesty, překlady, vylepšení dokumen
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.tascad.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.tascad.com/star-history-light.svg">
-    <img alt="Hvězdy a stažení Tascad" src="https://www.tascad.com/star-history-light.svg">
+    <img alt="Hvězdy a stažení Tas CAD" src="https://www.tascad.com/star-history-light.svg">
   </picture>
 </a>
 
 ## Podpořte projekt
 
-Pokud vám Tascad pomáhá, podpořte další vývoj přes [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) nebo [Patreon](https://www.patreon.com/Chetifsuii).
+Pokud vám Tas CAD pomáhá, podpořte další vývoj přes [GitHub Sponsors](https://github.com/sponsors/Chetifsuii) nebo [Patreon](https://www.patreon.com/Chetifsuii).
 
 ## Licence
 
-Tascad je šířeno pod [GNU General Public License v3.0](../../LICENSE).
+Tas CAD je šířeno pod [GNU General Public License v3.0](../../LICENSE).

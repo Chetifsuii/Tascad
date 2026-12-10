@@ -10,4 +10,4 @@ related: POINTCLOUDCLIPFRAME
 Accepted values are 0, 1 and 2.
 
 ## Notes
-- Stored with the drawing; it does not change anything in Tascad yet.
+- Stored with the drawing; it does not change anything in Tas CAD yet.

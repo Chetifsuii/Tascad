@@ -13,4 +13,4 @@ related: INSERTOBJ, OLEQUALITY
 | 1 | On |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Tascad yet.
+- Stored with the drawing; it does not change anything in Tas CAD yet.

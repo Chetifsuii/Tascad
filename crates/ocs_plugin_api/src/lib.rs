@@ -1,7 +1,7 @@
-//! # Tascad plugin API
+//! # Tas CAD plugin API
 //!
 //! The stable, semver-versioned contract an add-on package targets instead of
-//! the `Tascad` binary internals. It is intentionally **dependency
+//! the `Tas CAD` binary internals. It is intentionally **dependency
 //! free** (no `iced`, no `document`) so engine crates and external tooling can
 //! depend on it cheaply.
 //!

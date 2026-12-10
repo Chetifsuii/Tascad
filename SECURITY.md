@@ -1,12 +1,12 @@
 # Security Policy
 
-The Tascad maintainers take security vulnerabilities seriously. We appreciate responsible reports that help protect users, their drawings, and their systems.
+The Tas CAD maintainers take security vulnerabilities seriously. We appreciate responsible reports that help protect users, their drawings, and their systems.
 
 Please do not publicly disclose a suspected vulnerability before the maintainers have had a reasonable opportunity to investigate and release a fix.
 
 ## Supported Versions
 
-Tascad is under active development. Security updates are generally provided for the latest released version and the current `main` branch.
+Tas CAD is under active development. Security updates are generally provided for the latest released version and the current `main` branch.
 
 | Version                       | Supported |
 | ----------------------------- | --------- |
@@ -41,7 +41,7 @@ Instead, create a minimal public issue that only states that you need a private 
 A minimal issue may contain:
 
 ```text
-I believe I have identified a potential security vulnerability in Tascad. Please provide a private communication channel so I can share the details responsibly.
+I believe I have identified a potential security vulnerability in Tas CAD. Please provide a private communication channel so I can share the details responsibly.
 ```
 
 ## Information to Include
@@ -49,7 +49,7 @@ I believe I have identified a potential security vulnerability in Tascad. Please
 A useful security report should include:
 
 * A clear description of the vulnerability
-* The affected Tascad version or commit
+* The affected Tas CAD version or commit
 * The affected operating system or browser
 * Whether the issue affects the native application, web application, file parser, exporter, plug-in system, or build process
 * Step-by-step reproduction instructions
@@ -143,7 +143,7 @@ The following are generally not considered security vulnerabilities:
 * Issues that only affect unsupported versions
 * Vulnerabilities in third-party applications or operating systems
 * Automated scanner reports without manual verification
-* Dependency vulnerability reports without evidence that Tascad is affected
+* Dependency vulnerability reports without evidence that Tas CAD is affected
 * Denial-of-service tests that require excessive traffic or infrastructure load
 * Physical attacks on a user's device
 * Reports based only on outdated dependency version numbers without a demonstrated exploit path
@@ -157,7 +157,7 @@ Security research must be performed responsibly.
 You may:
 
 * Test systems, repositories, accounts, and files that you own
-* Test the publicly available Tascad application
+* Test the publicly available Tas CAD application
 * Create malicious test drawings in a controlled environment
 * Use local virtual machines or isolated test systems
 * Perform limited automated testing that does not affect other users
@@ -229,7 +229,7 @@ Reporter credit is optional. Tell the maintainers how you would like to be credi
 
 Security fixes may be delivered through:
 
-* A new Tascad release
+* A new Tas CAD release
 * A GitHub Security Advisory
 * Release notes
 * Repository documentation

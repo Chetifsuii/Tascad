@@ -1,4 +1,4 @@
-//! Tascad grip-drag OTRACK candidate source benchmark suite.
+//! Tas CAD grip-drag OTRACK candidate source benchmark suite.
 //!
 //! While a grip is dragged, `viewport.rs` built a `Vec<WireModel>` by
 //! deep-cloning every near-cursor snap candidate plus the frozen grip

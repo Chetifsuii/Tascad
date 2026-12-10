@@ -185,7 +185,7 @@ fn build_xclip_hatch_fixture() -> (Vec<[f32; 2]>, [f64; 2], Vec<[f64; 2]>) {
 
 fn main() {
     let mut runner = BenchmarkRunner::new(
-        "Tascad 2D Polygon Overlay & Clipping Benchmark",
+        "Tas CAD 2D Polygon Overlay & Clipping Benchmark",
         "polygon_overlay_metrics.json",
     );
 

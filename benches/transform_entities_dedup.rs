@@ -1,4 +1,4 @@
-//! Tascad transform_entities dedup benchmark suite.
+//! Tas CAD transform_entities dedup benchmark suite.
 //!
 //! Measures the REAL production entry point `Scene::transform_entities` on a
 //! large ROTATE selection in two arms:

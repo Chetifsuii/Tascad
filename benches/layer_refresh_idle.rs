@@ -1,4 +1,4 @@
-//! Tascad per-message Layer manager refresh benchmark.
+//! Tas CAD per-message Layer manager refresh benchmark.
 //!
 //! `refresh_layer_counts` runs after EVERY app message while the Layers panel
 //! shows. Its count fold is already gated by `(geometry_epoch, name-hash)`, but

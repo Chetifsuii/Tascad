@@ -1,1 +1,1 @@
-Tascad is free software under the GPL-3.0 licence · [Source code](https://github.com/Chetifsuii/Tascad) · [Download](https://www.tascad.com/download/) · [Web app](https://www.tascad.com) · [Discussions](https://github.com/Chetifsuii/Tascad/discussions)
+Tas CAD is free software under the GPL-3.0 licence · [Source code](https://github.com/Chetifsuii/Tascad) · [Download](https://www.tascad.com/download/) · [Web app](https://www.tascad.com) · [Discussions](https://github.com/Chetifsuii/Tascad/discussions)

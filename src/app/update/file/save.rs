@@ -485,7 +485,7 @@ impl Tascad {
             .as_deref()
             .and_then(|p| p.file_stem())
             .map_or_else(
-                || "Tascad".to_string(),
+                || "Tas CAD".to_string(),
                 |s| s.to_string_lossy().into_owned(),
             );
         let worker_path = path.clone();
@@ -1578,7 +1578,7 @@ impl Tascad {
                     .map(|name| name.to_string_lossy().into_owned())
                     .unwrap_or_else(|| outcome.path.display().to_string());
                 self.command_line.push_error_once(
-                    crate::tf!("Save stopped: \"{file_name}\" changed outside Tascad.")
+                    crate::tf!("Save stopped: \"{file_name}\" changed outside Tas CAD.")
                         .as_ref(),
                 );
                 self.pending_external_change = Some(crate::app::PendingExternalChange {
